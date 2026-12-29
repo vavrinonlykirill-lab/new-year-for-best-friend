@@ -120,6 +120,18 @@ body:before{opacity:.68}
 .snow{opacity:.68}
 .lights{opacity:.82}
 
+
+/* Мерцающие гирлянды у фотографий и под поздравлениями */
+.photo-frame{position:relative;width:max-content;max-width:100%;margin:14px auto 21px;padding:13px 10px 12px;border-radius:25px;background:radial-gradient(circle,#ffe7a0 0 2px,transparent 3px) 0 0/24px 12px repeat-x,radial-gradient(circle,#ff7890 0 2px,transparent 3px) 12px 100%/24px 12px repeat-x,radial-gradient(circle,#9ce9c0 0 2px,transparent 3px) 0 0/24px 12px repeat-x}
+.photo-frame:before,.photo-frame:after{content:"";position:absolute;top:10px;bottom:10px;width:9px;border-radius:10px;background:radial-gradient(circle at center,#ffe18a 0 3px,transparent 4px) center top/9px 23px repeat-y;filter:drop-shadow(0 0 4px #ffe18a);animation:garland-blink 1.15s ease-in-out infinite alternate}
+.photo-frame:before{left:1px}
+.photo-frame:after{right:1px;animation-delay:-.55s;background-image:radial-gradient(circle at center,#ff7890 0 3px,transparent 4px);filter:drop-shadow(0 0 5px #ff7890)}
+.photo-frame .photo{width:min(410px,78vw);max-width:100%;margin:0;border-radius:15px}
+.text-garland{height:13px;width:min(270px,72%);margin:13px auto 1px;position:relative;background:radial-gradient(circle at 8px 6px,#ffe18a 0 3px,transparent 4px),radial-gradient(circle at 38px 6px,#ff7188 0 3px,transparent 4px),radial-gradient(circle at 68px 6px,#8ee5b1 0 3px,transparent 4px),radial-gradient(circle at 98px 6px,#9edbff 0 3px,transparent 4px),radial-gradient(circle at 128px 6px,#e6a8ff 0 3px,transparent 4px),radial-gradient(circle at 158px 6px,#ffe18a 0 3px,transparent 4px),radial-gradient(circle at 188px 6px,#ff7188 0 3px,transparent 4px),radial-gradient(circle at 218px 6px,#8ee5b1 0 3px,transparent 4px),radial-gradient(circle at 248px 6px,#9edbff 0 3px,transparent 4px);filter:drop-shadow(0 0 5px #ffe18a);animation:garland-blink 1.35s ease-in-out infinite alternate}
+@keyframes garland-blink{from{opacity:.55;filter:brightness(.75) drop-shadow(0 0 2px currentColor)}to{opacity:1;filter:brightness(1.6) drop-shadow(0 0 7px currentColor)}}
+@media(max-width:480px){.photo-frame{padding:10px 8px}.photo-frame .photo{height:clamp(235px,39vh,350px)}}
+@media(prefers-reduced-motion:reduce){.photo-frame:before,.photo-frame:after,.text-garland{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -212,6 +224,25 @@ body:before{opacity:.68}
 <div class="nav"><button id="prev" disabled>← Назад</button><button id="next">Дальше →</button></div><div class="count" id="count">01 / 06</div>
 </main>
 <script>
+
+/* Обрамляем каждую фотографию гирляндой и добавляем огоньки под текстом */
+document.querySelectorAll('.page').forEach(page=>{
+ const photo=page.querySelector('.photo');
+ if(photo){
+  const frame=document.createElement('div');
+  frame.className='photo-frame';
+  photo.parentNode.insertBefore(frame,photo);
+  frame.appendChild(photo);
+ }
+ const message=page.querySelector('.message');
+ if(message){
+  const garland=document.createElement('div');
+  garland.className='text-garland';
+  garland.setAttribute('aria-hidden','true');
+  message.insertAdjacentElement('afterend',garland);
+ }
+});
+
 const pages=[...document.querySelectorAll('.page')];let current=0;const count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');function show(n){pages[current].classList.remove('active');current=Math.max(0,Math.min(pages.length-1,n));pages[current].classList.add('active');count.textContent=String(current+1).padStart(2,'0')+' / 06';prev.disabled=current===0;next.textContent=current===pages.length-1?'Сначала ↻':'Дальше →'}prev.onclick=()=>show(current-1);next.onclick=()=>show(current===pages.length-1?0:current+1);
 
 (() => {

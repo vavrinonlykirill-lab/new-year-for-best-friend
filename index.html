@@ -609,6 +609,94 @@ main:before,main:after{font-size:clamp(12px,2vw,20px);letter-spacing:clamp(.45em
 @media(max-width:600px){.gnome-runner{width:82px;height:96px}.santa-flight{width:min(320px,84vw)}}
 @media(prefers-reduced-motion:reduce){.gnome-art,.santa-flight .sleigh,.santa-flight .reindeer{animation:none!important}}
 
+
+/* Праздничная обложка: больше света, цвета и новогоднего настроения */
+.intro{
+ background:
+ radial-gradient(ellipse at 50% 82%,#7a2449aa 0%,transparent 42%),
+ radial-gradient(ellipse at 15% 15%,#2b8a78aa 0%,transparent 38%),
+ radial-gradient(ellipse at 88% 18%,#bd8b36aa 0%,transparent 34%),
+ linear-gradient(145deg,#101d36 0%,#26395b 42%,#321d43 72%,#101629 100%);
+}
+.intro:before{
+ background:
+ radial-gradient(circle at 12% 18%,#fff7d9 0 1.5px,transparent 3px),
+ radial-gradient(circle at 82% 25%,#ffe8a8 0 2px,transparent 3px),
+ radial-gradient(circle at 68% 78%,#fff 0 1.5px,transparent 3px),
+ radial-gradient(circle at 28% 72%,#ffcf79 0 2px,transparent 3px);
+ background-size:83px 91px,117px 129px,149px 137px,173px 161px;
+ opacity:.8;
+}
+.intro-card{
+ width:min(550px,94vw);
+ padding:clamp(23px,4vh,36px) 22px clamp(25px,4vh,38px);
+ border:1px solid #ffe6a5;
+ border-radius:30px;
+ background:
+ radial-gradient(ellipse at 50% 0%,#fff4c51c,transparent 48%),
+ linear-gradient(145deg,#203b50f2 0%,#28233ff5 52%,#421f3bf5 100%);
+ box-shadow:0 24px 90px #000b,0 0 0 5px #f7d58b12,0 0 48px #f5c76b55,inset 0 1px 0 #fff9d899,inset 0 -18px 35px #0b0c1c66;
+ overflow:hidden;
+}
+.intro-card:before,.intro-card:after{
+ content:"✦  ✧  ❄  ✧  ✦";
+ position:absolute;left:0;right:0;
+ color:#f8d987;opacity:.72;
+ font:18px Georgia,serif;letter-spacing:.65em;
+ text-shadow:0 0 12px #ffd879;
+ pointer-events:none;
+}
+.intro-card:before{top:12px}
+.intro-card:after{bottom:10px}
+.intro-kicker{
+ color:#ffe4a0;font-size:10px;letter-spacing:.22em;
+ text-shadow:0 0 12px #ffcf6a88;
+}
+.intro-title{
+ margin:17px 0 10px;
+ font-size:clamp(39px,8.5vw,62px);
+ line-height:1.02;
+ color:#fff0bd;
+ background:linear-gradient(180deg,#fffbe5 0%,#ffe6a0 42%,#eab65d 78%,#fff0c1 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ -webkit-text-stroke:.35px #fff1c8;
+ filter:drop-shadow(0 3px 0 #70421f) drop-shadow(0 0 17px #ffd77a77);
+}
+.intro-copy{
+ max-width:410px;margin:9px auto 13px;
+ color:#fff2dc;font-size:clamp(17px,3.8vw,20px);line-height:1.43;
+ text-shadow:0 2px 8px #0008;
+}
+.intro-copy strong{display:inline-block;margin-top:6px;color:#ffe29a;font-weight:700}
+.intro-hint{
+ margin-top:1px;color:#ffe7a9;font-size:11px;letter-spacing:.16em;
+ line-height:1.7;text-shadow:0 0 12px #ffd46b88;
+}
+.intro-hint span{font:500 13px 'Cormorant Garamond',Georgia,serif;letter-spacing:.035em;color:#f8e9d1}
+.present-button{
+ margin:9px auto 10px;
+ filter:drop-shadow(0 17px 19px #000b) drop-shadow(0 0 19px #ffcf6a88);
+}
+.sound-toggle{
+ background:linear-gradient(135deg,#294b55dd,#573047dd);
+ border-color:#ffe2a077;color:#ffedc3;
+ box-shadow:0 4px 15px #0005,inset 0 1px #fff4;
+}
+.intro-skip{
+ color:#f7e4c3;border-color:#ffe2a066;
+ background:#fff1d00d;
+}
+.intro-skip:hover,.sound-toggle:hover{background:#fff0c522}
+@media(max-width:600px){
+ .intro{padding:12px}
+ .intro-card{padding:27px 15px 32px;border-radius:24px}
+ .intro-title{font-size:clamp(37px,10vw,49px);margin:14px 0 8px}
+ .intro-copy{font-size:16px;margin-bottom:8px}
+ .present-button{margin:4px auto 7px}
+ .intro-card:before,.intro-card:after{font-size:14px;letter-spacing:.4em}
+}
+@media(prefers-reduced-motion:reduce){.intro:before{animation:none}}
+
 </style>
 </head>
 <body>
@@ -630,13 +718,13 @@ main:before,main:after{font-size:clamp(12px,2vw,20px);letter-spacing:clamp(.45em
 <div class="ornament o1" aria-hidden="true"></div><div class="ornament o2" aria-hidden="true"></div><div class="ornament o3" aria-hidden="true"></div>
 <div class="intro" id="intro">
  <div class="intro-card">
-  <div class="intro-kicker">для одного особенного человека</div>
-  <div class="intro-title">У тебя есть сюрприз ✨</div>
-  <p class="intro-copy">Тут кое-что спрятано…<br>И это не очередная открытка из интернета.</p>
+  <div class="intro-kicker">✦ НОВОГОДНЕЕ ЧУДО УЖЕ ЗДЕСЬ ✦</div>
+  <div class="intro-title">С Новым годом,<br>звёздочка! ✨</div>
+  <p class="intro-copy">Пусть этот год начнётся с улыбки,<br>волшебства и маленького чуда.<br><strong>Я приготовил для тебя кое-что особенное!</strong></p>
   <button class="present-button" id="openPresent" aria-label="Открыть подарок">
    <span class="present-bow"></span><span class="present-lid"></span><span class="present-box"></span>
   </button>
-  <div class="intro-hint">Нажми на подарок, чтобы открыть</div><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">Звук: включён</button><button class="intro-skip" id="skipIntro" type="button">Сразу к открытке</button>
+  <div class="intro-hint">✧ ТВОЙ ПОДАРОК УЖЕ ЖДЁТ ✧<br><span>Нажми на коробку и загадай желание</span></div><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">Звук: включён</button><button class="intro-skip" id="skipIntro" type="button">Сразу к открытке</button>
  </div>
  <div class="intro-burst" id="introBurst"></div>
 </div>

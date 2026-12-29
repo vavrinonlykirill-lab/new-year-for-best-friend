@@ -902,6 +902,28 @@ main:before,main:after{content:"✦  ❄  ✧  ❄  ✦";letter-spacing:.8em;col
 }
 @media(prefers-reduced-motion:reduce){.present-button{animation:none!important}}
 
+
+/* FINAL MOTION + MOBILE PERFORMANCE PASS */
+.page{animation:none;opacity:0;transform:translate3d(0,12px,0);backface-visibility:hidden}
+.page.active{display:flex;animation:page-enter .62s cubic-bezier(.22,.72,.22,1) both;will-change:opacity,transform}
+.page.leaving{display:flex;position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:100%;align-items:center;justify-content:center;pointer-events:none;animation:page-exit .38s cubic-bezier(.4,0,.7,.25) both;z-index:1}
+@keyframes page-enter{0%{opacity:0;transform:translate3d(0,16px,0) scale(.988);filter:blur(2px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes page-exit{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}100%{opacity:0;transform:translate3d(0,-8px,0) scale(.995)}}
+.page.active .photo{animation:photo-arrive .72s cubic-bezier(.2,.8,.2,1) both}
+.nav button,.nav-dot,.photo-frame,.sound-toggle{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#fireworks{pointer-events:none;contain:strict}
+.snow,.aurora,.santa-flight,.gnome-runner,.gift-decor{backface-visibility:hidden;transform:translateZ(0)}
+@media(max-width:600px){
+ .page.active{animation-duration:.48s}
+ .page.leaving{animation-duration:.3s}
+ .page.active .photo{animation-duration:.58s}
+ .aurora:before,.aurora:after{filter:blur(34px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .page,.page.active,.page.leaving,.page.active .photo{animation:none!important;transition:none!important;filter:none!important;transform:none!important;opacity:1!important}
+ .page.leaving{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1031,7 +1053,26 @@ document.querySelectorAll('.page').forEach(page=>{
  const message=page.querySelector('.message');
  if(message){const garland=document.createElement('div');garland.className='text-garland';garland.setAttribute('aria-hidden','true');for(let i=0;i<11;i++){const bulb=document.createElement('i');bulb.className='garland-bulb';bulb.style.setProperty('--delay',(-i*.19)+'s');garland.appendChild(bulb)}message.insertAdjacentElement('afterend',garland)}
 });
-const pages=[...document.querySelectorAll('.page')];let current=0;const count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next'),progressFill=document.getElementById('progressFill'),pageDots=document.getElementById('pageDots');const dots=pages.map((page,index)=>{const dot=document.createElement('button');dot.type='button';dot.className='nav-dot'+(index===0?' active':'');dot.setAttribute('aria-label','Перейти к странице '+(index+1));dot.setAttribute('aria-current',index===0?'page':'false');dot.addEventListener('click',()=>show(index));pageDots.appendChild(dot);return dot});function show(n){stopVoice();pages[current].classList.remove('active');current=Math.max(0,Math.min(pages.length-1,n));pages[current].classList.add('active');count.textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');if(progressFill)progressFill.style.width=((current+1)/pages.length*100)+'%';dots.forEach((dot,i)=>{const active=i===current;dot.classList.toggle('active',active);dot.setAttribute('aria-current',active?'page':'false')});prev.disabled=current===0;next.textContent=current===pages.length-1?'Сначала ↻':'Дальше →';if(intro.classList.contains('hide'))setTimeout(()=>speakPage(current),180)}prev.onclick=()=>show(current-1);next.onclick=()=>show(current===pages.length-1?0:current+1);
+const pages=[...document.querySelectorAll('.page')];let current=0;const count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next'),progressFill=document.getElementById('progressFill'),pageDots=document.getElementById('pageDots');const dots=pages.map((page,index)=>{const dot=document.createElement('button');dot.type='button';dot.className='nav-dot'+(index===0?' active':'');dot.setAttribute('aria-label','Перейти к странице '+(index+1));dot.setAttribute('aria-current',index===0?'page':'false');dot.addEventListener('click',()=>show(index));pageDots.appendChild(dot);return dot});let pageTransitionTimer=0;
+function show(n){
+ stopVoice();
+ const previous=pages[current];
+ clearTimeout(pageTransitionTimer);
+ pages.forEach(page=>page.classList.remove('leaving'));
+ current=Math.max(0,Math.min(pages.length-1,n));
+ if(previous&&previous!==pages[current]){
+  previous.classList.remove('active');
+  previous.classList.add('leaving');
+  pageTransitionTimer=setTimeout(()=>previous.classList.remove('leaving'),460);
+ }
+ pages[current].classList.add('active');
+ count.textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
+ if(progressFill)progressFill.style.width=((current+1)/pages.length*100)+'%';
+ dots.forEach((dot,i)=>{const active=i===current;dot.classList.toggle('active',active);dot.setAttribute('aria-current',active?'page':'false')});
+ prev.disabled=current===0;
+ next.textContent=current===pages.length-1?'Сначала ↻':'Дальше →';
+ if(intro.classList.contains('hide'))setTimeout(()=>speakPage(current),180)
+}prev.onclick=()=>show(current-1);next.onclick=()=>show(current===pages.length-1?0:current+1);
 const lightbox=document.getElementById('lightbox'),lightboxImage=document.getElementById('lightboxImage'),lightboxCaption=document.getElementById('lightboxCaption');
 function openPhoto(){const page=pages[current],photo=page.querySelector('.photo'),heading=page.querySelector('h1');if(!photo)return;lightboxImage.src=photo.currentSrc||photo.src;lightboxImage.alt=photo.alt||'Фотография';lightboxCaption.textContent=heading?heading.innerText.replace(/\\n/g,' '):'';lightbox.classList.add('open');document.body.style.overflow='hidden'}
 function closePhoto(){lightbox.classList.remove('open');document.body.style.overflow=''}

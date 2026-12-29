@@ -1005,6 +1005,68 @@ button{ -webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media(max-width:600px){.lira-note{padding:9px 11px;margin-top:7px;gap:3px;font-size:12px;line-height:1.28}.lira-note strong{font-size:8px}.final-page .personal-wish{font-size:12px;line-height:1.28;padding:9px 11px;margin-top:7px}.final-page .lira-note{margin-top:6px}}
 @media(max-height:700px){.final-page .personal-wish{font-size:13px;line-height:1.35;padding:10px 12px}.final-page .lira-note{font-size:12px;line-height:1.3;padding:8px 11px;margin-top:6px}}
 
+
+/* Редакционная полировка: контраст, типографика и свободное пространство */
+:root{--text-main:#f3ead8;--text-soft:#d9d4ca;--gold-main:#f2d18a;--gold-deep:#c99b52}
+body{color:var(--text-main)}
+.kicker,.intro-kicker{color:#d8c49c}
+.sub,.message,.personal-wish,.lira-note,.intro-copy{color:var(--text-main)}
+.intro-hint span{color:#e5dfd3}
+.festive-note{color:#f0e5cf}
+.count{color:#d8c9a8}
+.page h1,.intro-title{color:#f2d18a}
+.page .message strong,.intro-copy strong{color:#f5d58d}
+.signature{color:#f0d18a}
+.page.active{gap:clamp(7px,1.15vh,13px)}
+.page h1{margin:2px 0 5px}
+.page .sub{line-height:1.48;margin:5px auto 9px}
+.page .message{line-height:1.55;max-width:620px}
+.page .photo-frame{margin:clamp(9px,1.5vh,17px) auto}
+.page .text-garland{margin:9px auto 3px}
+.page .festive-note{margin-top:5px;padding:7px 15px;line-height:1.45}
+.page .rule{margin:13px auto}
+.page .signature{margin-top:9px;line-height:1.15}
+.personal-wish{line-height:1.62;padding:19px 22px}
+.lira-note{line-height:1.55;padding:15px 20px}
+.final-page{justify-content:flex-start!important;gap:9px!important;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b99155 transparent;padding:8px 12px 18px}
+.final-page .final-emblem{flex:0 0 auto;margin:5px auto 7px}
+.final-page h1{margin:0 0 4px}
+.final-page .message{margin:0 auto}
+.final-page .rule{margin:6px auto}
+.final-page .signature{margin:0 auto}
+.final-page .sub{margin:0 auto 2px}
+.final-page .personal-wish{margin:3px auto 0}
+.final-page .lira-note{margin:2px auto 0}
+.nav{margin-top:clamp(8px,1.5vh,15px)}
+.count{margin-top:7px}
+@media(max-width:600px){
+ .page.active{gap:5px}
+ .page .sub{line-height:1.35;margin:3px auto 5px}
+ .page .message{line-height:1.38}
+ .page .photo-frame{margin:5px auto 7px}
+ .page .text-garland{margin:4px auto 1px}
+ .page .festive-note{padding:5px 9px;margin-top:3px;line-height:1.3}
+ .page .rule{margin:7px auto}
+ .page .signature{margin-top:4px}
+ .personal-wish{line-height:1.42;padding:12px 13px}
+ .lira-note{line-height:1.38;padding:10px 12px}
+ .final-page{gap:6px!important;padding:4px 5px 14px}
+ .final-page .final-emblem{width:62px;height:62px;font-size:32px;margin:2px auto 4px}
+ .final-page h1{font-size:clamp(28px,5vh,39px);line-height:1.02}
+ .final-page .message{font-size:clamp(12px,1.8vh,15px);line-height:1.35}
+ .final-page .personal-wish{font-size:13px;line-height:1.4;padding:11px 12px}
+ .final-page .lira-note{font-size:12px;line-height:1.35;padding:9px 11px}
+}
+@media(max-height:700px){
+ .page.active{gap:4px}
+ .page .rule{margin:6px auto}
+ .final-page{gap:5px!important}
+ .final-page .final-emblem{width:58px;height:58px;font-size:30px}
+ .final-page .personal-wish{font-size:13px;line-height:1.35;padding:9px 11px}
+ .final-page .lira-note{font-size:12px;line-height:1.3;padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){.final-page{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>

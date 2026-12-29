@@ -531,6 +531,13 @@ main{width:min(820px,92vw)!important;height:auto!important;min-height:calc(100sv
  .present-button.opening .present-box{animation:none!important}
 }
 
+/* Финальный штрих: мягкое свечение и аккуратная глубина сцены */
+main{border-color:#e4c477;box-shadow:0 26px 90px #000c,0 0 0 1px #fff2c222,0 0 42px #d6ad5b2b,inset 0 1px #fff5d4}
+.intro-card{backdrop-filter:blur(16px);box-shadow:0 24px 100px #000c,0 0 48px #e6bd6655,inset 0 1px #fff7d866}
+.present-button:focus-visible,.nav button:focus-visible,.sound-toggle:focus-visible,.intro-skip:focus-visible{outline:2px solid #fff0b8;outline-offset:5px}
+.photo-frame{box-shadow:0 0 0 1px #fff4d8,0 0 24px #e5bc6688,0 15px 34px #0009,inset 0 1px #fff9d8}
+@media(max-width:600px){.photo-frame{box-shadow:0 0 0 1px #fff4d8,0 0 16px #e5bc6677,0 10px 24px #0009}}
+@media(prefers-reduced-motion:reduce){.gift-decor,.bulb,.garland-bulb,.aurora:before,.aurora:after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -590,8 +597,41 @@ const soundToggle=document.getElementById('soundToggle');
 function audio(){if(!soundEnabled)return null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
 function tone(ctx,f1,f2,start,duration,type='sine',volume=.12){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f1,start);o.frequency.exponentialRampToValueAtTime(Math.max(1,f2),start+duration);g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(volume,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+duration);o.connect(g);g.connect(ctx.destination);o.start(start);o.stop(start+duration+.03)}
 function noisePop(ctx,start,duration,volume){const n=Math.floor(ctx.sampleRate*duration),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=buf;filter.type='highpass';filter.frequency.value=700;gain.gain.setValueAtTime(volume,start);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(start);src.stop(start+duration)}
-function playOpeningSound(){const ctx=audio();if(!ctx)return;const t=ctx.currentTime;tone(ctx,520,1150,t,.48,'sine',.055);tone(ctx,100,55,t+.48,.24,'triangle',.2);noisePop(ctx,t+.49,.28,.42);[.9,1.28,1.68].forEach((delay,i)=>{tone(ctx,420+i*85,1350+i*120,t+delay,.42,'sine',.035);noisePop(ctx,t+delay+.39,.34,.18)})}
-if(soundToggle){soundToggle.addEventListener('click',()=>{soundEnabled=!soundEnabled;soundToggle.textContent='Звук: '+(soundEnabled?'включён':'выключен');soundToggle.setAttribute('aria-pressed',String(soundEnabled));if(soundEnabled)audio()})}
+function playOpeningSound(){
+ const ctx=audio();if(!ctx)return;const t=ctx.currentTime;
+ // Плотный хлопок: короткий воздушный удар, низкий корпус и несколько затухающих щелчков.
+ noisePop(ctx,t,.24,.34);
+ tone(ctx,145,42,t,.34,'triangle',.24);
+ tone(ctx,760,180,t+.012,.11,'sawtooth',.045);
+ [.055,.105,.17,.245].forEach((d,i)=>noisePop(ctx,t+d,.055-i*.008,.12-i*.018));
+ tone(ctx,190,75,t+.22,.42,'sine',.075);
+}
+let ambienceTimer=0,ambienceStarted=false;
+function distantFirework(){
+ const ctx=audio();if(!ctx||!soundEnabled||document.hidden)return;
+ const t=ctx.currentTime,delay=.0;
+ // Тихий свистящий подъём и далёкий раскат с мелкими искрами.
+ const launch=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.72),ctx.sampleRate),ld=launch.getChannelData(0);
+ for(let i=0;i<ld.length;i++)ld[i]=(Math.random()*2-1)*(.18+Math.random()*.12);
+ const src=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),lg=ctx.createGain();
+ src.buffer=launch;bp.type='bandpass';bp.frequency.setValueAtTime(500,t);bp.frequency.exponentialRampToValueAtTime(2100,t+.65);bp.Q.value=1.2;
+ lg.gain.setValueAtTime(.0001,t);lg.gain.linearRampToValueAtTime(.018,t+.12);lg.gain.exponentialRampToValueAtTime(.0001,t+.72);
+ src.connect(bp);bp.connect(lg);lg.connect(ctx.destination);src.start(t);src.stop(t+.73);
+ const boom=t+.78+Math.random()*.18;
+ noisePop(ctx,boom,.72,.075);
+ tone(ctx,88,34,boom,.9,'sine',.065);
+ tone(ctx,170,58,boom+.025,.58,'triangle',.025);
+ for(let i=0;i<8;i++){const d=boom+.08+Math.random()*.5;noisePop(ctx,d,.09+Math.random()*.08,.018+Math.random()*.018)}
+}
+function scheduleAmbience(){
+ clearTimeout(ambienceTimer);
+ if(!soundEnabled||document.hidden||!ambienceStarted)return;
+ ambienceTimer=setTimeout(()=>{distantFirework();scheduleAmbience()},5200+Math.random()*4300);
+}
+function startAmbience(){if(!soundEnabled)return;ambienceStarted=true;audio();if(!ambienceTimer){distantFirework();scheduleAmbience()}}
+function stopAmbience(){clearTimeout(ambienceTimer);ambienceTimer=0}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAmbience();else if(soundEnabled&&ambienceStarted)scheduleAmbience()});
+if(soundToggle){soundToggle.addEventListener('click',()=>{soundEnabled=!soundEnabled;soundToggle.textContent='Звук: '+(soundEnabled?'включён':'выключен');soundToggle.setAttribute('aria-pressed',String(soundEnabled));if(soundEnabled){audio();if(ambienceStarted)scheduleAmbience()}else stopAmbience()})}
 let voiceEnabled=true;
 const voiceToggle=document.getElementById('voiceToggle');
 let voiceRun=0;
@@ -601,8 +641,8 @@ if(voiceToggle){voiceToggle.addEventListener('click',()=>{voiceEnabled=!voiceEna
 function pageSpeechText(page){const parts=[];const topKicker=document.querySelector('main > .kicker');if(topKicker)parts.push(topKicker.innerText);const localKicker=page.querySelector('.kicker');if(localKicker)parts.push(localKicker.innerText);['h1','.sub','.message','.signature','.personal-wish'].forEach(sel=>{const el=page.querySelector(sel);if(el)parts.push(el.innerText)});return parts.join('. ').replace(/\\s+/g,' ').trim()}
 function speakPage(index){if(!voiceEnabled)return;const page=pages[index];if(page)speakText(pageSpeechText(page))}
 function dismissIntro(readPage=true){if(!intro)return;intro.classList.add('hide');if(readPage)setTimeout(()=>speakPage(current),350)}
-if(intro&&openPresent){openPresent.addEventListener('click',()=>{if(openPresent.classList.contains('opening'))return;playOpeningSound();openPresent.classList.add('opening');for(let i=0;i<90;i++){const bit=document.createElement('i');bit.className='spark';const angle=Math.random()*Math.PI*2,dist=100+Math.random()*Math.max(innerWidth,innerHeight)*.52;bit.style.setProperty('--sx',(Math.cos(angle)*dist)+'px');bit.style.setProperty('--sy',(Math.sin(angle)*dist)+'px');bit.style.setProperty('--dur',(0.75+Math.random()*.95)+'s');bit.style.left=(35+Math.random()*30)+'%';bit.style.top=(42+Math.random()*20)+'%';introBurst.appendChild(bit)}const introText='У тебя есть сюрприз. Тут кое-что спрятано. И это не очередная открытка из интернета. Нажми на подарок, чтобы открыть.';speakText(introText,()=>dismissIntro(true));setTimeout(()=>{intro.querySelector('.intro-title').textContent='С Новым годом! ❤️';intro.querySelector('.intro-copy').innerHTML='Пусть впереди будет много счастливых моментов.<br>А теперь смотри, что я для тебя приготовил…';},450);setTimeout(()=>{if(!intro.classList.contains('hide'))dismissIntro(true)},9000);});}
-const skipIntro=document.getElementById('skipIntro');if(skipIntro)skipIntro.addEventListener('click',()=>{stopVoice();dismissIntro(true)});
+if(intro&&openPresent){openPresent.addEventListener('click',()=>{if(openPresent.classList.contains('opening'))return;playOpeningSound();startAmbience();openPresent.classList.add('opening');for(let i=0;i<90;i++){const bit=document.createElement('i');bit.className='spark';const angle=Math.random()*Math.PI*2,dist=100+Math.random()*Math.max(innerWidth,innerHeight)*.52;bit.style.setProperty('--sx',(Math.cos(angle)*dist)+'px');bit.style.setProperty('--sy',(Math.sin(angle)*dist)+'px');bit.style.setProperty('--dur',(0.75+Math.random()*.95)+'s');bit.style.left=(35+Math.random()*30)+'%';bit.style.top=(42+Math.random()*20)+'%';introBurst.appendChild(bit)}const introText='У тебя есть сюрприз. Тут кое-что спрятано. И это не очередная открытка из интернета. Нажми на подарок, чтобы открыть.';speakText(introText,()=>dismissIntro(true));setTimeout(()=>{intro.querySelector('.intro-title').textContent='С Новым годом! ❤️';intro.querySelector('.intro-copy').innerHTML='Пусть впереди будет много счастливых моментов.<br>А теперь смотри, что я для тебя приготовил…';},450);setTimeout(()=>{if(!intro.classList.contains('hide'))dismissIntro(true)},9000);});}
+const skipIntro=document.getElementById('skipIntro');if(skipIntro)skipIntro.addEventListener('click',()=>{stopVoice();startAmbience();dismissIntro(true)});
 
 document.querySelectorAll('.page').forEach(page=>{
  const photo=page.querySelector('.photo');

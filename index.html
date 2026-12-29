@@ -1390,6 +1390,7 @@ main>.star{flex:0 0 auto;margin:0 0 5px;font-size:20px;line-height:1}
 }
 </style>
 
+<link rel="preload" as="image" href="/new-year-for-best-friend/photo-1.webp?v=3" fetchpriority="high">
 </head>
 <body>
 <canvas id="fireworks" aria-hidden="true"></canvas>
@@ -2433,6 +2434,23 @@ main{box-sizing:border-box!important}
 .present-button:after{left:calc(50% - 9px)!important;top:41px!important;width:18px!important;height:18px!important;border:1px solid #fff0bd!important;background:radial-gradient(circle at 30% 25%,#fff8d8,#d6a13d 58%,#87551d)!important;box-shadow:0 2px 5px #0008,inset 0 1px 2px #fff9!important}
 @media(max-width:700px){.present-button{width:min(230px,76vw)!important;height:198px!important;margin:4px auto 7px!important}.present-box{left:21px!important;right:21px!important;bottom:8px!important;height:114px!important}.present-lid{left:11px!important;right:11px!important;top:63px!important;height:35px!important}.present-bow{top:25px!important;transform:translateX(-50%) scale(.94)!important}.present-button:after{top:36px!important}}
 @media(max-width:390px){.present-button{width:216px!important;height:186px!important}.present-box{left:19px!important;right:19px!important;bottom:7px!important;height:106px!important}.present-lid{left:10px!important;right:10px!important;top:59px!important;height:33px!important}.present-bow{top:22px!important;transform:translateX(-50%) scale(.88)!important}.present-button:after{top:32px!important}}
+</style>
+
+
+
+<style id="final-performance-accessibility">
+/* Final safe polish: faster first frame, clearer keyboard focus, calmer mobile rendering. */
+button{touch-action:manipulation}
+button:focus-visible,[role="button"]:focus-visible{outline:2px solid #fff0bd;outline-offset:4px}
+img{image-rendering:auto}
+@media(max-width:700px){
+  .aurora:before,.aurora:after{filter:blur(34px)}
+  .glint{animation-duration:6s}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .present-button,.present-button *,.festive-atmosphere *,.festive-ornaments *,.snow,.aurora:before,.aurora:after{animation:none!important}
+}
 </style>
 
 </body>

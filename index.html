@@ -92,6 +92,20 @@ main{
 }
 @media(prefers-reduced-motion:reduce){#fireworks{display:none}}
 
+
+/* Санта на оленьей упряжке: праздничный пролёт над ночным небом */
+.santa-flight{position:fixed;z-index:8;top:clamp(58px,13vh,135px);left:0;width:min(430px,88vw);height:auto;pointer-events:none;filter:drop-shadow(0 5px 10px #02081799);animation:santa-cross 27s linear infinite;will-change:transform}
+.santa-flight svg{display:block;width:100%;height:auto;overflow:visible}
+.santa-flight .sleigh{animation:sleigh-rock 1.8s ease-in-out infinite alternate;transform-origin:75% 65%}
+.santa-flight .reindeer{animation:reindeer-fly .55s ease-in-out infinite alternate;transform-origin:center}
+.santa-flight .reindeer:nth-of-type(2){animation-delay:-.2s}
+.santa-flight .reindeer:nth-of-type(3){animation-delay:-.4s}
+@keyframes santa-cross{from{transform:translate3d(-460px,0,0)}to{transform:translate3d(calc(100vw + 460px),-18px,0)}}
+@keyframes sleigh-rock{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes reindeer-fly{from{translate:0 0}to{translate:0 -4px}}
+@media(max-width:480px){.santa-flight{width:min(330px,88vw);top:clamp(72px,12vh,115px);animation-duration:23s}}
+@media(prefers-reduced-motion:reduce){.santa-flight,.santa-flight *{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -117,6 +131,62 @@ main{
 <path d="M17 104 L6 111 M103 104 L114 111" stroke="#f2c5a0" stroke-width="7" stroke-linecap="round"/>
 <path d="M58 14 Q69 8 79 15" fill="none" stroke="#ffdf91" stroke-width="3" stroke-linecap="round"/>
 </svg></div>
+
+<div class="santa-flight" aria-hidden="true">
+<svg viewBox="0 0 470 165" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="santaRed" x2="0" y2="1"><stop stop-color="#ff6475"/><stop offset="1" stop-color="#a81738"/></linearGradient>
+ <linearGradient id="sleighGold" x2="0" y2="1"><stop stop-color="#ffe9a1"/><stop offset="1" stop-color="#bd7921"/></linearGradient>
+</defs>
+<!-- волшебный след -->
+<path d="M12 91 Q110 60 200 88 T420 75" fill="none" stroke="#d7efff" stroke-width="2" stroke-dasharray="3 10" opacity=".65"/>
+<g fill="#fff2b5" opacity=".9"><circle cx="34" cy="73" r="2"/><circle cx="105" cy="50" r="2.5"/><circle cx="187" cy="70" r="2"/><circle cx="410" cy="42" r="2.5"/></g>
+<!-- упряжка из трёх оленей -->
+<g class="reindeer" transform="translate(22 27)" stroke="#75452f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M25 51 Q42 32 64 43 L76 55 Q83 61 74 68 L48 69 Q34 67 25 51Z" fill="#a96b43"/>
+ <path d="M61 45 Q67 27 81 30 L91 40 L80 51Z" fill="#b8794b"/><path d="M84 33 Q91 22 86 13 M88 28 Q101 22 101 14 M82 27 Q76 17 78 9" fill="none" stroke="#e8c18a" stroke-width="4"/>
+ <circle cx="84" cy="37" r="2.5" fill="#241b20" stroke="none"/><circle cx="93" cy="43" r="4" fill="#d64a50" stroke="none"/>
+ <path d="M38 66 L33 88 M62 66 L66 87 M27 53 L15 42" fill="none"/>
+ <path d="M15 42 Q9 34 15 28" fill="none" stroke="#e9c88d" stroke-width="3"/>
+ <path d="M34 85 L26 88 M66 85 L73 88" fill="none" stroke-width="4"/>
+</g>
+<g class="reindeer" transform="translate(105 18) scale(.92)" stroke="#75452f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M25 51 Q42 32 64 43 L76 55 Q83 61 74 68 L48 69 Q34 67 25 51Z" fill="#b8794b"/>
+ <path d="M61 45 Q67 27 81 30 L91 40 L80 51Z" fill="#c68a58"/><path d="M84 33 Q91 22 86 13 M88 28 Q101 22 101 14 M82 27 Q76 17 78 9" fill="none" stroke="#e8c18a" stroke-width="4"/>
+ <circle cx="84" cy="37" r="2.5" fill="#241b20" stroke="none"/><circle cx="93" cy="43" r="4" fill="#d64a50" stroke="none"/>
+ <path d="M38 66 L33 88 M62 66 L66 87 M27 53 L15 42" fill="none"/><path d="M34 85 L26 88 M66 85 L73 88" fill="none" stroke-width="4"/>
+</g>
+<g class="reindeer" transform="translate(190 27) scale(.82)" stroke="#75452f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M25 51 Q42 32 64 43 L76 55 Q83 61 74 68 L48 69 Q34 67 25 51Z" fill="#a96b43"/>
+ <path d="M61 45 Q67 27 81 30 L91 40 L80 51Z" fill="#b8794b"/><path d="M84 33 Q91 22 86 13 M88 28 Q101 22 101 14 M82 27 Q76 17 78 9" fill="none" stroke="#e8c18a" stroke-width="4"/>
+ <circle cx="84" cy="37" r="2.5" fill="#241b20" stroke="none"/><circle cx="93" cy="43" r="4" fill="#d64a50" stroke="none"/>
+ <path d="M38 66 L33 88 M62 66 L66 87 M27 53 L15 42" fill="none"/><path d="M34 85 L26 88 M66 85 L73 88" fill="none" stroke-width="4"/>
+</g>
+<!-- упряжные линии -->
+<path d="M95 77 Q145 91 218 86 M175 77 Q205 93 235 89 M257 79 Q272 83 287 88" fill="none" stroke="#e8c98c" stroke-width="2.5" stroke-dasharray="5 4"/>
+<g class="sleigh">
+ <!-- сани -->
+ <path d="M277 111 Q323 124 389 108 Q401 104 407 93" fill="none" stroke="url(#sleighGold)" stroke-width="7" stroke-linecap="round"/>
+ <path d="M286 83 Q332 67 384 83 L373 111 Q326 119 292 105Z" fill="url(#sleighRed)" stroke="#ffe2a0" stroke-width="3"/>
+ <path d="M294 82 Q337 69 380 82" fill="none" stroke="#fff0c1" stroke-width="5"/>
+ <!-- мешок и подарки -->
+ <path d="M342 77 Q330 55 347 42 Q371 35 382 57 L377 83Z" fill="#b51f43" stroke="#fff0c1" stroke-width="2.5"/>
+ <path d="M348 47 Q361 54 376 46" fill="none" stroke="#f6d47d" stroke-width="4"/>
+ <rect x="304" y="58" width="27" height="25" rx="3" fill="#2f9b68" stroke="#fff0c1" stroke-width="2"/><path d="M317 58 V83 M304 70 H331" stroke="#f8d36f" stroke-width="4"/>
+ <rect x="375" y="61" width="23" height="21" rx="3" fill="#f3bd3c" stroke="#fff0c1" stroke-width="2"/><path d="M386 61 V82 M375 71 H398" stroke="#c52d4c" stroke-width="3"/>
+ <!-- дед мороз -->
+ <path d="M306 68 Q292 47 310 33 Q330 22 347 39 L353 65 Q338 82 316 77Z" fill="url(#santaRed)" stroke="#79152f" stroke-width="3"/>
+ <circle cx="329" cy="39" r="14" fill="#f2c5a0"/><path d="M315 36 Q319 19 338 24 L345 37Z" fill="#d92e4e" stroke="#8e1834" stroke-width="3"/>
+ <path d="M314 28 Q329 33 343 27" fill="none" stroke="#fff4df" stroke-width="7" stroke-linecap="round"/>
+ <path d="M317 48 Q329 58 342 47 Q341 67 329 68 Q316 65 317 48Z" fill="#fff4df" stroke="#d7b18b" stroke-width="2"/>
+ <circle cx="324" cy="40" r="2" fill="#382536"/><circle cx="335" cy="40" r="2" fill="#382536"/>
+ <path d="M320 75 L311 91 M343 74 L351 88" stroke="#f2c5a0" stroke-width="7" stroke-linecap="round"/>
+ <path d="M307 91 L359 91" stroke="#f3d37e" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g fill="#ffe9a8"><path d="M236 24l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M445 91l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+</svg>
+</div>
+
 <main>
 <div class="kicker">маленькая история для тебя</div><div class="star">✧</div>
 <section class="page active"><h1>С Новым<br>годом!</h1><p class="sub">Шесть страниц. Несколько фотографий. И много слов, которые давно заслужили быть сказанными.</p><img class="photo" src="/new-year-for-best-friend/photo-1.webp?v=2" alt="Фотография для поздравления"><p class="message">Пусть новый год начнётся с хороших новостей, тёплых встреч и ощущения, что впереди действительно много прекрасного.</p></section>

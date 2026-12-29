@@ -363,6 +363,43 @@ main{width:min(900px,96vw);padding:clamp(22px,3.8vh,42px) clamp(20px,4vw,48px)}
  .present-button,.present-button:before,.present-button *{transition:none!important}
 }
 
+
+/* Исправление компоновки: декор поверх сцены, фотографии без обрезки */
+html{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
+body{height:auto!important;min-height:100svh;overflow-x:hidden!important;overflow-y:auto!important}
+main{width:min(820px,92vw)!important;height:auto!important;min-height:calc(100svh - 24px)!important;margin:12px auto!important;padding:clamp(22px,4vw,42px)!important;overflow:visible!important;justify-content:flex-start!important;gap:0!important}
+.page.active{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-height:0!important;max-height:none!important;overflow:visible!important;gap:10px!important;width:100%}
+.photo-frame{display:flex!important;align-items:center;justify-content:center;width:fit-content!important;max-width:min(86vw,680px)!important;min-height:0!important;padding:12px!important;margin:12px auto 16px!important;flex:0 1 auto!important}
+.photo-frame .photo{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:38svh!important;object-fit:contain!important;object-position:center!important;flex:0 1 auto!important}
+.tree-scene,.hanging-toy,.gift-decor{z-index:4!important}
+.tree-scene{width:clamp(58px,8vw,104px)!important;height:clamp(130px,20vh,205px)!important;bottom:1vh!important;opacity:.94!important}
+.tree-scene.left{left:0!important}.tree-scene.right{right:0!important}
+.decor-tree,.decor-snowman{display:none!important}
+.hanging-toy{z-index:4!important}
+@media(max-width:700px){
+ main{width:94vw!important;padding:30px 14px 24px!important}
+ .page.active{gap:7px!important}
+ .photo-frame{max-width:84vw!important;padding:9px!important;margin:8px auto 12px!important}
+ .photo-frame .photo{max-height:34svh!important}
+ .tree-scene{width:52px!important;height:120px!important;bottom:1vh!important;opacity:.88!important}
+ .tree-scene.left{left:-2px!important}.tree-scene.right{right:-2px!important}
+ .tree-scene .tier.one{top:16px;--w:21px;--h:37px}
+ .tree-scene .tier.two{top:35px;--w:31px;--h:47px}
+ .tree-scene .tier.three{top:59px;--w:41px;--h:55px}
+ .tree-scene .trunk{height:17px;width:12px;left:calc(50% - 6px)}
+ .tree-scene .bauble{width:7px;height:7px}
+ .tree-scene .b1{top:44px}.tree-scene .b2{top:64px}.tree-scene .b3{top:82px}.tree-scene .b4{top:94px}
+ .hanging-toy{top:40px;opacity:.85}
+ .gift-decor{opacity:.68!important;transform:scale(.7)!important}
+}
+@media(max-height:650px){
+ .photo-frame .photo{max-height:42svh!important}
+ .page.active{gap:6px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .tree-scene .tree-star,.hanging-toy{animation:none!important}
+}
+
 </style>
 </head>
 <body>

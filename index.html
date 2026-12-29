@@ -267,6 +267,102 @@ main{height:calc(100svh - 20px);min-height:0;margin:10px auto;padding:clamp(18px
 @media(max-width:600px){.nav-dots{gap:8px;margin-top:7px}.nav-dot{width:6px;height:6px}}
 @media(prefers-reduced-motion:reduce){.nav-dot,.intro-skip{transition:none!important}.final-emblem{animation:none!important}}
 
+
+/* Большой финальный редизайн: просторная фоторамка, живая коробка и праздничная сцена */
+main{width:min(900px,96vw);padding:clamp(22px,3.8vh,42px) clamp(20px,4vw,48px)}
+.photo-frame{width:min(690px,88vw);padding:16px;margin:clamp(12px,2.2vh,24px) auto;min-height:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff0b8 0%,#d4a34e 28%,#fff0bd 52%,#95652b 78%,#f2d27e 100%);box-shadow:0 0 0 2px #fff3cb,0 0 0 7px #d6ad5c25,0 0 32px #e5bc66bb,0 20px 48px #000a,inset 0 2px 5px #fff9}
+.photo-frame .photo{display:block;width:100%;height:clamp(250px,42vh,410px);max-height:46vh;object-fit:contain;object-position:center;background:radial-gradient(ellipse,#29364b,#0b1220);border:4px solid #fff9e8;border-radius:12px;box-shadow:0 10px 28px #0008}
+.page.active{gap:clamp(3px,.8vh,10px)}
+.page h1{font-size:clamp(48px,8vw,88px)}
+.page .message{font-size:clamp(20px,2.7vw,25px);line-height:1.48}
+.page .sub{font-size:clamp(19px,2.6vw,24px)}
+.nav button{padding:14px 24px;font-size:13px}
+.count{font-size:11px}
+.garland-edge.top,.garland-edge.bottom{height:16px}
+.garland-bulb{width:9px;height:13px}
+.present-button{width:270px;height:235px;transform-style:preserve-3d;filter:drop-shadow(0 18px 18px #0009)}
+.present-box{left:20px;right:20px;bottom:8px;height:142px;border-radius:10px;background:linear-gradient(100deg,#641027 0%,#a91638 18%,#ed4661 48%,#a51a3c 78%,#4e0b24 100%);box-shadow:inset 16px 0 22px #ff9a9a2a,inset -20px 0 28px #350817aa,0 14px 22px #0008}
+.present-box:before{left:99px;width:38px;background:linear-gradient(90deg,#996323,#ffe9a7 35%,#fff8d8 52%,#b77d2e)}
+.present-box:after{height:16px;background:linear-gradient(#ffb3a5bb,transparent)}
+.present-lid{left:8px;right:8px;top:38px;height:46px;transform-origin:12% 100%;transition:transform .95s cubic-bezier(.18,.85,.25,1),filter .7s}
+.present-lid:before{left:101px;width:38px;background:linear-gradient(90deg,#bd8738,#fff2c4 48%,#a56b28)}
+.present-bow{left:96px;top:-3px;width:82px;height:62px;transform-origin:50% 80%;transition:transform .9s cubic-bezier(.18,.85,.25,1)}
+.present-bow:before,.present-bow:after{top:7px;width:43px;height:34px;border-radius:78% 18% 72% 20%;box-shadow:inset 3px 4px 6px #fff9,0 5px 8px #0007}
+.present-bow:before{left:0;transform:rotate(30deg)}
+.present-bow:after{left:39px;transform:scaleX(-1) rotate(30deg)}
+.present-button:after{left:126px;top:25px;width:20px;height:20px}
+.present-button:before{content:"";position:absolute;z-index:0;left:45px;right:45px;bottom:115px;height:0;border-radius:50%;background:radial-gradient(ellipse,#fff5bf 0%,#f4c85a99 35%,transparent 72%);opacity:0;filter:blur(8px);pointer-events:none}
+.present-button.opening .present-lid{transform:translate(-48px,-82px) rotate(-43deg);filter:brightness(1.2)}
+.present-button.opening .present-bow{transform:translate(-35px,-72px) rotate(-32deg) scale(1.12)}
+.present-button.opening:before{animation:treasure-glow 1.15s .22s ease-out forwards}
+.present-button.opening .present-box{animation:box-pop .8s .28s cubic-bezier(.2,.8,.2,1)}
+.present-button.opening .present-bow:before{animation:bow-flutter .7s .3s ease-in-out 2 alternate}
+@keyframes treasure-glow{0%{height:0;opacity:0}35%{height:105px;opacity:1}100%{height:135px;opacity:.25}}
+@keyframes bow-flutter{to{transform:rotate(42deg) scale(1.08)}}
+@keyframes box-pop{0%,100%{transform:scale(1)}35%{transform:scale(1.09) translateY(-7px);filter:brightness(1.5)}65%{transform:scale(.99)}}
+.intro-card{width:min(610px,95vw);padding:38px 26px 40px;box-shadow:0 28px 110px #000c,0 0 0 1px #fff2c233,0 0 55px #e6bd6677,inset 0 1px #fff7d955}
+.intro-title{font-size:clamp(42px,8vw,64px)}
+.intro-copy{font-size:clamp(18px,3vw,22px)}
+.intro-hint{font-size:11px}
+.intro-burst i{font-size:clamp(22px,5vw,38px)}
+/* Ёлочки, стеклянные шары, звёзды и игрушки по краям открытки */
+.tree-scene{position:fixed;z-index:2;bottom:2vh;width:clamp(78px,11vw,142px);height:clamp(145px,22vh,230px);pointer-events:none;filter:drop-shadow(0 12px 12px #0009);opacity:.96}
+.tree-scene.left{left:1.5vw}.tree-scene.right{right:1.5vw;transform:scale(.82);transform-origin:bottom right}
+.tree-scene .tree-star{position:absolute;top:-9px;left:calc(50% - 13px);font-size:27px;color:#ffe9a1;text-shadow:0 0 12px #ffe28a,0 0 24px #ffcf5c;animation:star-shine 1.8s ease-in-out infinite alternate}
+.tree-scene .tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid var(--green);filter:drop-shadow(0 5px 3px #061b16)}
+.tree-scene .tier.one{top:20px;--w:35px;--h:55px;--green:#287d5b}
+.tree-scene .tier.two{top:48px;--w:49px;--h:68px;--green:#176448}
+.tree-scene .tier.three{top:82px;--w:64px;--h:82px;--green:#104d3e}
+.tree-scene .trunk{position:absolute;bottom:0;left:calc(50% - 10px);width:20px;height:27px;background:linear-gradient(90deg,#5b321e,#a66a36,#4a291b);border-radius:2px}
+.tree-scene .bauble{position:absolute;z-index:2;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fffbd8,#f5c85a 35%,#9b5422 100%);box-shadow:0 0 9px #ffe08a99,inset -2px -2px 3px #53281777}
+.tree-scene .bauble.b2{background:radial-gradient(circle at 30% 25%,#fff,#ff8da2 34%,#9c173b 100%);box-shadow:0 0 9px #ff668288}
+.tree-scene .bauble.b3{background:radial-gradient(circle at 30% 25%,#fff,#8ce6d0 34%,#17634d 100%);box-shadow:0 0 9px #75e9c488}
+.tree-scene .b1{left:34%;top:61px}.tree-scene .b2{left:57%;top:89px}.tree-scene .b3{left:28%;top:119px}.tree-scene .b4{left:68%;top:143px}
+@keyframes star-shine{from{transform:scale(.85) rotate(-8deg);filter:brightness(.85)}to{transform:scale(1.15) rotate(8deg);filter:brightness(1.5)}}
+.hanging-toy{position:fixed;z-index:2;top:48px;width:38px;height:74px;pointer-events:none;transform-origin:top center;animation:toy-swing 4.5s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px #0008)}
+.hanging-toy:before{content:"";position:absolute;left:18px;top:0;height:24px;border-left:1px solid #e6ca8b}
+.hanging-toy:after{content:"";position:absolute;left:7px;top:22px;width:24px;height:29px;border:2px solid #ffe6a0;border-radius:48%;background:radial-gradient(circle at 30% 25%,#fff,#ff738a 30%,#9d1838 78%);box-shadow:inset -4px -4px 6px #260b1c88,0 0 14px #f4cf77aa}
+.hanging-toy.left{left:17vw}.hanging-toy.right{right:17vw;animation-delay:-2s;transform:scale(.82)}
+@keyframes toy-swing{from{rotate:-10deg}to{rotate:10deg}}
+@media(max-width:700px){
+ main{width:97vw;padding:30px 14px 20px}
+ .page h1{font-size:clamp(34px,6.8vw,54px)}
+ .page .message{font-size:clamp(15px,3.8vw,19px);line-height:1.32}
+ .page .sub{font-size:clamp(15px,3.8vw,19px)}
+ .photo-frame{width:min(88vw,560px);padding:10px;margin:8px auto}
+ .photo-frame .photo{height:clamp(175px,30vh,270px);max-height:32vh}
+ .present-button{width:240px;height:210px;transform:scale(.94)}
+ .present-box{height:126px}
+ .present-box:before{left:87px;width:34px}
+ .present-lid:before{left:88px;width:34px}
+ .present-bow{left:83px;transform:scale(.9);transform-origin:top left}
+ .present-button:after{left:112px}
+ .tree-scene{width:66px;height:128px;opacity:.72;bottom:1vh}
+ .tree-scene .tier.one{top:16px;--w:26px;--h:43px}.tree-scene .tier.two{top:38px;--w:37px;--h:52px}.tree-scene .tier.three{top:64px;--w:48px;--h:62px}
+ .tree-scene .trunk{height:19px;width:14px;left:calc(50% - 7px)}
+ .tree-scene .bauble{width:8px;height:8px}.tree-scene .b1{top:47px}.tree-scene .b2{top:68px}.tree-scene .b3{top:89px}.tree-scene .b4{top:103px}
+ .hanging-toy{top:42px;transform:scale(.72)}.hanging-toy.left{left:7vw}.hanging-toy.right{right:7vw}
+ .intro-card{padding:28px 14px 30px}
+}
+@media(max-width:480px){
+ .photo-frame{width:88vw;padding:8px}
+ .photo-frame .photo{height:clamp(150px,27vh,220px);max-height:29vh}
+ .page.active{gap:2px}
+ .page .message{font-size:clamp(13px,3.45vw,16px);line-height:1.22}
+ .page h1{font-size:clamp(29px,7vw,42px)}
+ .nav button{padding:10px 15px;font-size:10px}
+ .tree-scene.left{left:-8px}.tree-scene.right{right:-8px}
+ .hanging-toy{opacity:.7}
+}
+@media(max-height:700px){
+ .photo-frame .photo{height:clamp(145px,28vh,245px);max-height:30vh}
+ .tree-scene{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){
+ .tree-scene .tree-star,.hanging-toy{animation:none!important}
+ .present-button,.present-button:before,.present-button *{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -278,6 +374,9 @@ main{height:calc(100svh - 20px);min-height:0;margin:10px auto;padding:clamp(18px
 <div class="gift-decor gold gift-right" aria-hidden="true"><i class="bow"></i><i class="ribbon"></i></div>
 <div class="gift-decor green gift-small" aria-hidden="true"><i class="bow"></i><i class="ribbon"></i></div>
 
+<div class="tree-scene left" aria-hidden="true"><span class="tree-star">★</span><i class="tier one"></i><i class="tier two"></i><i class="tier three"></i><i class="trunk"></i><i class="bauble b1"></i><i class="bauble b2"></i><i class="bauble b3"></i><i class="bauble b4"></i></div>
+<div class="tree-scene right" aria-hidden="true"><span class="tree-star">★</span><i class="tier one"></i><i class="tier two"></i><i class="tier three"></i><i class="trunk"></i><i class="bauble b1"></i><i class="bauble b2"></i><i class="bauble b3"></i><i class="bauble b4"></i></div>
+<div class="hanging-toy left" aria-hidden="true"></div><div class="hanging-toy right" aria-hidden="true"></div>
 <div class="lights" aria-hidden="true"><i class="bulb" style="--bulb:#ff6178"></i><i class="bulb" style="--bulb:#ffe18a"></i><i class="bulb" style="--bulb:#8ee5b1"></i><i class="bulb" style="--bulb:#9edbff"></i><i class="bulb" style="--bulb:#e6a8ff"></i><i class="bulb" style="--bulb:#ffe18a"></i><i class="bulb" style="--bulb:#ff6178"></i><i class="bulb" style="--bulb:#8ee5b1"></i><i class="bulb" style="--bulb:#9edbff"></i><i class="bulb" style="--bulb:#e6a8ff"></i><i class="bulb" style="--bulb:#ffe18a"></i><i class="bulb" style="--bulb:#ff6178"></i></div>
 <span class="glint one" aria-hidden="true">✦</span><span class="glint two" aria-hidden="true">✧</span><span class="glint three" aria-hidden="true">✦</span><div class="snow" aria-hidden="true"></div>
 <div class="gnome-runner" aria-hidden="true"><svg class="gnome-art" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gnomeCoat" x2="1" y2="1"><stop stop-color="#f34d65"/><stop offset="1" stop-color="#8f1735"/></linearGradient><linearGradient id="gnomeSkin" x2="0" y2="1"><stop stop-color="#ffddbd"/><stop offset="1" stop-color="#c98768"/></linearGradient></defs><ellipse cx="60" cy="133" rx="39" ry="6" fill="#07101d" opacity=".35"/><path d="M43 111L39 128M75 111L81 128" stroke="#b77b5d" stroke-width="12" stroke-linecap="round"/><path d="M25 128Q38 119 53 130L52 138H24Z M69 130Q84 119 98 128L100 138H72Z" fill="#292638" stroke="#161522" stroke-width="2"/><path d="M31 130L48 132M77 132L94 130" stroke="#d9b46b" stroke-width="3"/><path d="M22 75Q18 61 37 57Q59 48 84 58Q104 67 99 100L92 123Q60 139 28 123L20 99Q17 85 22 75Z" fill="url(#gnomeCoat)" stroke="#70162f" stroke-width="3"/><path d="M24 99Q59 113 96 98L92 122Q59 139 28 122Z" fill="#9d1c3c" opacity=".75"/><path d="M30 83Q58 92 89 82" fill="none" stroke="#ff9aa5" stroke-width="3" opacity=".6"/><path d="M23 86Q10 82 8 96Q13 108 31 103M96 85Q111 81 113 96Q108 108 91 103" fill="url(#gnomeSkin)" stroke="#a56d54" stroke-width="3"/><path d="M38 50Q39 35 59 34Q82 35 84 54L78 80Q60 94 41 79Z" fill="url(#gnomeSkin)" stroke="#a56d54" stroke-width="2.5"/><path d="M35 69Q60 77 86 67Q84 100 61 109Q38 101 35 69Z" fill="#fff3dc" stroke="#c7a987" stroke-width="2.5"/><path d="M39 78Q60 87 82 77M44 91Q60 99 77 90" fill="none" stroke="#d8c5a9" stroke-width="2"/><ellipse cx="48" cy="59" rx="4" ry="5" fill="#30232b"/><ellipse cx="72" cy="59" rx="4" ry="5" fill="#30232b"/><circle cx="47" cy="57" r="1.3" fill="#fff"/><circle cx="71" cy="57" r="1.3" fill="#fff"/><ellipse cx="60" cy="69" rx="9" ry="7" fill="#e69a85" stroke="#b66d61" stroke-width="1.5"/><path d="M52 78Q60 83 68 78" fill="none" stroke="#81444a" stroke-width="2.5" stroke-linecap="round"/><path d="M27 48Q24 27 43 15Q65 -1 87 17Q99 27 91 51Q60 42 27 48Z" fill="url(#gnomeCoat)" stroke="#75162e" stroke-width="3"/><path d="M26 48Q59 37 94 49Q98 58 88 64Q58 55 30 62Q20 57 26 48Z" fill="#fff3dc" stroke="#c7a987" stroke-width="3"/><path d="M45 17Q64 6 79 18" fill="none" stroke="#ff9aa5" stroke-width="3" opacity=".7"/><circle cx="86" cy="17" r="8" fill="#fff3dc" stroke="#c7a987" stroke-width="2"/><path d="M27 105Q59 116 94 104" fill="none" stroke="#f1cf79" stroke-width="5"/><rect x="54" y="106" width="13" height="11" rx="2" fill="#f7d778" stroke="#8a572e" stroke-width="2"/></svg></div>

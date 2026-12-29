@@ -144,6 +144,48 @@ body:before{opacity:.68}
 @media(max-width:480px){.santa-flight{width:min(390px,96vw)}}
 @media(prefers-reduced-motion:reduce){.santa-flight .reindeer{animation:none!important}}
 
+
+/* Гирлянды с хорошо заметными цветными лампочками */
+.photo-frame{
+ position:relative;display:block;width:max-content;max-width:100%;
+ margin:22px auto 28px;padding:17px 18px;
+ border-radius:27px;
+ background:linear-gradient(145deg,#fff1bf,#f6d889 45%,#fff0c1);
+ box-shadow:0 0 0 2px #fff8df,0 0 18px #ffdb72aa,0 12px 30px #3b1a2b33;
+}
+.photo-frame .photo{display:block;width:min(410px,72vw);max-width:100%;margin:0;border:3px solid #fffdf1;border-radius:15px}
+.garland-edge{position:absolute;display:flex;justify-content:space-around;align-items:center;pointer-events:none;z-index:2}
+.garland-edge.top,.garland-edge.bottom{left:18px;right:18px;height:13px;flex-direction:row}
+.garland-edge.top{top:2px}.garland-edge.bottom{bottom:2px}
+.garland-edge.left,.garland-edge.right{top:18px;bottom:18px;width:13px;flex-direction:column}
+.garland-edge.left{left:2px}.garland-edge.right{right:2px}
+.garland-bulb{
+ display:block;flex:0 0 auto;width:8px;height:11px;border-radius:50% 50% 45% 45%;
+ background:#ffe17a;box-shadow:0 0 5px 2px #ffe17a,0 0 11px 3px #ffe17a;
+ animation:real-garland 1.15s ease-in-out infinite alternate;
+ animation-delay:var(--delay,0s);
+}
+.garland-bulb:nth-child(5n+2){background:#ff6682;box-shadow:0 0 5px 2px #ff6682,0 0 11px 3px #ff6682}
+.garland-bulb:nth-child(5n+3){background:#83e5ae;box-shadow:0 0 5px 2px #83e5ae,0 0 11px 3px #83e5ae}
+.garland-bulb:nth-child(5n+4){background:#83cfff;box-shadow:0 0 5px 2px #83cfff,0 0 11px 3px #83cfff}
+.garland-bulb:nth-child(5n){background:#d9a0ff;box-shadow:0 0 5px 2px #d9a0ff,0 0 11px 3px #d9a0ff}
+.text-garland{
+ display:flex;align-items:center;justify-content:space-around;gap:7px;
+ width:min(340px,82%);height:24px;margin:17px auto 5px;padding:0 8px;
+ position:relative;border-top:2px solid #98714d;border-radius:50%;
+ filter:drop-shadow(0 0 5px #ffe18a);
+}
+.text-garland .garland-bulb{width:9px;height:13px}
+@keyframes real-garland{0%,100%{opacity:.55;filter:brightness(.75)}50%{opacity:1;filter:brightness(1.7)}}
+@media(max-width:480px){
+ .photo-frame{padding:15px 15px;margin:20px auto 25px}
+ .photo-frame .photo{width:min(410px,72vw)}
+ .garland-edge.top,.garland-edge.bottom{left:15px;right:15px}
+ .garland-edge.left,.garland-edge.right{top:15px;bottom:15px}
+ .garland-bulb{width:7px;height:9px}
+}
+@media(prefers-reduced-motion:reduce){.garland-bulb{animation:none!important;opacity:1}}
+
 </style>
 </head>
 <body>
@@ -252,7 +294,7 @@ body:before{opacity:.68}
 </main>
 <script>
 
-/* Обрамляем каждую фотографию гирляндой и добавляем огоньки под текстом */
+/* Реальные отдельные лампочки гирлянд вокруг фото и под каждым поздравлением */
 document.querySelectorAll('.page').forEach(page=>{
  const photo=page.querySelector('.photo');
  if(photo){
@@ -260,12 +302,33 @@ document.querySelectorAll('.page').forEach(page=>{
   frame.className='photo-frame';
   photo.parentNode.insertBefore(frame,photo);
   frame.appendChild(photo);
+  ['top','right','bottom','left'].forEach(edge=>{
+   const row=document.createElement('div');
+   row.className='garland-edge '+edge;
+   row.setAttribute('aria-hidden','true');
+   const count=(edge==='top'||edge==='bottom')?13:9;
+   for(let i=0;i<count;i++){
+    const bulb=document.createElement('i');
+    bulb.className='garland-bulb';
+    bulb.style.setProperty('--delay',(-i*.17)+'s');
+    bulb.style.setProperty('--hue',String((i%5)));
+    row.appendChild(bulb);
+   }
+   frame.appendChild(row);
+  });
  }
  const message=page.querySelector('.message');
  if(message){
   const garland=document.createElement('div');
   garland.className='text-garland';
   garland.setAttribute('aria-hidden','true');
+  for(let i=0;i<11;i++){
+   const bulb=document.createElement('i');
+   bulb.className='garland-bulb';
+   bulb.style.setProperty('--delay',(-i*.19)+'s');
+   bulb.style.setProperty('--hue',String((i%5)));
+   garland.appendChild(bulb);
+  }
   message.insertAdjacentElement('afterend',garland);
  }
 });

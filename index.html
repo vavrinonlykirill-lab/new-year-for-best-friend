@@ -1450,5 +1450,62 @@ h1{background:linear-gradient(180deg,#fff8dc 0%,#f2d58c 35%,#d6a64e 72%,#fff0c2 
 @media(prefers-reduced-motion:reduce){.present-button,.present-button:before,.present-button.opening .present-bow,.page.active,.page.leaving,.photo-frame .photo{animation:none!important;transition:none!important}}
 </style>
 
+
+<style>
+/* Декор второго плана: ёлки, стеклянные шары и подарки в единой коллекционной палитре */
+.tree-scene{width:clamp(104px,13vw,164px);height:clamp(174px,25vh,250px);opacity:1;filter:drop-shadow(0 14px 18px #000b) drop-shadow(0 0 12px #2b9a7066)}
+.tree-scene.left{left:1.2vw}.tree-scene.right{right:1.2vw;transform:scale(.88);transform-origin:bottom right}
+.tree-scene .tree-star{top:-13px;font-size:31px;color:#fff2b8;text-shadow:0 0 7px #fff,0 0 17px #ffe18a,0 0 34px #ffc44f;animation:tree-topper 2s ease-in-out infinite alternate}
+.tree-scene .tier{border-left-width:var(--w);border-right-width:var(--w);filter:drop-shadow(0 5px 3px #041b16) drop-shadow(0 0 8px #2bb47b66)}
+.tree-scene .tier.one{top:20px;--w:39px;--h:60px;--green:#3b9b70}
+.tree-scene .tier.two{top:48px;--w:54px;--h:76px;--green:#207653}
+.tree-scene .tier.three{top:84px;--w:70px;--h:94px;--green:#124b3b}
+.tree-scene .tier:after{content:"";position:absolute;left:calc(var(--w)*-.75);top:calc(var(--h)*-.12);width:calc(var(--w)*1.5);height:7px;border-radius:50%;border-top:2px solid #d5f3b577;filter:drop-shadow(0 0 4px #a4e9b5)}
+.tree-scene .trunk{height:30px;width:22px;left:calc(50% - 11px);background:linear-gradient(90deg,#452416,#9b6338 38%,#bd8751 52%,#482719);box-shadow:inset 2px 0 3px #fff3,0 3px 8px #0008}
+.tree-scene .bauble{width:16px;height:16px;border:1px solid #fff9;background:radial-gradient(circle at 28% 22%,#fff 0 5%,#fff9 12%,#fff0bd 17%,#e6b94e 38%,#8d4e21 100%);box-shadow:inset 2px 2px 4px #fff9,inset -4px -5px 6px #38201899,0 0 12px #f4d27a99}
+.tree-scene .bauble:before{content:"";position:absolute;left:6px;top:-5px;width:3px;height:5px;border:1px solid #d8b66e;border-bottom:0}
+.tree-scene .bauble:after{content:"";position:absolute;left:3px;top:2px;width:5px;height:5px;border-radius:50%;background:#fff;filter:blur(.7px);opacity:.9}
+.tree-scene .b1{left:28%;top:61px;background:radial-gradient(circle at 28% 22%,#fff 0 5%,#fff9 12%,#ffb8c5 18%,#d63256 47%,#60132d 100%)}
+.tree-scene .b2{left:65%;top:88px;background:radial-gradient(circle at 28% 22%,#fff 0 5%,#fff9 12%,#d7f4ff 18%,#4c9ac5 47%,#18385b 100%)}
+.tree-scene .b3{left:23%;top:126px;background:radial-gradient(circle at 28% 22%,#fff 0 5%,#fff9 12%,#d6ffe5 18%,#3baf7b 47%,#104334 100%)}
+.tree-scene .b4{left:72%;top:157px;background:radial-gradient(circle at 28% 22%,#fff 0 5%,#fff9 12%,#fff0bd 18%,#e5ad42 47%,#70451d 100%)}
+.tree-scene:after{content:"";position:absolute;left:14%;right:14%;bottom:3px;height:12px;border-radius:50%;background:#b8e9d344;filter:blur(8px)}
+@keyframes tree-topper{from{filter:brightness(.85);transform:scale(.92) rotate(-5deg)}to{filter:brightness(1.45);transform:scale(1.08) rotate(5deg)}}
+.gift-decor{width:102px;height:88px;filter:drop-shadow(0 13px 17px #000c) drop-shadow(0 0 9px #f1ce7b33)}
+.gift-decor:before{height:61px;border:2px solid #f5d99a;border-radius:9px;background:linear-gradient(110deg,#3d0a20 0%,#83132f 18%,#d32e50 43%,#f16a79 51%,#a31b3c 76%,#39091e 100%);box-shadow:inset 9px 0 16px #ffbdc044,inset -12px 0 20px #210513bb,0 7px 13px #0008}
+.gift-decor:after{top:18px;height:14px;background:linear-gradient(90deg,#8c5b27,#e5b75b 25%,#fff1c1 48%,#e2b45a 72%,#80501f);border-top:1px solid #fff3c9;border-bottom:1px solid #81501f}
+.gift-decor .ribbon{top:18px;left:44px;width:14px;background:linear-gradient(90deg,#87531f,#e8bd69 30%,#fff3c7 52%,#d7a24a 78%,#78491d);box-shadow:0 0 8px #f8d98b88}
+.gift-decor .bow{left:38px;top:0;width:25px;height:25px;border:5px solid #fff0bd;border-radius:75% 25% 75% 25%;background:radial-gradient(circle at 30% 25%,#fff8d8,#d9a64b 72%);box-shadow:0 0 0 1px #70451f,0 0 11px #f7d98b99;filter:drop-shadow(0 3px 4px #0009)}
+.gift-decor .bow:after{width:25px;height:25px;left:15px;top:-5px;border:5px solid #fff0bd;border-radius:25% 75% 25% 75%;background:radial-gradient(circle at 30% 25%,#fff8d8,#d9a64b 72%);box-shadow:0 0 0 1px #70451f}
+.gift-decor.gold:before{background:linear-gradient(110deg,#513012,#a76c28 20%,#e5b64e 46%,#ffdf83 53%,#a56b28 78%,#45250f)}
+.gift-decor.green:before{background:linear-gradient(110deg,#073b32,#12634c 20%,#299a70 46%,#63c59a 53%,#17634a 78%,#073329)}
+.gift-left{left:2.4vw;bottom:8vh;transform:rotate(-8deg)}
+.gift-right{right:2.6vw;bottom:11vh;transform:rotate(7deg) scale(.9)}
+.gift-small{left:7vw;top:25vh;transform:rotate(8deg) scale(.62)}
+.ornament{filter:drop-shadow(0 4px 8px #0008) drop-shadow(0 0 12px #f5d58b88);animation:ornament-sway 5.2s ease-in-out infinite alternate}
+.ornament:after,.hanging-toy:after{border-width:2px;background:radial-gradient(circle at 27% 20%,#fff 0 4%,#fff9 9%,#fff0bd 15%,#d7a64e 23%,#b51f43 49%,#481027 100%);box-shadow:inset 3px 4px 8px #fff9,inset -6px -8px 11px #200817aa,0 0 18px #f3d17b99}
+.ornament.o2:after{background:radial-gradient(circle at 27% 20%,#fff 0 4%,#fff9 9%,#e4f8ff 15%,#9dd9f2 24%,#387ba6 49%,#142947 100%)}
+.ornament.o3:after{background:radial-gradient(circle at 27% 20%,#fff 0 4%,#fff9 9%,#e2ffe9 15%,#80d6a5 24%,#23815c 49%,#10382d 100%)}
+@media(max-width:600px){
+ .tree-scene{width:78px;height:142px;opacity:.94;bottom:1vh}
+ .tree-scene.left{left:0}.tree-scene.right{right:0;transform:scale(.78);transform-origin:bottom right}
+ .tree-scene .tree-star{font-size:23px;top:-8px;left:calc(50% - 11px)}
+ .tree-scene .tier.one{top:18px;--w:28px;--h:44px}.tree-scene .tier.two{top:39px;--w:38px;--h:54px}.tree-scene .tier.three{top:66px;--w:49px;--h:66px}
+ .tree-scene .trunk{height:20px;width:15px;left:calc(50% - 7px)}
+ .tree-scene .bauble{width:11px;height:11px}
+ .tree-scene .b1{top:47px}.tree-scene .b2{top:68px}.tree-scene .b3{top:91px}.tree-scene .b4{top:112px}
+ .gift-decor{width:58px;height:52px;opacity:.96}
+ .gift-decor:before{height:36px;border-radius:5px}
+ .gift-decor:after{top:11px;height:8px}
+ .gift-decor .ribbon{top:11px;left:25px;bottom:0;width:8px}
+ .gift-decor .bow{left:20px;top:0;transform:scale(.68);transform-origin:top left}
+ .gift-decor .bow:after{transform:scale(.68);transform-origin:top left}
+ .gift-left{left:0;bottom:7vh}.gift-right{right:0;bottom:9vh}.gift-small{left:2vw;top:29vh;transform:scale(.45)}
+ .ornament{transform:scale(.8)}
+}
+@media(max-width:390px){.tree-scene{opacity:.72}.gift-small{display:none}}
+@media(prefers-reduced-motion:reduce){.tree-scene .tree-star,.ornament,.gift-decor{animation:none!important}}
+</style>
+
 </body>
 </html>

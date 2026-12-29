@@ -13,7 +13,7 @@
 :root{--gold:#f3b92f;--cream:#fffaf0;--wine:#a51e3b;--ink:#482034}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;background:radial-gradient(ellipse at 12% 8%,#fff0a8 0%,transparent 28%),radial-gradient(ellipse at 88% 18%,#f7b7c5 0%,transparent 30%),radial-gradient(ellipse at 50% 100%,#b6e6c6 0%,transparent 42%),linear-gradient(135deg,#fff1d2 0%,#ffd9df 45%,#d7f0df 100%);overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background:radial-gradient(3px 3px at 15% 20%,#fff 98%,transparent),radial-gradient(3px 3px at 75% 35%,#ffe8b0 98%,transparent),radial-gradient(2px 2px at 45% 80%,#fff 98%,transparent);background-size:190px 210px,250px 270px,160px 180px}
-#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .snow{position:fixed;inset:-100% 0 0;pointer-events:none;background-image:radial-gradient(3px 3px at 20px 30px,#ffffff 98%,transparent),radial-gradient(3px 3px at 80px 120px,#fff9 98%,transparent),radial-gradient(2px 2px at 140px 70px,#ffe9bf 98%,transparent);background-size:190px 180px,230px 240px,170px 210px;animation:snow 16s linear infinite;opacity:.8;z-index:2}
 @keyframes snow{to{transform:translateY(45%)}}
 main{position:relative;z-index:3;width:min(760px,93vw);margin:3vh auto;padding:clamp(22px,5vw,52px);text-align:center;border:2px solid #fff9d8;border-radius:30px;background:linear-gradient(145deg,#fffdf4f2,#fff4e8e8 55%,#ffe0e8ed);box-shadow:0 24px 70px #8d345044,0 0 0 7px #ffffff42,inset 0 2px #fff;backdrop-filter:blur(18px);min-height:93vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
@@ -85,7 +85,7 @@ const pages=[...document.querySelectorAll('.page')];let current=0;const count=do
 (() => {
   const canvas=document.getElementById('fireworks');
   const ctx=canvas.getContext('2d',{alpha:true});
-  if(!ctx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!ctx) return;
   let w=0,h=0,dpr=1,particles=[],frame=0,timer=0,running=false;
   const colors=['#ffd166','#ff4d6d','#7bdc9a','#fff2c2'];
   function resize(){

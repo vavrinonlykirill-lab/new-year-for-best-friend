@@ -1158,7 +1158,8 @@ main:before,main:after{color:#f5d98b;text-shadow:0 0 9px #fff0b0,0 0 22px #e4b85
   <button class="present-button" id="openPresent" aria-label="Открыть подарок">
    <span class="present-bow"></span><span class="present-lid"></span><span class="present-box"></span>
   </button>
-  <div class="intro-hint">✦ ТВОЯ НОВОГОДНЯЯ ИСТОРИЯ НАЧИНАЕТСЯ ✦<br><span>Нажми на коробку. Пусть этот год начнётся красиво.</span></div><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">Звук: включён</button><button class="intro-skip" id="skipIntro" type="button">Сразу к открытке</button>
+  <div class="intro-hint">✦ ТВОЯ НОВОГОДНЯЯ ИСТОРИЯ НАЧИНАЕТСЯ ✦<br><span>Нажми на коробку. Пусть этот год начнётся красиво.</span></div><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">Звук: включён</button>
+  <button class="sound-toggle voice-toggle" id="voiceToggle" type="button" aria-pressed="false">Голос: выключен</button><button class="intro-skip" id="skipIntro" type="button">Сразу к открытке</button>
  </div>
  <div class="intro-burst" id="introBurst"></div>
 </div>
@@ -1864,5 +1865,13 @@ html.tab-hidden *,html.tab-hidden *:before,html.tab-hidden *:after{animation-pla
  }
 })();
 </script>
+
+<style>
+/* FINAL ACCESSIBILITY AND CONTROL POLISH */
+.sound-toggle,.voice-toggle{min-height:36px;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
+.sound-toggle[aria-pressed="true"],.voice-toggle[aria-pressed="true"]{border-color:#f6dfa6;background:linear-gradient(120deg,#283e50ed,#3b2b3ded);color:#fff0bd;box-shadow:0 0 15px #f4d58b22,inset 0 1px #fff3}
+.sound-toggle:focus-visible,.voice-toggle:focus-visible{outline:3px solid #d9f1ff;outline-offset:4px}
+@media(max-width:600px){.sound-toggle,.voice-toggle{margin-top:9px;padding:9px 13px;font-size:11px}}
+</style>
 </body>
 </html>

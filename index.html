@@ -3,50 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#8f1832">
+<meta name="theme-color" content="#080d1b">
 <title>Для тебя. С Новым годом ✨</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-:root{--gold:#f3b92f;--cream:#fffaf0;--wine:#a51e3b;--ink:#482034}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;background:radial-gradient(ellipse at 12% 8%,#fff0a8 0%,transparent 28%),radial-gradient(ellipse at 88% 18%,#f7b7c5 0%,transparent 30%),radial-gradient(ellipse at 50% 100%,#b6e6c6 0%,transparent 42%),linear-gradient(135deg,#fff1d2 0%,#ffd9df 45%,#d7f0df 100%);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background:radial-gradient(3px 3px at 15% 20%,#fff 98%,transparent),radial-gradient(3px 3px at 75% 35%,#ffe8b0 98%,transparent),radial-gradient(2px 2px at 45% 80%,#fff 98%,transparent);background-size:190px 210px,250px 270px,160px 180px}
-#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
-.snow{position:fixed;inset:-100% 0 0;pointer-events:none;background-image:radial-gradient(3px 3px at 20px 30px,#ffffff 98%,transparent),radial-gradient(3px 3px at 80px 120px,#fff9 98%,transparent),radial-gradient(2px 2px at 140px 70px,#ffe9bf 98%,transparent);background-size:190px 180px,230px 240px,170px 210px;animation:snow 16s linear infinite;opacity:.8;z-index:2}
+:root{--gold:#f3cf78;--cream:#171b2b;--wine:#e4bd68;--ink:#f2d99a}
+body{margin:0;min-height:100vh;color:#f2d99a;font-family:'Cormorant Garamond',Georgia,serif;background:radial-gradient(ellipse at 18% 8%,#26395b 0%,transparent 35%),radial-gradient(ellipse at 82% 18%,#342044 0%,transparent 34%),radial-gradient(ellipse at 50% 100%,#101b31 0%,transparent 55%),linear-gradient(145deg,#030711 0%,#080d1b 48%,#10182b 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.68;background:radial-gradient(2px 2px at 15% 20%,#fff 98%,transparent),radial-gradient(2px 2px at 75% 35%,#d8eaff 98%,transparent),radial-gradient(1.5px 1.5px at 45% 80%,#fff 98%,transparent),radial-gradient(1px 1px at 90% 65%,#ffe8b0 98%,transparent);background-size:190px 210px,250px 270px,160px 180px,220px 240px}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;mix-blend-mode:screen}
+.snow{position:fixed;inset:-100% 0 0;pointer-events:none;background-image:radial-gradient(3px 3px at 20px 30px,#ffffff 98%,transparent),radial-gradient(3px 3px at 80px 120px,#fff9 98%,transparent),radial-gradient(2px 2px at 140px 70px,#ffe9bf 98%,transparent);background-size:190px 180px,230px 240px,170px 210px;animation:snow 16s linear infinite;opacity:.68;z-index:2}
 @keyframes snow{to{transform:translateY(45%)}}
-main{position:relative;z-index:3;width:min(760px,93vw);margin:3vh auto;padding:clamp(22px,5vw,52px);text-align:center;border:2px solid #fff9d8;border-radius:30px;background:linear-gradient(145deg,#fffdf4f2,#fff4e8e8 55%,#ffe0e8ed);box-shadow:0 24px 70px #8d345044,0 0 0 7px #ffffff42,inset 0 2px #fff;backdrop-filter:blur(18px);min-height:93vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-main:before,main:after{content:"✧  ❄  ✧";position:absolute;left:0;right:0;color:#c28a24;font-size:20px;letter-spacing:1.5em;pointer-events:none}
-main:before{top:15px}main:after{bottom:13px}
-.kicker{letter-spacing:.28em;text-transform:uppercase;font:10px 'Montserrat',Arial,sans-serif;color:#a52a47;margin:4px 0 6px;font-weight:600}
-.star{font-size:27px;color:#d99a16;margin:8px;text-shadow:0 0 18px #f4d18c}
-h1{font-family:'Mountains of Christmas','Great Vibes',cursive;font-size:clamp(48px,10.5vw,82px);font-weight:700;line-height:1.08;margin:6px 0 12px;color:#b51f43;text-shadow:0 2px 0 #fff,0 4px 0 #f4c65e,0 0 18px #f4c65eaa;animation:glow 4s ease-in-out infinite alternate}
-@keyframes glow{from{text-shadow:0 2px 0 #fff,0 4px 0 #f4c65e,0 0 10px #f5d28a70}to{text-shadow:0 2px 0 #fff,0 4px 0 #f4c65e,0 0 24px #ffe7ad,0 0 34px #dca85c}}
-.sub{color:#74445a;font-size:clamp(18px,3vw,22px);font-weight:500;line-height:1.55;margin:10px auto 18px;max-width:560px}
-.photo{display:block;width:min(410px,78vw);height:clamp(250px,46vh,430px);object-fit:cover;object-position:center;margin:14px auto 21px;border-radius:20px;border:3px solid #fff8df;box-shadow:0 16px 42px #74324a44,0 0 0 5px #f6d47755,0 0 24px #e8c27d55;background:#202a38}
-.message{font-size:clamp(19px,3.5vw,23px);line-height:1.55;color:#4d2a3c;max-width:570px;font-weight:500;margin:0 auto}
-.message strong{color:#b11f43;font-weight:700;text-shadow:0 0 12px #f0c77b66}
-.rule{width:125px;height:1px;background:linear-gradient(90deg,transparent,#d49a1f,#e34c68,#2f9b68,transparent);margin:22px auto}
-.nav{display:flex;justify-content:center;gap:12px;margin:25px 0 0}
-.nav button{border:1px solid #fff0bd;background:linear-gradient(135deg,#bd2448,#e34d61);color:#fffdf5;padding:12px 20px;border-radius:30px;font:12px 'Montserrat',Arial,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 18px #8b244744,0 0 0 3px #ffffff88;transition:transform .2s,background .2s;font-weight:600}
-.nav button:active{transform:scale(.96)}.nav button:disabled{opacity:.35}
-.count{font:600 10px 'Montserrat',Arial,sans-serif;letter-spacing:.25em;color:#a52a47;margin-top:18px}
-.page{display:none;animation:appear .65s ease}.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
-.signature{margin-top:22px;color:#b51f43;font-family:'Mountains of Christmas','Great Vibes',cursive;font-weight:700;font-size:clamp(29px,6vw,42px);text-shadow:0 2px 0 #fff,0 0 15px #eac47a99}
-@media(max-width:480px){main{margin:1.5vh auto;min-height:96vh;padding:28px 18px 34px;border-radius:22px}.photo{height:clamp(235px,39vh,350px)}.kicker{font-size:9px;letter-spacing:.2em}.message{line-height:1.48}.nav button{padding:11px 15px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
-
-/* Маленький новогодний скуф-гном */
-.gnome-runner{position:fixed;z-index:5;left:0;bottom:max(10px,env(safe-area-inset-bottom));width:94px;height:112px;pointer-events:none;filter:drop-shadow(0 5px 5px #54243a55);animation:gnome-cross 19s linear infinite;will-change:transform}
-.gnome-art{width:100%;height:100%;overflow:visible;animation:gnome-bob .32s ease-in-out infinite alternate;transform-origin:50% 90%}
-@keyframes gnome-cross{from{transform:translateX(-115px)}to{transform:translateX(calc(100vw + 115px))}}
-@keyframes gnome-bob{from{translate:0 0;rotate:-4deg}to{translate:0 -7px;rotate:5deg}}
-@media(prefers-reduced-motion:reduce){.gnome-runner,.gnome-art{animation:none!important}}
-
-/* Атмосфера зимней сказки: северное сияние, гирлянда и мягкие огни */
-.aurora{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.72}
+.aurora{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.48}
 .aurora:before,.aurora:after{content:"";position:absolute;width:75vw;height:34vh;left:12vw;top:3vh;border-radius:50%;filter:blur(48px);transform:rotate(-18deg);background:linear-gradient(100deg,#8de0b577,#d4a7ed66,#ffe8a066);animation:aurora-drift 13s ease-in-out infinite alternate}
 .aurora:after{left:42vw;top:13vh;width:50vw;height:26vh;opacity:.7;animation-delay:-6s;background:linear-gradient(100deg,#a8d9ff66,#fff0b066,#f6a8c466)}
 @keyframes aurora-drift{from{transform:translate3d(-5vw,-2vh,0) rotate(-18deg) scale(.9)}to{transform:translate3d(6vw,4vh,0) rotate(12deg) scale(1.15)}}
@@ -58,372 +28,92 @@ h1{font-family:'Mountains of Christmas','Great Vibes',cursive;font-size:clamp(48
 .glint{position:fixed;z-index:2;pointer-events:none;color:#fff4c4;text-shadow:0 0 10px #fff,0 0 20px #f4ca70;animation:glint 4.5s ease-in-out infinite;opacity:0}
 .glint.one{top:18%;left:7%;font-size:24px}.glint.two{top:65%;right:7%;font-size:19px;animation-delay:-2s}.glint.three{top:42%;right:13%;font-size:13px;animation-delay:-3.2s}
 @keyframes glint{0%,100%{opacity:0;transform:scale(.5) rotate(0)}45%,60%{opacity:.95;transform:scale(1.2) rotate(45deg)}}
-.photo{transition:transform .55s ease,box-shadow .55s ease}
+main{position:relative;z-index:3;width:min(760px,93vw);margin:3vh auto;padding:clamp(22px,5vw,52px);text-align:center;border:2px solid #d6ad5c;border-radius:30px;background:linear-gradient(145deg,#151b2cf5 0%,#101729f2 54%,#21182bf5 100%);box-shadow:0 24px 75px #000b,0 0 0 6px #d6ad5c22,0 0 34px #d6ad5c22,inset 0 1px #fff2c2;backdrop-filter:blur(18px);min-height:93vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+main:before,main:after{content:"✧  ❄  ✧";position:absolute;left:0;right:0;color:#d9b866;font-size:20px;letter-spacing:1.5em;text-shadow:0 0 10px #e4c47766;pointer-events:none}
+main:before{top:15px}main:after{bottom:13px}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font:10px 'Montserrat',Arial,sans-serif;color:#d9b866;margin:4px 0 6px;font-weight:600}
+.star{font-size:27px;color:#f4d17e;margin:8px;text-shadow:0 0 18px #f4d17e88}
+h1{font-family:'Mountains of Christmas','Great Vibes',cursive;font-size:clamp(43px,9.5vw,78px);font-weight:700;line-height:1.08;margin:6px 0 12px;color:#f3d17e;background:linear-gradient(180deg,#fff0b8 0%,#e8bd61 48%,#b98136 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 2px 0 #523b28,0 5px 12px #0008}
+.sub{color:#ead7a6;font-size:clamp(18px,3vw,22px);font-weight:500;line-height:1.55;margin:10px auto 18px;max-width:560px}
+.photo-frame{position:relative;display:block;width:max-content;max-width:100%;margin:22px auto 28px;padding:17px 18px;border-radius:27px;background:linear-gradient(145deg,#f8df9a,#bd8b3c 48%,#f6d982);box-shadow:0 0 0 2px #fff0c1,0 0 20px #e5bc66aa,0 12px 30px #0008}
+.photo-frame .photo{display:block;width:min(410px,72vw);max-width:100%;height:clamp(250px,46vh,430px);object-fit:cover;object-position:center;margin:0;border:3px solid #fffdf1;border-radius:15px;box-shadow:0 16px 42px #0005;background:#202a38;transition:transform .55s ease,box-shadow .55s ease}
 .page.active .photo{animation:photo-arrive .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes photo-arrive{from{opacity:.65;transform:scale(.965) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
-@media(prefers-reduced-motion:reduce){.aurora:before,.aurora:after,.bulb,.glint,.page.active .photo{animation:none!important}}
-
-
-/* Ночное новогоднее небо: контрастный фон для салютов */
-body{
- color:#fff4df;
- background:
- radial-gradient(ellipse at 18% 18%,#244b72 0%,transparent 34%),
- radial-gradient(ellipse at 82% 8%,#40265f 0%,transparent 35%),
- radial-gradient(ellipse at 50% 100%,#102d50 0%,transparent 52%),
- linear-gradient(155deg,#071426 0%,#101b3b 48%,#17264a 100%);
-}
-body:before{
- opacity:.9;
- background:
- radial-gradient(2px 2px at 15% 20%,#fff 98%,transparent),
- radial-gradient(2px 2px at 75% 35%,#d8eaff 98%,transparent),
- radial-gradient(1.5px 1.5px at 45% 80%,#fff 98%,transparent),
- radial-gradient(1px 1px at 90% 65%,#ffe8b0 98%,transparent);
- background-size:190px 210px,250px 270px,160px 180px,220px 240px;
-}
-.aurora{opacity:.9}
-.snow{opacity:.95}
-#fireworks{z-index:6;mix-blend-mode:screen}
-.gnome-runner{z-index:7}
-main{
- border-color:#f8df9b;
- box-shadow:0 24px 70px #02081799,0 0 0 7px #b8d7ff18,inset 0 2px #fff;
-}
-@media(prefers-reduced-motion:reduce){#fireworks{display:none}}
-
-
-/* Санта на оленьей упряжке: праздничный пролёт над ночным небом */
-.santa-flight{position:fixed;z-index:8;top:clamp(58px,13vh,135px);left:0;width:min(430px,88vw);height:auto;pointer-events:none;filter:drop-shadow(0 5px 10px #02081799);animation:santa-cross 27s linear infinite;will-change:transform}
-.santa-flight svg{display:block;width:100%;height:auto;overflow:visible}
-.santa-flight .sleigh{animation:sleigh-rock 1.8s ease-in-out infinite alternate;transform-origin:75% 65%}
-.santa-flight .reindeer{animation:reindeer-fly .55s ease-in-out infinite alternate;transform-origin:center}
-.santa-flight .reindeer:nth-of-type(2){animation-delay:-.2s}
-.santa-flight .reindeer:nth-of-type(3){animation-delay:-.4s}
-@keyframes santa-cross{from{transform:translate3d(-460px,0,0)}to{transform:translate3d(calc(100vw + 460px),-18px,0)}}
-@keyframes sleigh-rock{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
-@keyframes reindeer-fly{from{translate:0 0}to{translate:0 -4px}}
-@media(max-width:480px){.santa-flight{width:min(330px,88vw);top:clamp(72px,12vh,115px);animation-duration:23s}}
-@media(prefers-reduced-motion:reduce){.santa-flight,.santa-flight *{animation:none!important}}
-
-
-/* Более глубокая ночная палитра, чтобы салюты читались ярче */
-body{
- background:
-  radial-gradient(ellipse at 18% 18%,#102b4b 0%,transparent 34%),
-  radial-gradient(ellipse at 82% 8%,#21143f 0%,transparent 35%),
-  radial-gradient(ellipse at 50% 100%,#07172c 0%,transparent 52%),
-  linear-gradient(155deg,#020713 0%,#080e25 48%,#0b1530 100%);
-}
-body:before{opacity:.68}
-.aurora{opacity:.48}
-.snow{opacity:.68}
-.lights{opacity:.82}
-
-
-/* Мерцающие гирлянды у фотографий и под поздравлениями */
-.photo-frame{position:relative;width:max-content;max-width:100%;margin:14px auto 21px;padding:13px 10px 12px;border-radius:25px;background:radial-gradient(circle,#ffe7a0 0 2px,transparent 3px) 0 0/24px 12px repeat-x,radial-gradient(circle,#ff7890 0 2px,transparent 3px) 12px 100%/24px 12px repeat-x,radial-gradient(circle,#9ce9c0 0 2px,transparent 3px) 0 0/24px 12px repeat-x}
-.photo-frame:before,.photo-frame:after{content:"";position:absolute;top:10px;bottom:10px;width:9px;border-radius:10px;background:radial-gradient(circle at center,#ffe18a 0 3px,transparent 4px) center top/9px 23px repeat-y;filter:drop-shadow(0 0 4px #ffe18a);animation:garland-blink 1.15s ease-in-out infinite alternate}
-.photo-frame:before{left:1px}
-.photo-frame:after{right:1px;animation-delay:-.55s;background-image:radial-gradient(circle at center,#ff7890 0 3px,transparent 4px);filter:drop-shadow(0 0 5px #ff7890)}
-.photo-frame .photo{width:min(410px,78vw);max-width:100%;margin:0;border-radius:15px}
-.text-garland{height:13px;width:min(270px,72%);margin:13px auto 1px;position:relative;background:radial-gradient(circle at 8px 6px,#ffe18a 0 3px,transparent 4px),radial-gradient(circle at 38px 6px,#ff7188 0 3px,transparent 4px),radial-gradient(circle at 68px 6px,#8ee5b1 0 3px,transparent 4px),radial-gradient(circle at 98px 6px,#9edbff 0 3px,transparent 4px),radial-gradient(circle at 128px 6px,#e6a8ff 0 3px,transparent 4px),radial-gradient(circle at 158px 6px,#ffe18a 0 3px,transparent 4px),radial-gradient(circle at 188px 6px,#ff7188 0 3px,transparent 4px),radial-gradient(circle at 218px 6px,#8ee5b1 0 3px,transparent 4px),radial-gradient(circle at 248px 6px,#9edbff 0 3px,transparent 4px);filter:drop-shadow(0 0 5px #ffe18a);animation:garland-blink 1.35s ease-in-out infinite alternate}
-@keyframes garland-blink{from{opacity:.55;filter:brightness(.75) drop-shadow(0 0 2px currentColor)}to{opacity:1;filter:brightness(1.6) drop-shadow(0 0 7px currentColor)}}
-@media(max-width:480px){.photo-frame{padding:10px 8px}.photo-frame .photo{height:clamp(235px,39vh,350px)}}
-@media(prefers-reduced-motion:reduce){.photo-frame:before,.photo-frame:after,.text-garland{animation:none!important}}
-
-
-/* Упряжка летит впереди саней: олени тянут, Санта едет следом */
-.santa-flight{width:min(470px,94vw);animation-duration:29s}
-.santa-flight .sleigh{transform-origin:75% 65%}
-.santa-flight .reindeer{animation:reindeer-gallop .48s ease-in-out infinite alternate;transform-origin:50% 70%}
-.santa-flight .reindeer:nth-of-type(2){animation-delay:-.16s}
-.santa-flight .reindeer:nth-of-type(3){animation-delay:-.31s}
-@keyframes reindeer-gallop{from{translate:0 1px;rotate:-1deg}to{translate:0 -4px;rotate:1deg}}
-.gnome-runner{width:102px;height:120px;filter:drop-shadow(0 7px 7px #02081799)}
-@media(max-width:480px){.santa-flight{width:min(390px,96vw)}}
-@media(prefers-reduced-motion:reduce){.santa-flight .reindeer{animation:none!important}}
-
-
-/* Гирлянды с хорошо заметными цветными лампочками */
-.photo-frame{
- position:relative;display:block;width:max-content;max-width:100%;
- margin:22px auto 28px;padding:17px 18px;
- border-radius:27px;
- background:linear-gradient(145deg,#fff1bf,#f6d889 45%,#fff0c1);
- box-shadow:0 0 0 2px #fff8df,0 0 18px #ffdb72aa,0 12px 30px #3b1a2b33;
-}
-.photo-frame .photo{display:block;width:min(410px,72vw);max-width:100%;margin:0;border:3px solid #fffdf1;border-radius:15px}
 .garland-edge{position:absolute;display:flex;justify-content:space-around;align-items:center;pointer-events:none;z-index:2}
 .garland-edge.top,.garland-edge.bottom{left:18px;right:18px;height:13px;flex-direction:row}
 .garland-edge.top{top:2px}.garland-edge.bottom{bottom:2px}
 .garland-edge.left,.garland-edge.right{top:18px;bottom:18px;width:13px;flex-direction:column}
 .garland-edge.left{left:2px}.garland-edge.right{right:2px}
-.garland-bulb{
- display:block;flex:0 0 auto;width:8px;height:11px;border-radius:50% 50% 45% 45%;
- background:#ffe17a;box-shadow:0 0 5px 2px #ffe17a,0 0 11px 3px #ffe17a;
- animation:real-garland 1.15s ease-in-out infinite alternate;
- animation-delay:var(--delay,0s);
-}
+.garland-bulb{display:block;flex:0 0 auto;width:8px;height:11px;border-radius:50% 50% 45% 45%;background:#ffe17a;box-shadow:0 0 5px 2px #ffe17a,0 0 11px 3px #ffe17a;animation:real-garland 1.15s ease-in-out infinite alternate;animation-delay:var(--delay,0s)}
 .garland-bulb:nth-child(5n+2){background:#ff6682;box-shadow:0 0 5px 2px #ff6682,0 0 11px 3px #ff6682}
 .garland-bulb:nth-child(5n+3){background:#83e5ae;box-shadow:0 0 5px 2px #83e5ae,0 0 11px 3px #83e5ae}
 .garland-bulb:nth-child(5n+4){background:#83cfff;box-shadow:0 0 5px 2px #83cfff,0 0 11px 3px #83cfff}
 .garland-bulb:nth-child(5n){background:#d9a0ff;box-shadow:0 0 5px 2px #d9a0ff,0 0 11px 3px #d9a0ff}
-.text-garland{
- display:flex;align-items:center;justify-content:space-around;gap:7px;
- width:min(340px,82%);height:24px;margin:17px auto 5px;padding:0 8px;
- position:relative;border-top:2px solid #98714d;border-radius:50%;
- filter:drop-shadow(0 0 5px #ffe18a);
-}
-.text-garland .garland-bulb{width:9px;height:13px}
 @keyframes real-garland{0%,100%{opacity:.55;filter:brightness(.75)}50%{opacity:1;filter:brightness(1.7)}}
-@media(max-width:480px){
- .photo-frame{padding:15px 15px;margin:20px auto 25px}
- .photo-frame .photo{width:min(410px,72vw)}
- .garland-edge.top,.garland-edge.bottom{left:15px;right:15px}
- .garland-edge.left,.garland-edge.right{top:15px;bottom:15px}
- .garland-bulb{width:7px;height:9px}
-}
-@media(prefers-reduced-motion:reduce){.garland-bulb{animation:none!important;opacity:1}}
-
-
-/* Финальная палитра: тёмная открытка и золотая типографика */
-:root{--gold:#f3cf78;--cream:#171b2b;--wine:#e4bd68;--ink:#f2d99a}
-body{
- color:#f2d99a;
- background:
-  radial-gradient(ellipse at 18% 8%,#26395b 0%,transparent 35%),
-  radial-gradient(ellipse at 82% 18%,#342044 0%,transparent 34%),
-  radial-gradient(ellipse at 50% 100%,#101b31 0%,transparent 55%),
-  linear-gradient(145deg,#030711 0%,#080d1b 48%,#10182b 100%);
-}
-main{
- color:#f2d99a;
- background:linear-gradient(145deg,#151b2cf5 0%,#101729f2 54%,#21182bf5 100%);
- border:2px solid #d6ad5c;
- box-shadow:0 24px 75px #000b,0 0 0 6px #d6ad5c22,0 0 34px #d6ad5c22,inset 0 1px #fff2c2;
-}
-main:before,main:after{color:#d9b866;text-shadow:0 0 10px #e4c47766}
-.kicker{color:#d9b866}
-.star{color:#f4d17e;text-shadow:0 0 18px #f4d17e88}
-h1{
- color:#f3d17e;
- background:linear-gradient(180deg,#fff0b8 0%,#e8bd61 48%,#b98136 100%);
- -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
- text-shadow:0 2px 0 #523b28,0 5px 12px #0008;
-}
-.sub,.message{color:#ead7a6}
-.message strong{color:#ffd878;text-shadow:0 0 12px #d49b3f55}
-.signature{color:#f3d17e;text-shadow:0 2px 0 #372719,0 0 18px #d9a94c77}
-.rule{background:linear-gradient(90deg,transparent,#d7ad5b,#f5d98d,#a97837,transparent)}
-.count{color:#e6c477}
-.nav button{
- color:#241a17;background:linear-gradient(135deg,#d4a84e,#ffe5a0 55%,#bd8738);
- border:1px solid #fff0c1;box-shadow:0 6px 18px #0008,0 0 0 3px #d7ad5b33;
-}
-.nav button:disabled{color:#b9a77d;background:linear-gradient(135deg,#514535,#766044);opacity:.65}
-.photo-frame{
- background:linear-gradient(145deg,#f8df9a,#bd8b3c 48%,#f6d982);
- box-shadow:0 0 0 2px #fff0c1,0 0 20px #e5bc66aa,0 12px 30px #0008;
-}
-.text-garland{border-top-color:#c49a51}
-@media(prefers-reduced-motion:reduce){.aurora:before,.aurora:after{animation:none!important}}
-
+.message{font-size:clamp(19px,3.5vw,23px);line-height:1.55;color:#ead7a6;max-width:570px;font-weight:500;margin:0 auto}
+.message strong{color:#ffd878;font-weight:700;text-shadow:0 0 12px #d49b3f55}
+.text-garland{display:flex;align-items:center;justify-content:space-around;gap:7px;width:min(340px,82%);height:24px;margin:17px auto 5px;padding:0 8px;position:relative;border-top:2px solid #c49a51;border-radius:50%;filter:drop-shadow(0 0 5px #ffe18a)}
+.text-garland .garland-bulb{width:9px;height:13px}
+.rule{width:125px;height:1px;background:linear-gradient(90deg,transparent,#d7ad5b,#f5d98d,#a97837,transparent);margin:22px auto}
+.signature{margin-top:22px;color:#f3d17e;font-family:'Mountains of Christmas','Great Vibes',cursive;font-weight:700;font-size:clamp(29px,6vw,42px);text-shadow:0 2px 0 #372719,0 0 18px #d9a94c77}
+.nav{display:flex;justify-content:center;gap:12px;margin:25px 0 0}
+.nav button{border:1px solid #fff0c1;background:linear-gradient(135deg,#d4a84e,#ffe5a0 55%,#bd8738);color:#241a17;padding:12px 20px;border-radius:30px;font:600 12px 'Montserrat',Arial,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 18px #0008,0 0 0 3px #d7ad5b33;transition:transform .2s}
+.nav button:active{transform:scale(.96)}.nav button:disabled{color:#b9a77d;background:linear-gradient(135deg,#514535,#766044);opacity:.65}
+.count{font:600 10px 'Montserrat',Arial,sans-serif;letter-spacing:.25em;color:#e6c477;margin-top:18px}
+.page{display:none;animation:appear .65s ease}.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.gnome-runner{position:fixed;z-index:7;left:0;bottom:max(10px,env(safe-area-inset-bottom));width:102px;height:120px;pointer-events:none;filter:drop-shadow(0 7px 7px #02081799);animation:gnome-cross 19s linear infinite;will-change:transform}
+.gnome-art{width:100%;height:100%;overflow:visible;animation:gnome-bob .32s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes gnome-cross{from{transform:translateX(-115px)}to{transform:translateX(calc(100vw + 115px))}}
+@keyframes gnome-bob{from{translate:0 0;rotate:-4deg}to{translate:0 -7px;rotate:5deg}}
+.santa-flight{position:fixed;z-index:8;top:clamp(58px,13vh,135px);left:0;width:min(470px,94vw);height:auto;pointer-events:none;filter:drop-shadow(0 5px 10px #02081799);animation:santa-cross 29s linear infinite;will-change:transform}
+.santa-flight svg{display:block;width:100%;height:auto;overflow:visible}
+.santa-flight .sleigh{animation:sleigh-rock 1.8s ease-in-out infinite alternate;transform-origin:75% 65%}
+.santa-flight .reindeer{animation:reindeer-gallop .48s ease-in-out infinite alternate;transform-origin:50% 70%}
+.santa-flight .reindeer:nth-of-type(2){animation-delay:-.16s}.santa-flight .reindeer:nth-of-type(3){animation-delay:-.31s}
+@keyframes santa-cross{from{transform:translate3d(-460px,0,0)}to{transform:translate3d(calc(100vw + 460px),-18px,0)}}
+@keyframes sleigh-rock{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes reindeer-gallop{from{translate:0 1px;rotate:-1deg}to{translate:0 -4px;rotate:1deg}}
+@media(max-width:480px){main{margin:1.5vh auto;min-height:96vh;padding:28px 18px 34px;border-radius:22px}.photo-frame{padding:15px;margin:20px auto 25px}.photo-frame .photo{width:min(410px,72vw);height:clamp(235px,39vh,350px)}.garland-edge.top,.garland-edge.bottom{left:15px;right:15px}.garland-edge.left,.garland-edge.right{top:15px;bottom:15px}.garland-bulb{width:7px;height:9px}.kicker{font-size:9px;letter-spacing:.2em}.message{line-height:1.48}.nav button{padding:11px 15px}.santa-flight{width:min(390px,96vw);top:clamp(72px,12vh,115px);animation-duration:23s}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}#fireworks{display:none}.gnome-runner,.gnome-art,.santa-flight,.santa-flight *{animation:none!important}}
 </style>
 </head>
 <body>
 <canvas id="fireworks" aria-hidden="true"></canvas>
-<div class="aurora" aria-hidden="true"></div><div class="lights" aria-hidden="true"><i class="bulb" style="--bulb:#ff6178"></i><i class="bulb" style="--bulb:#ffe18a"></i><i class="bulb" style="--bulb:#8ee5b1"></i><i class="bulb" style="--bulb:#9edbff"></i><i class="bulb" style="--bulb:#e6a8ff"></i><i class="bulb" style="--bulb:#ffe18a"></i><i class="bulb" style="--bulb:#ff6178"></i><i class="bulb" style="--bulb:#8ee5b1"></i><i class="bulb" style="--bulb:#9edbff"></i><i class="bulb" style="--bulb:#e6a8ff"></i><i class="bulb" style="--bulb:#ffe18a"></i><i class="bulb" style="--bulb:#ff6178"></i></div><span class="glint one" aria-hidden="true">✦</span><span class="glint two" aria-hidden="true">✧</span><span class="glint three" aria-hidden="true">✦</span><div class="snow" aria-hidden="true"></div>
-<div class="gnome-runner" aria-hidden="true">
-<svg class="gnome-art" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="gnomeCoat" x2="1" y2="1"><stop stop-color="#f34d65"/><stop offset="1" stop-color="#8f1735"/></linearGradient><linearGradient id="gnomeSkin" x2="0" y2="1"><stop stop-color="#ffddbd"/><stop offset="1" stop-color="#c98768"/></linearGradient></defs>
-<ellipse cx="60" cy="133" rx="39" ry="6" fill="#07101d" opacity=".35"/>
-<!-- короткие ботинки и пухлые ноги -->
-<path d="M43 111L39 128M75 111L81 128" stroke="#b77b5d" stroke-width="12" stroke-linecap="round"/>
-<path d="M25 128Q38 119 53 130L52 138H24Z M69 130Q84 119 98 128L100 138H72Z" fill="#292638" stroke="#161522" stroke-width="2"/>
-<path d="M31 130L48 132M77 132L94 130" stroke="#d9b46b" stroke-width="3"/>
-<!-- округлое тело -->
-<path d="M22 75Q18 61 37 57Q59 48 84 58Q104 67 99 100L92 123Q60 139 28 123L20 99Q17 85 22 75Z" fill="url(#gnomeCoat)" stroke="#70162f" stroke-width="3"/>
-<path d="M24 99Q59 113 96 98L92 122Q59 139 28 122Z" fill="#9d1c3c" opacity=".75"/>
-<path d="M30 83Q58 92 89 82" fill="none" stroke="#ff9aa5" stroke-width="3" opacity=".6"/>
-<path d="M23 86Q10 82 8 96Q13 108 31 103M96 85Q111 81 113 96Q108 108 91 103" fill="url(#gnomeSkin)" stroke="#a56d54" stroke-width="3"/>
-<!-- лицо и пышная борода -->
-<path d="M38 50Q39 35 59 34Q82 35 84 54L78 80Q60 94 41 79Z" fill="url(#gnomeSkin)" stroke="#a56d54" stroke-width="2.5"/>
-<path d="M35 69Q60 77 86 67Q84 100 61 109Q38 101 35 69Z" fill="#fff3dc" stroke="#c7a987" stroke-width="2.5"/>
-<path d="M39 78Q60 87 82 77M44 91Q60 99 77 90" fill="none" stroke="#d8c5a9" stroke-width="2" opacity=".9"/>
-<ellipse cx="48" cy="59" rx="4" ry="5" fill="#30232b"/><ellipse cx="72" cy="59" rx="4" ry="5" fill="#30232b"/>
-<circle cx="47" cy="57" r="1.3" fill="#fff"/><circle cx="71" cy="57" r="1.3" fill="#fff"/>
-<ellipse cx="60" cy="69" rx="9" ry="7" fill="#e69a85" stroke="#b66d61" stroke-width="1.5"/>
-<path d="M52 78Q60 83 68 78" fill="none" stroke="#81444a" stroke-width="2.5" stroke-linecap="round"/>
-<!-- шапка с меховой опушкой -->
-<path d="M27 48Q24 27 43 15Q65 -1 87 17Q99 27 91 51Q60 42 27 48Z" fill="url(#gnomeCoat)" stroke="#75162e" stroke-width="3"/>
-<path d="M26 48Q59 37 94 49Q98 58 88 64Q58 55 30 62Q20 57 26 48Z" fill="#fff3dc" stroke="#c7a987" stroke-width="3"/>
-<path d="M45 17Q64 6 79 18" fill="none" stroke="#ff9aa5" stroke-width="3" opacity=".7"/>
-<circle cx="86" cy="17" r="8" fill="#fff3dc" stroke="#c7a987" stroke-width="2"/>
-<!-- пояс и пряжка -->
-<path d="M27 105Q59 116 94 104" fill="none" stroke="#f1cf79" stroke-width="5"/>
-<rect x="54" y="106" width="13" height="11" rx="2" fill="#f7d778" stroke="#8a572e" stroke-width="2"/>
-</svg></div>
-
-<div class="santa-flight" aria-hidden="true">
-<svg viewBox="0 0 470 165" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="coat" x2="0" y2="1"><stop stop-color="#ff6574"/><stop offset=".55" stop-color="#d52c4b"/><stop offset="1" stop-color="#86152e"/></linearGradient>
- <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffe8a0"/><stop offset="1" stop-color="#a8661d"/></linearGradient>
- <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#fffef0"/><stop offset="1" stop-color="#d9c7aa"/></linearGradient>
- <linearGradient id="deercoat" x2="0" y2="1"><stop stop-color="#d99a61"/><stop offset="1" stop-color="#75432e"/></linearGradient>
-</defs>
-<path d="M8 105 Q90 70 170 100 T450 80" fill="none" stroke="#d7efff" stroke-width="2" stroke-dasharray="3 11" opacity=".65"/>
-<g fill="#fff2b5"><circle cx="34" cy="72" r="2"/><circle cx="188" cy="40" r="2.5"/><circle cx="448" cy="45" r="2"/></g>
-<!-- Санта сидит в санях, позади оленей -->
-<g class="sleigh">
- <path d="M17 128 Q58 145 131 125 Q145 120 153 104" fill="none" stroke="url(#wood)" stroke-width="8" stroke-linecap="round"/>
- <path d="M29 91 Q73 76 132 89 L121 121 Q72 132 35 115Z" fill="url(#coat)" stroke="#ffe3a2" stroke-width="3"/>
- <path d="M34 91 Q80 79 127 90" fill="none" stroke="#fff4d8" stroke-width="6"/>
- <path d="M38 85 Q28 62 47 49 Q69 37 86 55 L91 89Z" fill="#b51f43" stroke="#75162d" stroke-width="2"/>
- <path d="M91 87 Q82 65 103 54 Q124 54 132 76 L126 101Z" fill="#2f9b68" stroke="#fff0c1" stroke-width="2"/>
- <rect x="95" y="61" width="27" height="25" rx="3" fill="#f3bd3c" stroke="#fff4d8" stroke-width="2"/><path d="M108 61V86M95 73h27" stroke="#c52d4c" stroke-width="4"/>
- <path d="M43 69 Q47 48 68 48 Q87 49 91 70 L84 94 Q64 106 46 91Z" fill="url(#coat)" stroke="#81152e" stroke-width="2.5"/>
- <circle cx="67" cy="56" r="15" fill="#efc19d" stroke="#a56d54" stroke-width="1.5"/>
- <path d="M51 53 Q51 31 69 29 Q86 30 85 51 L78 48 Q68 43 57 51Z" fill="#d92e4e" stroke="#8e1834" stroke-width="2"/>
- <path d="M49 49 Q68 42 86 49" fill="none" stroke="url(#fur)" stroke-width="8" stroke-linecap="round"/>
- <circle cx="62" cy="56" r="1.8" fill="#33232a"/><circle cx="73" cy="56" r="1.8" fill="#33232a"/>
- <path d="M58 67 Q68 74 78 66 Q76 85 67 86 Q57 82 58 67Z" fill="url(#fur)" stroke="#c6ad91" stroke-width="1.5"/>
- <path d="M54 88 Q68 97 82 87" fill="none" stroke="#fff4df" stroke-width="6" stroke-linecap="round"/>
- <path d="M46 83 L31 98 M82 84 L96 96" stroke="#efc19d" stroke-width="7" stroke-linecap="round"/>
- <path d="M43 88 L34 95" stroke="#fff4df" stroke-width="5" stroke-linecap="round"/>
-</g>
-<!-- длинные вожжи идут от саней к оленям справа -->
-<path d="M135 105 Q196 90 257 98 M136 115 Q199 116 257 111" fill="none" stroke="#e9c98d" stroke-width="2.5" stroke-dasharray="5 4"/>
-<!-- три оленя смотрят вперёд и тянут сани -->
-<g class="reindeer" transform="translate(255 42)">
- <path d="M4 54 Q22 28 57 38 Q78 42 86 60 L76 76 Q40 85 14 71Z" fill="url(#deercoat)" stroke="#593522" stroke-width="2.5"/>
- <path d="M68 45 Q74 23 92 25 Q108 28 110 43 L96 57 L79 60Z" fill="url(#deercoat)" stroke="#593522" stroke-width="2.5"/>
- <path d="M91 28 Q88 12 96 5 M96 27 Q110 17 108 7 M88 24 Q78 13 80 4" fill="none" stroke="#d9b17d" stroke-width="4" stroke-linecap="round"/>
- <path d="M97 30 Q105 26 110 34" fill="none" stroke="#e8c89c" stroke-width="3"/>
- <circle cx="98" cy="39" r="2.5" fill="#211923"/><ellipse cx="111" cy="49" rx="5" ry="4" fill="#d64a50"/>
- <path d="M20 70 L14 94 M43 76 L40 98 M67 72 L74 94" fill="none" stroke="#68412e" stroke-width="5" stroke-linecap="round"/>
- <path d="M8 94 L18 94 M34 99 L45 99 M68 95 L80 95" stroke="#241c20" stroke-width="4" stroke-linecap="round"/>
- <path d="M8 50 Q-3 43 1 32" fill="none" stroke="#75452f" stroke-width="3"/>
- <path d="M17 40 Q36 24 61 39" fill="none" stroke="#f1d8ac" stroke-width="2" opacity=".7"/>
-</g>
-<g class="reindeer" transform="translate(335 20) scale(.86)">
- <path d="M4 54 Q22 28 57 38 Q78 42 86 60 L76 76 Q40 85 14 71Z" fill="url(#deercoat)" stroke="#593522" stroke-width="2.5"/>
- <path d="M68 45 Q74 23 92 25 Q108 28 110 43 L96 57 L79 60Z" fill="url(#deercoat)" stroke="#593522" stroke-width="2.5"/>
- <path d="M91 28 Q88 12 96 5 M96 27 Q110 17 108 7 M88 24 Q78 13 80 4" fill="none" stroke="#d9b17d" stroke-width="4" stroke-linecap="round"/>
- <circle cx="98" cy="39" r="2.5" fill="#211923"/><ellipse cx="111" cy="49" rx="5" ry="4" fill="#d64a50"/>
- <path d="M20 70 L14 94 M43 76 L40 98 M67 72 L74 94" fill="none" stroke="#68412e" stroke-width="5" stroke-linecap="round"/>
- <path d="M8 94 L18 94 M34 99 L45 99 M68 95 L80 95" stroke="#241c20" stroke-width="4" stroke-linecap="round"/>
-</g>
-<g class="reindeer" transform="translate(405 43) scale(.62)">
- <path d="M4 54 Q22 28 57 38 Q78 42 86 60 L76 76 Q40 85 14 71Z" fill="url(#deercoat)" stroke="#593522" stroke-width="2.5"/>
- <path d="M68 45 Q74 23 92 25 Q108 28 110 43 L96 57 L79 60Z" fill="url(#deercoat)" stroke="#593522" stroke-width="2.5"/>
- <path d="M91 28 Q88 12 96 5 M96 27 Q110 17 108 7 M88 24 Q78 13 80 4" fill="none" stroke="#d9b17d" stroke-width="4" stroke-linecap="round"/>
- <circle cx="98" cy="39" r="2.5" fill="#211923"/><ellipse cx="111" cy="49" rx="5" ry="4" fill="#d64a50"/>
- <path d="M20 70 L14 94 M43 76 L40 98 M67 72 L74 94" fill="none" stroke="#68412e" stroke-width="5" stroke-linecap="round"/>
-</g>
-<g fill="#ffe9a8"><path d="M215 24l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M455 112l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
-</svg></div>
-
+<div class="aurora" aria-hidden="true"></div>
+<div class="lights" aria-hidden="true"><i class="bulb" style="--bulb:#ff6178"></i><i class="bulb" style="--bulb:#ffe18a"></i><i class="bulb" style="--bulb:#8ee5b1"></i><i class="bulb" style="--bulb:#9edbff"></i><i class="bulb" style="--bulb:#e6a8ff"></i><i class="bulb" style="--bulb:#ffe18a"></i><i class="bulb" style="--bulb:#ff6178"></i><i class="bulb" style="--bulb:#8ee5b1"></i><i class="bulb" style="--bulb:#9edbff"></i><i class="bulb" style="--bulb:#e6a8ff"></i><i class="bulb" style="--bulb:#ffe18a"></i><i class="bulb" style="--bulb:#ff6178"></i></div>
+<span class="glint one" aria-hidden="true">✦</span><span class="glint two" aria-hidden="true">✧</span><span class="glint three" aria-hidden="true">✦</span><div class="snow" aria-hidden="true"></div>
+<div class="gnome-runner" aria-hidden="true"><svg class="gnome-art" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gnomeCoat" x2="1" y2="1"><stop stop-color="#f34d65"/><stop offset="1" stop-color="#8f1735"/></linearGradient><linearGradient id="gnomeSkin" x2="0" y2="1"><stop stop-color="#ffddbd"/><stop offset="1" stop-color="#c98768"/></linearGradient></defs><ellipse cx="60" cy="133" rx="39" ry="6" fill="#07101d" opacity=".35"/><path d="M43 111L39 128M75 111L81 128" stroke="#b77b5d" stroke-width="12" stroke-linecap="round"/><path d="M25 128Q38 119 53 130L52 138H24Z M69 130Q84 119 98 128L100 138H72Z" fill="#292638" stroke="#161522" stroke-width="2"/><path d="M31 130L48 132M77 132L94 130" stroke="#d9b46b" stroke-width="3"/><path d="M22 75Q18 61 37 57Q59 48 84 58Q104 67 99 100L92 123Q60 139 28 123L20 99Q17 85 22 75Z" fill="url(#gnomeCoat)" stroke="#70162f" stroke-width="3"/><path d="M24 99Q59 113 96 98L92 122Q59 139 28 122Z" fill="#9d1c3c" opacity=".75"/><path d="M30 83Q58 92 89 82" fill="none" stroke="#ff9aa5" stroke-width="3" opacity=".6"/><path d="M23 86Q10 82 8 96Q13 108 31 103M96 85Q111 81 113 96Q108 108 91 103" fill="url(#gnomeSkin)" stroke="#a56d54" stroke-width="3"/><path d="M38 50Q39 35 59 34Q82 35 84 54L78 80Q60 94 41 79Z" fill="url(#gnomeSkin)" stroke="#a56d54" stroke-width="2.5"/><path d="M35 69Q60 77 86 67Q84 100 61 109Q38 101 35 69Z" fill="#fff3dc" stroke="#c7a987" stroke-width="2.5"/><path d="M39 78Q60 87 82 77M44 91Q60 99 77 90" fill="none" stroke="#d8c5a9" stroke-width="2"/><ellipse cx="48" cy="59" rx="4" ry="5" fill="#30232b"/><ellipse cx="72" cy="59" rx="4" ry="5" fill="#30232b"/><circle cx="47" cy="57" r="1.3" fill="#fff"/><circle cx="71" cy="57" r="1.3" fill="#fff"/><ellipse cx="60" cy="69" rx="9" ry="7" fill="#e69a85" stroke="#b66d61" stroke-width="1.5"/><path d="M52 78Q60 83 68 78" fill="none" stroke="#81444a" stroke-width="2.5" stroke-linecap="round"/><path d="M27 48Q24 27 43 15Q65 -1 87 17Q99 27 91 51Q60 42 27 48Z" fill="url(#gnomeCoat)" stroke="#75162e" stroke-width="3"/><path d="M26 48Q59 37 94 49Q98 58 88 64Q58 55 30 62Q20 57 26 48Z" fill="#fff3dc" stroke="#c7a987" stroke-width="3"/><path d="M45 17Q64 6 79 18" fill="none" stroke="#ff9aa5" stroke-width="3" opacity=".7"/><circle cx="86" cy="17" r="8" fill="#fff3dc" stroke="#c7a987" stroke-width="2"/><path d="M27 105Q59 116 94 104" fill="none" stroke="#f1cf79" stroke-width="5"/><rect x="54" y="106" width="13" height="11" rx="2" fill="#f7d778" stroke="#8a572e" stroke-width="2"/></svg></div>
+<div class="santa-flight" aria-hidden="true"><svg viewBox="0 0 470 165" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="coat" x2="0" y2="1"><stop stop-color="#ff6574"/><stop offset=".55" stop-color="#d52c4b"/><stop offset="1" stop-color="#86152e"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffe8a0"/><stop offset="1" stop-color="#a8661d"/></linearGradient><linearGradient id="fur" x2="0" y2="1"><stop stop-color="#fffef0"/><stop offset="1" stop-color="#d9c7aa"/></linearGradient><linearGradient id="deercoat" x2="0" y2="1"><stop stop-color="#d99a61"/><stop offset="1" stop-color="#75432e"/></linearGradient></defs><path d="M8 105 Q90 70 170 100 T450 80" fill="none" stroke="#d7efff" stroke-width="2" stroke-dasharray="3 11" opacity=".65"/><g fill="#fff2b5"><circle cx="34" cy="72" r="2"/><circle cx="188" cy="40" r="2.5"/><circle cx="448" cy="45" r="2"/></g><g class="sleigh"><path d="M17 128 Q58 145 131 125 Q145 120 153 104" fill="none" stroke="url(#wood)" stroke-width="8" stroke-linecap="round"/><path d="M29 91 Q73 76 132 89 L121 121 Q72 132 35 115Z" fill="url(#coat)" stroke="#ffe3a2" stroke-width="3"/><path d="M34 91 Q80 79 127 90" fill="none" stroke="#fff4d8" stroke-width="6"/><path d="M38 85 Q28 62 47 49 Q69 37 86 55 L91 89Z" fill="#b51f43" stroke="#75162d" stroke-width="2"/><path d="M91 87 Q82 65 103 54 Q124 54 132 76 L126 101Z" fill="#2f9b68" stroke="#fff0c1" stroke-width="2"/><rect x="95" y="61" width="27" height="25" rx="3" fill="#f3bd3c" stroke="#fff4d8" stroke-width="2"/><path d="M108 61V86M95 73h27" stroke="#c52d4c" stroke-width="4"/><path d="M43 69 Q47 48 68 48 Q87 49 91 70 L84 94 Q64 106 46 91Z" fill="url(#coat)" stroke="#81152e" stroke-width="2.5"/><circle cx="67" cy="56" r="15" fill="#efc19d" stroke="#a56d54" stroke-width="1.5"/><path d="M51 53 Q51 31 69 29 Q86 30 85 51 L78 48 Q68 43 57 51Z" fill="#d92e4e" stroke="#8e1834" stroke-width="2"/><path d="M49 49 Q68 42 86 49" fill="none" stroke="url(#fur)" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="56" r="1.8" fill="#33232a"/><circle cx="73" cy="56" r="1.8" fill="#33232a"/><path d="M58 67 Q68 74 78 66 Q76 85 67 86 Q57 82 58 67Z" fill="url(#fur)" stroke="#c6ad91" stroke-width="1.5"/><path d="M54 88 Q68 97 82 87" fill="none" stroke="#fff4df" stroke-width="6" stroke-linecap="round"/><path d="M46 83 L31 98 M82 84 L96 96" stroke="#efc19d" stroke-width="7" stroke-linecap="round"/><path d="M43 88 L34 95" stroke="#fff4df" stroke-width="5" stroke-linecap="round"/></g><path d="M135 105 Q196 90 257 98 M136 115 Q199 116 257 111" fill="none" stroke="#e9c98d" stroke-width="2.5" stroke-dasharray="5 4"/><g class="reindeer" transform="translate(255 42)"><path d="M4 54 Q22 28 57 38 Q78 42 86 60 L76 76 Q40 85 14 71Z" fill="url(#deercoat)" stroke="#593522" stroke-width="2.5"/><path d="M68 45 Q74 23 92 25 Q108 28 110 43 L96 57 L79 60Z" fill="url(#deercoat)" stroke="#593522" stroke-width="2.5"/><path d="M91 28 Q88 12 96 5 M96 27 Q110 17 108 7 M88 24 Q78 13 80 4" fill="none" stroke="#d9b17d" stroke-width="4" stroke-linecap="round"/><circle cx="98" cy="39" r="2.5" fill="#211923"/><ellipse cx="111" cy="49" rx="5" ry="4" fill="#d64a50"/><path d="M20 70 L14 94 M43 76 L40 98 M67 72 L74 94" fill="none" stroke="#68412e" stroke-width="5" stroke-linecap="round"/><path d="M8 94 L18 94 M34 99 L45 99 M68 95 L80 95" stroke="#241c20" stroke-width="4" stroke-linecap="round"/><path d="M8 50 Q-3 43 1 32" fill="none" stroke="#75452f" stroke-width="3"/><path d="M17 40 Q36 24 61 39" fill="none" stroke="#f1d8ac" stroke-width="2" opacity=".7"/></g><g class="reindeer" transform="translate(335 20) scale(.86)"><path d="M4 54 Q22 28 57 38 Q78 42 86 60 L76 76 Q40 85 14 71Z" fill="url(#deercoat)" stroke="#593522" stroke-width="2.5"/><path d="M68 45 Q74 23 92 25 Q108 28 110 43 L96 57 L79 60Z" fill="url(#deercoat)" stroke="#593522" stroke-width="2.5"/><path d="M91 28 Q88 12 96 5 M96 27 Q110 17 108 7 M88 24 Q78 13 80 4" fill="none" stroke="#d9b17d" stroke-width="4" stroke-linecap="round"/><circle cx="98" cy="39" r="2.5" fill="#211923"/><ellipse cx="111" cy="49" rx="5" ry="4" fill="#d64a50"/><path d="M20 70 L14 94 M43 76 L40 98 M67 72 L74 94" fill="none" stroke="#68412e" stroke-width="5" stroke-linecap="round"/><path d="M8 94 L18 94 M34 99 L45 99 M68 95 L80 95" stroke="#241c20" stroke-width="4" stroke-linecap="round"/></g><g class="reindeer" transform="translate(405 43) scale(.62)"><path d="M4 54 Q22 28 57 38 Q78 42 86 60 L76 76 Q40 85 14 71Z" fill="url(#deercoat)" stroke="#593522" stroke-width="2.5"/><path d="M68 45 Q74 23 92 25 Q108 28 110 43 L96 57 L79 60Z" fill="url(#deercoat)" stroke="#593522" stroke-width="2.5"/><path d="M91 28 Q88 12 96 5 M96 27 Q110 17 108 7 M88 24 Q78 13 80 4" fill="none" stroke="#d9b17d" stroke-width="4" stroke-linecap="round"/><circle cx="98" cy="39" r="2.5" fill="#211923"/><ellipse cx="111" cy="49" rx="5" ry="4" fill="#d64a50"/><path d="M20 70 L14 94 M43 76 L40 98 M67 72 L74 94" fill="none" stroke="#68412e" stroke-width="5" stroke-linecap="round"/></g><g fill="#ffe9a8"><path d="M215 24l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M455 112l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg></div>
 <main>
 <div class="kicker">маленькая история для тебя</div><div class="star">✧</div>
-<section class="page active"><h1>С Новым<br>годом!</h1><p class="sub">Шесть страниц. Несколько фотографий. И много слов, которые давно заслужили быть сказанными.</p><img class="photo" src="/new-year-for-best-friend/photo-1.webp?v=2" alt="Фотография для поздравления"><p class="message">Пусть новый год начнётся с хороших новостей, тёплых встреч и ощущения, что впереди действительно много прекрасного.</p></section>
-<section class="page"><h1>Столько всего<br>за плечами</h1><img class="photo" src="/new-year-for-best-friend/photo-2.webp?v=2" alt="Фотография для поздравления"><p class="message">Мы с тобой прошли через столько разных историй, что из этого уже можно снимать сериал. Были моменты, которые забыть невозможно, и моменты, над которыми мы ещё долго будем смеяться. Спасибо, что всё это есть в нашей общей истории.</p></section>
-<section class="page"><h1>На одной<br>волне</h1><img class="photo" src="/new-year-for-best-friend/photo-3.webp?v=2" alt="Фотография для поздравления"><p class="message">Иногда мы думаем об одном и том же ещё до того, как успеваем это сказать. А иногда начинаем нести такую чепуху, что остаётся только признать: это наш особый талант. Желаю, чтобы в новом году поводов для смеха было в разы больше.</p></section>
-<section class="page"><h1>Пусть всё<br>получается</h1><img class="photo" src="/new-year-for-best-friend/photo-4.webp?v=2" alt="Фотография для поздравления"><p class="message">Желаю тебе смелости идти к тому, чего по-настоящему хочется, сил не сомневаться в себе и удачи, которая приходит вовремя. Пусть мечты постепенно становятся планами, а планы превращаются в счастливую реальность.</p></section>
-<section class="page"><h1>Побольше<br>светлых дней</h1><img class="photo" src="/new-year-for-best-friend/photo-5.webp?v=2" alt="Фотография для поздравления"><p class="message">Пусть рядом будут люди, с которыми спокойно и легко. Пусть дома ждут уют и тепло, в душе будет мир, а в жизни будет больше приятных сюрпризов. И пусть даже обычные дни иногда оказываются маленькими праздниками.</p></section>
-<section class="page"><h1>И ещё<br>кое-что…</h1><img class="photo" src="/new-year-for-best-friend/photo-6.webp?v=2" alt="Фотография для поздравления"><p class="message">Спасибо тебе за искренность, поддержку и за то, что рядом можно быть собой. Я очень ценю нашу дружбу. Пусть впереди будет ещё миллион разговоров, внезапных совпадений мыслей и наших ежедневных глупостей. <strong>Оставайся счастливой, береги себя и никогда не забывай, насколько ты замечательная.</strong></p><div class="rule"></div><div class="signature">С Новым годом! Пусть он будет по-настоящему твоим ❤️</div></section>
-<section class="page"><h1>Наши легендарные<br>приключения</h1><img class="photo" src="/new-year-for-best-friend/photo-7.webp?v=1" alt="Новогодняя открытка с нашими воспоминаниями"><p class="message">Не забывай, как мы напивались, качались и творили такую дичь, что воспоминаниям нужен отдельный архив. Пусть в 2027-м будет ещё больше поводов смеяться, новых историй и наших легендарных приключений. <strong>Твой Кирилл, еблан 2027.</strong></p><div class="rule"></div><div class="signature">За новые безумства! ❤️</div></section>
-<div class="nav"><button id="prev" disabled>← Назад</button><button id="next">Дальше →</button></div><div class="count" id="count">01 / 06</div>
+<section class="page active"><h1>С Новым<br>годом!</h1><p class="sub">Семь фотографий, семь маленьких историй и целая куча тёплых слов, которые хочется оставить тебе на память.</p><img class="photo" src="/new-year-for-best-friend/photo-1.webp?v=3" alt="Фотография для поздравления"><p class="message">Пусть 2027 год станет для тебя годом счастливых перемен, красивых возможностей и исполнения желаний. Желаю просыпаться с лёгкостью, чаще улыбаться без причины и каждый день находить что-то, за что хочется сказать жизни спасибо.</p></section>
+<section class="page"><h1>Столько всего<br>за плечами</h1><img class="photo" src="/new-year-for-best-friend/photo-2.webp?v=3" alt="Фотография для поздравления"><p class="message">Сколько всего уже осталось в нашей общей истории: разговоры, случайности, смешные моменты и воспоминания, к которым мысленно возвращаешься с улыбкой. Пусть впереди будет ещё больше дней, которые однажды захочется пересматривать в памяти, как любимые фотографии.</p></section>
+<section class="page"><h1>На одной<br>волне</h1><img class="photo" src="/new-year-for-best-friend/photo-3.webp?v=3" alt="Фотография для поздравления"><p class="message">Желаю тебе людей, рядом с которыми не нужно притворяться, объяснять каждую мелочь или подбирать слова. Пусть будет больше искреннего смеха, спонтанных идей, душевных разговоров и моментов, когда понимаешь: вот оно, настоящее счастье.</p></section>
+<section class="page"><h1>Пусть всё<br>получается</h1><img class="photo" src="/new-year-for-best-friend/photo-4.webp?v=3" alt="Фотография для поздравления"><p class="message">Пусть хватает смелости мечтать по-крупному и решительности воплощать задуманное. Желаю, чтобы нужные двери открывались, старания приносили результат, а удача находила тебя даже там, где ты совсем её не ждёшь. Ты заслуживаешь гораздо большего, чем иногда сама себе позволяешь хотеть.</p></section>
+<section class="page"><h1>Побольше<br>светлых дней</h1><img class="photo" src="/new-year-for-best-friend/photo-5.webp?v=3" alt="Фотография для поздравления"><p class="message">Пусть здоровье не подводит, дома всегда ждут тепло и уют, а рядом будут те, кто ценит тебя по-настоящему. Желаю спокойствия там, где раньше были переживания, ясности там, где были сомнения, и побольше приятных неожиданностей. Пусть хорошее становится привычным.</p></section>
+<section class="page"><h1>Не теряй<br>себя</h1><img class="photo" src="/new-year-for-best-friend/photo-6.webp?v=3" alt="Фотография для поздравления"><p class="message">Никогда не забывай, какая ты сильная, интересная и особенная. Не соглашайся на меньшее, чем уважение, искренность и доброе отношение. Пусть в новом году будет больше поводов гордиться собой, меньше причин переживать из-за пустяков и побольше веры в то, что всё лучшее ещё впереди.</p><div class="rule"></div><div class="signature">Пусть этот год будет счастливым именно для тебя ❤️</div></section>
+<section class="page"><h1>Наши легендарные<br>приключения</h1><img class="photo" src="/new-year-for-best-friend/photo-7.webp?v=3" alt="Наша фотография"><p class="message">И отдельно хочу, чтобы ты никогда не забывала, как мы отрывались, качались и творили такую дичь, что нашим воспоминаниям давно нужен отдельный архив. Пусть в 2027-м будет ещё больше поводов смеяться до слёз, внезапных приключений, безумных идей и историй, которые потом будем вспоминать со словами: «Ну мы, конечно, дали жару». <strong>Твой Кирилл, еблан 2027.</strong></p><div class="rule"></div><div class="signature">За новые безумства и воспоминания! ❤️</div></section>
+<div class="nav"><button id="prev" disabled>← Назад</button><button id="next">Дальше →</button></div><div class="count" id="count">01 / 07</div>
 </main>
 <script>
-
-/* Реальные отдельные лампочки гирлянд вокруг фото и под каждым поздравлением */
 document.querySelectorAll('.page').forEach(page=>{
  const photo=page.querySelector('.photo');
  if(photo){
-  const frame=document.createElement('div');
-  frame.className='photo-frame';
-  photo.parentNode.insertBefore(frame,photo);
-  frame.appendChild(photo);
-  ['top','right','bottom','left'].forEach(edge=>{
-   const row=document.createElement('div');
-   row.className='garland-edge '+edge;
-   row.setAttribute('aria-hidden','true');
-   const count=(edge==='top'||edge==='bottom')?13:9;
-   for(let i=0;i<count;i++){
-    const bulb=document.createElement('i');
-    bulb.className='garland-bulb';
-    bulb.style.setProperty('--delay',(-i*.17)+'s');
-    bulb.style.setProperty('--hue',String((i%5)));
-    row.appendChild(bulb);
-   }
-   frame.appendChild(row);
-  });
+  const frame=document.createElement('div');frame.className='photo-frame';photo.parentNode.insertBefore(frame,photo);frame.appendChild(photo);
+  ['top','right','bottom','left'].forEach(edge=>{const row=document.createElement('div');row.className='garland-edge '+edge;row.setAttribute('aria-hidden','true');const n=(edge==='top'||edge==='bottom')?13:9;for(let i=0;i<n;i++){const bulb=document.createElement('i');bulb.className='garland-bulb';bulb.style.setProperty('--delay',(-i*.17)+'s');row.appendChild(bulb)}frame.appendChild(row)});
  }
  const message=page.querySelector('.message');
- if(message){
-  const garland=document.createElement('div');
-  garland.className='text-garland';
-  garland.setAttribute('aria-hidden','true');
-  for(let i=0;i<11;i++){
-   const bulb=document.createElement('i');
-   bulb.className='garland-bulb';
-   bulb.style.setProperty('--delay',(-i*.19)+'s');
-   bulb.style.setProperty('--hue',String((i%5)));
-   garland.appendChild(bulb);
-  }
-  message.insertAdjacentElement('afterend',garland);
- }
+ if(message){const garland=document.createElement('div');garland.className='text-garland';garland.setAttribute('aria-hidden','true');for(let i=0;i<11;i++){const bulb=document.createElement('i');bulb.className='garland-bulb';bulb.style.setProperty('--delay',(-i*.19)+'s');garland.appendChild(bulb)}message.insertAdjacentElement('afterend',garland)}
 });
-
-const pages=[...document.querySelectorAll('.page')];let current=0;const count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');function show(n){pages[current].classList.remove('active');current=Math.max(0,Math.min(pages.length-1,n));pages[current].classList.add('active');count.textContent=String(current+1).padStart(2,'0')+' / 07';prev.disabled=current===0;next.textContent=current===pages.length-1?'Сначала ↻':'Дальше →'}prev.onclick=()=>show(current-1);next.onclick=()=>show(current===pages.length-1?0:current+1);
-
-(() => {
-  const canvas=document.getElementById('fireworks');
-  const ctx=canvas.getContext('2d',{alpha:true});
-  if(!ctx) return;
-  let w=0,h=0,dpr=1,particles=[],frame=0,timer=0,running=false;
-  const colors=['#ffd166','#ff4d6d','#7bdc9a','#fff2c2'];
-  function resize(){
-    dpr=Math.min(window.devicePixelRatio||1,1.25);
-    w=window.innerWidth;h=window.innerHeight;
-    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-    canvas.style.width=w+'px';canvas.style.height=h+'px';
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-  }
-  function burst(){
-    if(document.hidden)return;
-    const x=w*(.16+Math.random()*.68),y=h*(.12+Math.random()*.38);
-    const color=colors[Math.floor(Math.random()*colors.length)];
-    const amount=Math.min(42,Math.max(26,Math.round(w/18)));
-    for(let i=0;i<amount;i++){
-      const a=Math.PI*2*i/amount, speed=1.1+Math.random()*2.1;
-      particles.push({x,y,px:x,py:y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:42+Math.random()*16,max:58,color});
-    }
-    if(!running){running=true;frame=requestAnimationFrame(tick);}
-  }
-  function tick(){
-    ctx.clearRect(0,0,w,h);
-    particles=particles.filter(p=>p.life>0);
-    for(const p of particles){
-      p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.991;p.vy*=.991;p.life--;
-      ctx.globalAlpha=Math.max(0,p.life/p.max);
-      ctx.strokeStyle=p.color;ctx.lineWidth=1.5;
-      ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
-    }
-    ctx.globalAlpha=1;
-    if(particles.length){frame=requestAnimationFrame(tick);}
-    else{running=false;ctx.clearRect(0,0,w,h);}
-  }
-  function schedule(){clearTimeout(timer);if(!document.hidden){timer=setTimeout(()=>{burst();schedule();},3900);}}
-  document.addEventListener('visibilitychange',()=>{
-    clearTimeout(timer);
-    if(document.hidden){cancelAnimationFrame(frame);running=false;particles=[];ctx.clearRect(0,0,w,h);}
-    else{burst();schedule();}
-  });
-  window.addEventListener('resize',resize,{passive:true});
-  resize();burst();schedule();
+const pages=[...document.querySelectorAll('.page')];let current=0;const count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');function show(n){pages[current].classList.remove('active');current=Math.max(0,Math.min(pages.length-1,n));pages[current].classList.add('active');count.textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');prev.disabled=current===0;next.textContent=current===pages.length-1?'Сначала ↻':'Дальше →'}prev.onclick=()=>show(current-1);next.onclick=()=>show(current===pages.length-1?0:current+1);
+(()=>{
+ const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;let w=0,h=0,dpr=1,particles=[],frame=0,timer=0,running=false;const colors=['#ffd166','#ff4d6d','#7bdc9a','#fff2c2'];
+ function resize(){dpr=Math.min(window.devicePixelRatio||1,1.25);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+ function burst(){if(document.hidden)return;const x=w*(.16+Math.random()*.68),y=h*(.12+Math.random()*.38),color=colors[Math.floor(Math.random()*colors.length)],amount=Math.min(42,Math.max(26,Math.round(w/18)));for(let i=0;i<amount;i++){const a=Math.PI*2*i/amount,s=1.1+Math.random()*2.1;particles.push({x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:42+Math.random()*16,max:58,color})}if(!running){running=true;frame=requestAnimationFrame(tick)}}
+ function tick(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.991;p.vy*=.991;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.strokeStyle=p.color;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke()}ctx.globalAlpha=1;if(particles.length)frame=requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,w,h)}}
+ function schedule(){clearTimeout(timer);if(!document.hidden)timer=setTimeout(()=>{burst();schedule()},3900)}
+ document.addEventListener('visibilitychange',()=>{clearTimeout(timer);if(document.hidden){cancelAnimationFrame(frame);running=false;particles=[];ctx.clearRect(0,0,w,h)}else{burst();schedule()}});window.addEventListener('resize',resize,{passive:true});resize();burst();schedule();
 })();
 </script>
 </body>

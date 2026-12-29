@@ -13,9 +13,10 @@
 :root{--gold:#f3b92f;--cream:#fffaf0;--wine:#a51e3b;--ink:#482034}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;background:radial-gradient(ellipse at 12% 8%,#fff0a8 0%,transparent 28%),radial-gradient(ellipse at 88% 18%,#f7b7c5 0%,transparent 30%),radial-gradient(ellipse at 50% 100%,#b6e6c6 0%,transparent 42%),linear-gradient(135deg,#fff1d2 0%,#ffd9df 45%,#d7f0df 100%);overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background:radial-gradient(3px 3px at 15% 20%,#fff 98%,transparent),radial-gradient(3px 3px at 75% 35%,#ffe8b0 98%,transparent),radial-gradient(2px 2px at 45% 80%,#fff 98%,transparent);background-size:190px 210px,250px 270px,160px 180px}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .snow{position:fixed;inset:-100% 0 0;pointer-events:none;background-image:radial-gradient(3px 3px at 20px 30px,#ffffff 98%,transparent),radial-gradient(3px 3px at 80px 120px,#fff9 98%,transparent),radial-gradient(2px 2px at 140px 70px,#ffe9bf 98%,transparent);background-size:190px 180px,230px 240px,170px 210px;animation:snow 16s linear infinite;opacity:.8;z-index:2}
 @keyframes snow{to{transform:translateY(45%)}}
-main{position:relative;z-index:1;width:min(760px,93vw);margin:3vh auto;padding:clamp(22px,5vw,52px);text-align:center;border:2px solid #fff9d8;border-radius:30px;background:linear-gradient(145deg,#fffdf4f2,#fff4e8e8 55%,#ffe0e8ed);box-shadow:0 24px 70px #8d345044,0 0 0 7px #ffffff42,inset 0 2px #fff;backdrop-filter:blur(18px);min-height:93vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+main{position:relative;z-index:3;width:min(760px,93vw);margin:3vh auto;padding:clamp(22px,5vw,52px);text-align:center;border:2px solid #fff9d8;border-radius:30px;background:linear-gradient(145deg,#fffdf4f2,#fff4e8e8 55%,#ffe0e8ed);box-shadow:0 24px 70px #8d345044,0 0 0 7px #ffffff42,inset 0 2px #fff;backdrop-filter:blur(18px);min-height:93vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 main:before,main:after{content:"✧  ❄  ✧";position:absolute;left:0;right:0;color:#c28a24;font-size:20px;letter-spacing:1.5em;pointer-events:none}
 main:before{top:15px}main:after{bottom:13px}
 .kicker{letter-spacing:.28em;text-transform:uppercase;font:10px 'Montserrat',Arial,sans-serif;color:#a52a47;margin:4px 0 6px;font-weight:600}
@@ -39,6 +40,7 @@ h1{font-family:'Mountains of Christmas','Great Vibes',cursive;font-size:clamp(48
 </style>
 </head>
 <body>
+<canvas id="fireworks" aria-hidden="true"></canvas>
 <div class="snow" aria-hidden="true"></div>
 <main>
 <div class="kicker">маленькая история для тебя</div><div class="star">✧</div>
@@ -52,6 +54,53 @@ h1{font-family:'Mountains of Christmas','Great Vibes',cursive;font-size:clamp(48
 </main>
 <script>
 const pages=[...document.querySelectorAll('.page')];let current=0;const count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');function show(n){pages[current].classList.remove('active');current=Math.max(0,Math.min(pages.length-1,n));pages[current].classList.add('active');count.textContent=String(current+1).padStart(2,'0')+' / 06';prev.disabled=current===0;next.textContent=current===pages.length-1?'Сначала ↻':'Дальше →'}prev.onclick=()=>show(current-1);next.onclick=()=>show(current===pages.length-1?0:current+1);
+
+(() => {
+  const canvas=document.getElementById('fireworks');
+  const ctx=canvas.getContext('2d',{alpha:true});
+  if(!ctx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let w=0,h=0,dpr=1,particles=[],frame=0,timer=0,running=false;
+  const colors=['#ffd166','#ff4d6d','#7bdc9a','#fff2c2'];
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,1.25);
+    w=window.innerWidth;h=window.innerHeight;
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    canvas.style.width=w+'px';canvas.style.height=h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function burst(){
+    if(document.hidden)return;
+    const x=w*(.16+Math.random()*.68),y=h*(.12+Math.random()*.38);
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    const amount=Math.min(42,Math.max(26,Math.round(w/18)));
+    for(let i=0;i<amount;i++){
+      const a=Math.PI*2*i/amount, speed=1.1+Math.random()*2.1;
+      particles.push({x,y,px:x,py:y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:42+Math.random()*16,max:58,color});
+    }
+    if(!running){running=true;frame=requestAnimationFrame(tick);}
+  }
+  function tick(){
+    ctx.clearRect(0,0,w,h);
+    particles=particles.filter(p=>p.life>0);
+    for(const p of particles){
+      p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.991;p.vy*=.991;p.life--;
+      ctx.globalAlpha=Math.max(0,p.life/p.max);
+      ctx.strokeStyle=p.color;ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    if(particles.length){frame=requestAnimationFrame(tick);}
+    else{running=false;ctx.clearRect(0,0,w,h);}
+  }
+  function schedule(){clearTimeout(timer);if(!document.hidden){timer=setTimeout(()=>{burst();schedule();},3900);}}
+  document.addEventListener('visibilitychange',()=>{
+    clearTimeout(timer);
+    if(document.hidden){cancelAnimationFrame(frame);running=false;particles=[];ctx.clearRect(0,0,w,h);}
+    else{burst();schedule();}
+  });
+  window.addEventListener('resize',resize,{passive:true});
+  resize();burst();schedule();
+})();
 </script>
 </body>
 </html>

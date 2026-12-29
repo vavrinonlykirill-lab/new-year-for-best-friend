@@ -186,6 +186,49 @@ body:before{opacity:.68}
 }
 @media(prefers-reduced-motion:reduce){.garland-bulb{animation:none!important;opacity:1}}
 
+
+/* Финальная палитра: тёмная открытка и золотая типографика */
+:root{--gold:#f3cf78;--cream:#171b2b;--wine:#e4bd68;--ink:#f2d99a}
+body{
+ color:#f2d99a;
+ background:
+  radial-gradient(ellipse at 18% 8%,#26395b 0%,transparent 35%),
+  radial-gradient(ellipse at 82% 18%,#342044 0%,transparent 34%),
+  radial-gradient(ellipse at 50% 100%,#101b31 0%,transparent 55%),
+  linear-gradient(145deg,#030711 0%,#080d1b 48%,#10182b 100%);
+}
+main{
+ color:#f2d99a;
+ background:linear-gradient(145deg,#151b2cf5 0%,#101729f2 54%,#21182bf5 100%);
+ border:2px solid #d6ad5c;
+ box-shadow:0 24px 75px #000b,0 0 0 6px #d6ad5c22,0 0 34px #d6ad5c22,inset 0 1px #fff2c2;
+}
+main:before,main:after{color:#d9b866;text-shadow:0 0 10px #e4c47766}
+.kicker{color:#d9b866}
+.star{color:#f4d17e;text-shadow:0 0 18px #f4d17e88}
+h1{
+ color:#f3d17e;
+ background:linear-gradient(180deg,#fff0b8 0%,#e8bd61 48%,#b98136 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ text-shadow:0 2px 0 #523b28,0 5px 12px #0008;
+}
+.sub,.message{color:#ead7a6}
+.message strong{color:#ffd878;text-shadow:0 0 12px #d49b3f55}
+.signature{color:#f3d17e;text-shadow:0 2px 0 #372719,0 0 18px #d9a94c77}
+.rule{background:linear-gradient(90deg,transparent,#d7ad5b,#f5d98d,#a97837,transparent)}
+.count{color:#e6c477}
+.nav button{
+ color:#241a17;background:linear-gradient(135deg,#d4a84e,#ffe5a0 55%,#bd8738);
+ border:1px solid #fff0c1;box-shadow:0 6px 18px #0008,0 0 0 3px #d7ad5b33;
+}
+.nav button:disabled{color:#b9a77d;background:linear-gradient(135deg,#514535,#766044);opacity:.65}
+.photo-frame{
+ background:linear-gradient(145deg,#f8df9a,#bd8b3c 48%,#f6d982);
+ box-shadow:0 0 0 2px #fff0c1,0 0 20px #e5bc66aa,0 12px 30px #0008;
+}
+.text-garland{border-top-color:#c49a51}
+@media(prefers-reduced-motion:reduce){.aurora:before,.aurora:after{animation:none!important}}
+
 </style>
 </head>
 <body>

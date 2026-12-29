@@ -1067,6 +1067,70 @@ body{color:var(--text-main)}
 }
 @media(prefers-reduced-motion:reduce){.final-page{scroll-behavior:auto}}
 
+
+/* Финальный праздничный слой: хвоя, стеклянные шары и мягкое сияние */
+body{
+ background:
+  radial-gradient(ellipse at 12% 48%,#174b3a55 0%,transparent 29%),
+  radial-gradient(ellipse at 90% 58%,#6e203c44 0%,transparent 27%),
+  radial-gradient(ellipse at 50% 0%,#e0b75b20 0%,transparent 36%),
+  radial-gradient(ellipse at 18% 8%,#26395b 0%,transparent 35%),
+  radial-gradient(ellipse at 82% 18%,#342044 0%,transparent 34%),
+  radial-gradient(ellipse at 50% 100%,#101b31 0%,transparent 55%),
+  linear-gradient(145deg,#030711 0%,#080d1b 48%,#10182b 100%);
+}
+main{
+ border:1px solid #f1d58b;
+ box-shadow:0 24px 75px #000c,0 0 0 5px #d6ad5c20,0 0 0 9px #f7e4ad0c,0 0 42px #e6bd6650,inset 0 1px #fff8d8,inset 0 0 42px #e6bd660b;
+}
+main:before,main:after{color:#f5d98b;text-shadow:0 0 9px #fff0b0,0 0 22px #e4b85d99}
+.intro{background:
+ radial-gradient(ellipse at 50% 12%,#e8c87922 0%,transparent 32%),
+ radial-gradient(ellipse at 10% 85%,#24795a33 0%,transparent 35%),
+ radial-gradient(ellipse at 90% 80%,#a52d4a2b 0%,transparent 34%),
+ radial-gradient(ellipse at 50% 40%,#29375c 0%,#11182c 48%,#030711 100%)}
+.intro-card{
+ border:1px solid #f5df9e;
+ box-shadow:0 20px 90px #000c,0 0 0 5px #f4d68a12,0 0 48px #e6bd6670,inset 0 1px #fff8d9,inset 0 0 32px #e6bd6610;
+}
+.intro-title{filter:drop-shadow(0 0 12px #f1c96b66)}
+.photo-frame{
+ background:linear-gradient(135deg,#fff0bd 0%,#d6a64e 20%,#fff0b5 38%,#9f6b2d 58%,#f8df9a 78%,#b98136 100%);
+ box-shadow:0 0 0 2px #fff4d5,0 0 0 5px #e5bc6630,0 0 28px #e5bc66bb,0 15px 34px #0009;
+}
+.nav button{box-shadow:0 7px 20px #0009,0 0 0 3px #d7ad5b2b,0 0 18px #f0cc7855}
+.festive-ornaments{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.festive-ornaments .bauble{
+ position:absolute;top:var(--top);left:var(--left);width:var(--size);height:var(--size);
+ border-radius:50%;opacity:var(--opacity,.8);
+ background:radial-gradient(circle at 30% 24%,#fff9 0 4%,transparent 16%),radial-gradient(circle at 35% 30%,var(--shine),transparent 48%),linear-gradient(135deg,var(--light),var(--deep) 72%);
+ border:1px solid #fff4c477;box-shadow:inset -5px -7px 12px #0005,0 0 16px var(--glow),0 0 30px #fff1;
+ animation:bauble-sway var(--speed,5s) ease-in-out infinite alternate;
+ transform-origin:50% -25px;
+}
+.festive-ornaments .bauble:before{content:"";position:absolute;left:42%;top:-13px;width:16%;height:13px;border:1px solid #e8ca80;border-bottom:0;border-radius:5px 5px 0 0}
+.festive-ornaments .bauble:after{content:"";position:absolute;left:50%;top:-27px;height:15px;border-left:1px solid #e8ca80aa}
+@keyframes bauble-sway{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(7deg) translateY(5px)}}
+.festive-ornaments .sparkle{
+ position:absolute;left:var(--left);top:var(--top);color:#fff1bb;
+ font:var(--size) Georgia,serif;text-shadow:0 0 7px #fff,0 0 17px #eac66b,0 0 28px #f4d78a;
+ opacity:0;animation:ornament-twinkle var(--speed,3.8s) ease-in-out infinite;
+}
+@keyframes ornament-twinkle{0%,100%{opacity:0;transform:scale(.45) rotate(0)}45%,65%{opacity:.9;transform:scale(1.15) rotate(45deg)}}
+.festive-ornaments .pine-corner{
+ position:absolute;width:clamp(95px,17vw,205px);height:clamp(95px,17vw,205px);opacity:.28;
+ background:repeating-conic-gradient(from 20deg at 0 0,#2c8a5d 0 3deg,transparent 3deg 9deg);
+ filter:drop-shadow(0 0 9px #3a9c6a);mask-image:radial-gradient(circle at 0 0,#000 0 17%,transparent 72%);
+}
+.festive-ornaments .pine-corner.left{left:0;top:0}
+.festive-ornaments .pine-corner.right{right:0;top:0;transform:scaleX(-1)}
+@media(max-width:600px){
+ .festive-ornaments .bauble:nth-child(n+7){display:none}
+ .festive-ornaments .sparkle{font-size:12px!important}
+ main{box-shadow:0 16px 48px #000c,0 0 0 3px #d6ad5c1a,0 0 24px #e6bd6640,inset 0 1px #fff8d8}
+}
+@media(prefers-reduced-motion:reduce){.festive-ornaments .bauble,.festive-ornaments .sparkle{animation:none;opacity:.5}}
+
 </style>
 </head>
 <body>
@@ -1253,5 +1317,48 @@ if(progressFill)progressFill.style.width=((current+1)/pages.length*100)+'%';
  document.addEventListener('visibilitychange',()=>{clearTimeout(timer);if(document.hidden){cancelAnimationFrame(frame);running=false;particles=[];ctx.clearRect(0,0,w,h)}else{burst();schedule()}});window.addEventListener('resize',resize,{passive:true});resize();burst();schedule();
 })();
 </script>
+
+<script>
+(()=> {
+ if(document.querySelector('.festive-ornaments')) return;
+ const field=document.createElement('div');
+ field.className='festive-ornaments';
+ field.setAttribute('aria-hidden','true');
+ const palette=[
+  ['#e94d68','#79152d','#ff9cac','#ff4e70'],
+  ['#e8c45f','#8b5a1b','#fff0ad','#f4c65f'],
+  ['#4cba83','#14543c','#a5f2c5','#4cc78b'],
+  ['#83bde8','#28577e','#d4f0ff','#82caff'],
+  ['#c18ae8','#613b88','#f0d0ff','#c38af5'],
+  ['#e7e1d3','#858078','#fff','#d9d2c3']
+ ];
+ const positions=[
+  [5,4,22],[17,9,13],[31,3,17],[48,7,12],[66,4,19],[83,8,14],[94,3,23],
+  [3,67,16],[96,71,18],[10,88,12],[89,91,14],[25,96,11]
+ ];
+ positions.forEach((p,i)=>{
+  const b=document.createElement('i');b.className='bauble';
+  const c=palette[i%palette.length];
+  b.style.setProperty('--left',p[0]+'%');b.style.setProperty('--top',p[1]+'%');
+  b.style.setProperty('--size',p[2]+'px');b.style.setProperty('--light',c[0]);
+  b.style.setProperty('--deep',c[1]);b.style.setProperty('--shine',c[2]);
+  b.style.setProperty('--glow',c[3]);b.style.setProperty('--speed',(4.2+(i%4)*.7)+'s');
+  b.style.setProperty('--opacity',i<7?'.82':'.58');field.appendChild(b);
+ });
+ for(let i=0;i<18;i++){
+  const star=document.createElement('i');star.className='sparkle';
+  star.textContent=i%3===0?'✦':(i%3===1?'✧':'❄');
+  star.style.setProperty('--left',((i*37+11)%96)+'%');
+  star.style.setProperty('--top',((i*23+13)%91)+'%');
+  star.style.setProperty('--size',(11+(i%4)*5)+'px');
+  star.style.setProperty('--speed',(3+(i%5)*.8)+'s');
+  star.style.animationDelay, star.style.animationDelay=(-i*.43)+'s';
+  field.appendChild(star);
+ }
+ ['left','right'].forEach(side=>{const pine=document.createElement('i');pine.className='pine-corner '+side;field.appendChild(pine)});
+ document.body.appendChild(field);
+})();
+</script>
+
 </body>
 </html>

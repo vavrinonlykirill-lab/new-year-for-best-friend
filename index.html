@@ -37,11 +37,38 @@ h1{font-family:'Mountains of Christmas','Great Vibes',cursive;font-size:clamp(48
 .signature{margin-top:22px;color:#b51f43;font-family:'Mountains of Christmas','Great Vibes',cursive;font-weight:700;font-size:clamp(29px,6vw,42px);text-shadow:0 2px 0 #fff,0 0 15px #eac47a99}
 @media(max-width:480px){main{margin:1.5vh auto;min-height:96vh;padding:28px 18px 34px;border-radius:22px}.photo{height:clamp(235px,39vh,350px)}.kicker{font-size:9px;letter-spacing:.2em}.message{line-height:1.48}.nav button{padding:11px 15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+/* Маленький новогодний скуф-гном */
+.gnome-runner{position:fixed;z-index:5;left:0;bottom:max(10px,env(safe-area-inset-bottom));width:94px;height:112px;pointer-events:none;filter:drop-shadow(0 5px 5px #54243a55);animation:gnome-cross 19s linear infinite;will-change:transform}
+.gnome-art{width:100%;height:100%;overflow:visible;animation:gnome-bob .32s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes gnome-cross{from{transform:translateX(-115px)}to{transform:translateX(calc(100vw + 115px))}}
+@keyframes gnome-bob{from{translate:0 0;rotate:-4deg}to{translate:0 -7px;rotate:5deg}}
+@media(prefers-reduced-motion:reduce){.gnome-runner,.gnome-art{animation:none!important}}
 </style>
 </head>
 <body>
 <canvas id="fireworks" aria-hidden="true"></canvas>
 <div class="snow" aria-hidden="true"></div>
+<div class="gnome-runner" aria-hidden="true">
+<svg class="gnome-art" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="60" cy="132" rx="38" ry="6" fill="#61334a" opacity=".22"/>
+<path d="M25 92 Q16 111 27 126 Q60 139 93 126 Q104 110 95 92Z" fill="#b51f43" stroke="#7d1733" stroke-width="3"/>
+<path d="M25 111 Q60 124 95 111 L92 127 Q60 140 28 127Z" fill="#8f1832"/>
+<path d="M27 92 Q8 94 13 107 Q19 117 35 108" fill="#f2c5a0" stroke="#a56d54" stroke-width="3"/>
+<path d="M93 92 Q112 94 107 107 Q101 117 85 108" fill="#f2c5a0" stroke="#a56d54" stroke-width="3"/>
+<path d="M28 42 Q15 18 42 13 Q69 -2 89 22 Q101 36 88 53 L79 68 L39 67Z" fill="#d92e4e" stroke="#8e1834" stroke-width="4"/>
+<path d="M23 45 Q59 31 94 46 L89 59 Q60 72 30 58Z" fill="#fff1d2" stroke="#c99b73" stroke-width="3"/>
+<path d="M40 57 Q60 49 81 58 Q89 77 78 96 Q60 112 39 96 Q29 77 40 57Z" fill="#f2c5a0" stroke="#a56d54" stroke-width="3"/>
+<ellipse cx="49" cy="76" rx="4" ry="5" fill="#382536"/><ellipse cx="72" cy="76" rx="4" ry="5" fill="#382536"/>
+<path d="M54 86 Q60 91 67 86" fill="none" stroke="#8d4a4b" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="60" cy="84" rx="7" ry="5" fill="#e58b79"/>
+<path d="M40 94 Q60 105 80 94 Q73 119 60 119 Q47 117 40 94Z" fill="#fff4df" stroke="#c99b73" stroke-width="2"/>
+<path d="M40 95 Q60 101 80 95" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M48 120 L43 132 M72 120 L77 132" stroke="#5b3041" stroke-width="8" stroke-linecap="round"/>
+<path d="M32 130 Q42 124 52 132 L51 138 L29 138Z M68 132 Q78 124 88 130 L91 138 L69 138Z" fill="#302b3d"/>
+<path d="M17 104 L6 111 M103 104 L114 111" stroke="#f2c5a0" stroke-width="7" stroke-linecap="round"/>
+<path d="M58 14 Q69 8 79 15" fill="none" stroke="#ffdf91" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
 <main>
 <div class="kicker">маленькая история для тебя</div><div class="star">✧</div>
 <section class="page active"><h1>С Новым<br>годом!</h1><p class="sub">Шесть страниц. Несколько фотографий. И много слов, которые давно заслужили быть сказанными.</p><img class="photo" src="/new-year-for-best-friend/photo-1.webp?v=2" alt="Фотография для поздравления"><p class="message">Пусть новый год начнётся с хороших новостей, тёплых встреч и ощущения, что впереди действительно много прекрасного.</p></section>

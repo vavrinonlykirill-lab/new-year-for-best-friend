@@ -1273,6 +1273,123 @@ main>.star{margin:0 auto 5px;line-height:1}
 }
 
 </style>
+
+<style id="final-layout-system">
+/* Final layout system: one predictable responsive rhythm */
+:root{color-scheme:dark;--panel-width:860px;--panel-gap:clamp(10px,2vh,20px)}
+html,body{width:100%;height:100%;min-height:0;overflow:hidden}
+body{min-height:100dvh}
+main{
+ width:min(var(--panel-width),calc(100vw - 28px));
+ height:calc(100dvh - 24px);
+ min-height:0;
+ margin:12px auto;
+ padding:clamp(20px,3.2vh,34px) clamp(18px,3.2vw,38px);
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+ gap:0;overflow:hidden;isolation:isolate;
+}
+main>.kicker{flex:0 0 auto;margin:3px 0 2px;font-size:10px;line-height:1.4}
+main>.star{flex:0 0 auto;margin:0 0 5px;font-size:20px;line-height:1}
+.page{
+ display:none;width:100%;min-width:0;min-height:0;flex:1 1 auto;
+ flex-direction:column;align-items:center;justify-content:center;
+ gap:clamp(5px,1.1vh,12px);padding:4px 5px;
+ overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:#d6b66e66 transparent;
+}
+.page.active{display:flex;max-height:none;min-height:0;overflow-x:hidden;overflow-y:auto}
+.page.leaving{display:none}
+.page:before{inset:5px 2px;border-radius:18px}
+.page h1{flex:0 0 auto;margin:0 0 2px;font-size:clamp(36px,5.4vw,60px);line-height:1.02;text-wrap:balance}
+.page .kicker{flex:0 0 auto;margin:0}
+.page .sub,.page .message{flex:0 0 auto;width:min(100%,660px);margin:0 auto;text-wrap:pretty}
+.page .sub{font-size:clamp(16px,2vw,20px);line-height:1.38}
+.page .message{font-size:clamp(16px,1.8vw,19px);line-height:1.48}
+.page .photo-frame{
+ flex:0 0 auto;width:min(100%,520px);max-width:100%;
+ margin:clamp(5px,1vh,10px) auto;padding:clamp(9px,1.4vw,15px);
+ border-radius:22px;
+}
+.page .photo-frame .photo{
+ display:block;width:100%;max-width:100%;
+ height:clamp(190px,32vh,340px);object-fit:contain;object-position:center;
+}
+.page .rule{flex:0 0 auto;margin:clamp(6px,1vh,12px) auto}
+.page .signature{flex:0 0 auto;margin:4px auto;line-height:1.2}
+.page .text-garland{flex:0 0 auto;margin:4px auto 0}
+.page .festive-note{flex:0 0 auto;margin:2px auto 0;max-width:100%;text-align:center}
+.page .personal-wish,.page .lira-note{flex:0 0 auto;width:min(100%,650px);margin:6px auto 0}
+.page .lira-note{display:flex;flex-direction:column;gap:7px;padding:14px 18px;line-height:1.45}
+.page .final-emblem{flex:0 0 auto}
+.nav{flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:12px;margin:clamp(7px,1.2vh,13px) 0 0}
+.nav button{min-width:118px;min-height:42px;padding:10px 17px;white-space:nowrap}
+.count{flex:0 0 auto;margin:7px 0 4px;line-height:1.2}
+.progress-track{flex:0 0 3px;width:min(280px,70%);height:3px;margin:0 auto 7px;overflow:hidden;border-radius:9px}
+.nav-dots{flex:0 0 auto;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;max-width:100%;padding:2px 0 0}
+.nav-dots button{width:8px;height:8px;min-width:8px;min-height:8px;padding:0;border-radius:50%}
+.photo-frame[role=button]{cursor:zoom-in}
+.intro{overflow-y:auto;overscroll-behavior:contain;padding:16px 10px}
+.intro-card{width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+.intro-copy{line-height:1.5}
+.sound-toggle,.voice-toggle,.intro-skip{min-height:38px}
+.lightbox{padding:14px}
+.lightbox-inner{width:min(94vw,900px);max-height:94dvh;overflow:auto}
+.lightbox img{display:block;width:auto;max-width:100%;max-height:72dvh;margin:0 auto;object-fit:contain}
+@media(max-width:700px){
+ main{width:calc(100vw - 12px);height:calc(100dvh - 12px);margin:6px auto;padding:25px 12px 12px;border-radius:20px;gap:0}
+ main>.kicker{font-size:8px;letter-spacing:.2em;margin-bottom:3px}
+ main>.star{font-size:15px;margin-bottom:2px}
+ .page{gap:clamp(4px,.75vh,8px);padding:3px 2px}
+ .page h1{font-size:clamp(29px,5.1vh,42px);line-height:1.02;margin:0}
+ .page .sub{font-size:clamp(13px,1.85vh,16px);line-height:1.3}
+ .page .message{font-size:clamp(14px,1.9vh,16px);line-height:1.36;max-width:98%}
+ .page .photo-frame{width:min(88%,410px);padding:8px;margin:4px auto 5px;border-radius:17px}
+ .page .photo-frame .photo{height:clamp(135px,23vh,215px);border-width:2px;border-radius:10px}
+ .page .photo-frame:before,.page .photo-frame:after{inset:4px;border-radius:13px}
+ .page .garland-edge.top,.page .garland-edge.bottom{left:7px;right:7px;height:8px}
+ .page .garland-edge.left,.page .garland-edge.right{top:7px;bottom:7px;width:8px}
+ .page .garland-bulb{width:5px;height:7px;box-shadow:0 0 4px 1px currentColor}
+ .page .text-garland{height:12px;margin:1px auto 0}
+ .page .text-garland .garland-bulb{width:5px;height:7px}
+ .page .festive-note{font-size:10px;line-height:1.2}
+ .page .rule{margin:4px auto}
+ .page .signature{font-size:clamp(21px,3.2vh,28px);margin:2px auto}
+ .page .personal-wish{padding:12px 13px;font-size:13px;line-height:1.42;margin-top:5px}
+ .page .lira-note{padding:11px 13px;font-size:12px;line-height:1.38;gap:5px}
+ .page .final-emblem{font-size:36px;margin:0 auto}
+ .nav{gap:8px;margin-top:6px}
+ .nav button{min-width:0;min-height:38px;padding:9px 14px;font-size:10px}
+ .count{font-size:8px;margin:5px 0 3px}
+ .progress-track{width:58%;margin-bottom:5px}
+ .nav-dots{gap:6px}
+ .nav-dots button{width:7px;height:7px;min-width:7px;min-height:7px}
+ .intro{padding:8px 4px}
+ .intro-card{width:min(94vw,520px);max-height:calc(100dvh - 16px);padding:18px 15px 20px}
+ .intro-title{font-size:clamp(32px,6vh,46px);line-height:1.08}
+ .intro-copy{font-size:14px;line-height:1.42}
+ .present-button{max-width:100%}
+ .sound-toggle,.voice-toggle,.intro-skip{font-size:10px;padding:8px 11px;margin-top:7px}
+ .santa-flight{width:min(240px,66vw);top:35px;opacity:.72}
+ .gnome-runner{width:56px;height:68px;opacity:.9}
+}
+@media(max-height:700px){
+ main{padding-top:18px;padding-bottom:9px}
+ .page{gap:4px}
+ .page h1{font-size:clamp(27px,4.6vh,36px)}
+ .page .photo-frame .photo{height:clamp(112px,20vh,165px)}
+ .page .message{font-size:14px;line-height:1.3}
+ .page .personal-wish{font-size:12px;line-height:1.32;padding:9px 11px}
+ .page .lira-note{font-size:11px;line-height:1.28;padding:8px 10px}
+ .nav{margin-top:4px}
+ .intro-card{padding-top:13px;padding-bottom:14px}
+ .present-button{transform:scale(.72);margin:-12px auto -18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .page.active,.page.active h1,.page.active .message,.page.active .signature{animation:none!important}
+ .photo-frame:before,.meteor-field{display:none!important}
+}
+</style>
+
 </head>
 <body>
 <canvas id="fireworks" aria-hidden="true"></canvas>

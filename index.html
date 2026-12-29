@@ -1746,5 +1746,123 @@ h1{color:#ffe7a4;background:linear-gradient(180deg,#fff8dc 0%,#ffe4a0 33%,#e9b95
  });
 })();
 </script>
+
+<style>
+/* SECOND MASTER POLISH — 8 MORE PASSES */
+/* 11 — falling star trails behind the winter scene */
+.meteor-field{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;contain:strict}
+.meteor-field i{position:absolute;left:var(--left);top:var(--top);width:var(--length);height:1px;opacity:0;transform:rotate(-34deg);transform-origin:left center;background:linear-gradient(90deg,#fff, #d9f1ffbb 28%,transparent 100%);filter:drop-shadow(0 0 4px #d9f1ff) drop-shadow(0 0 9px #a9d9ff);animation:meteor-flight var(--duration) linear var(--delay) infinite}
+@keyframes meteor-flight{0%{opacity:0;transform:translate3d(0,0,0) rotate(-34deg)}7%{opacity:.9}24%{opacity:0;transform:translate3d(var(--travel),var(--fall),0) rotate(-34deg)}100%{opacity:0;transform:translate3d(var(--travel),var(--fall),0) rotate(-34deg)}}
+/* 12 — subtle light sweep across enamel and glass */
+.photo-frame{isolation:isolate;overflow:visible}
+.photo-frame .photo{position:relative}
+.photo-frame:before{content:"";position:absolute;z-index:2;inset:6px;border-radius:20px;pointer-events:none;background:linear-gradient(112deg,transparent 0 34%,#fff5 44%,#fff1 49%,transparent 58%);transform:translateX(-135%);animation:frame-light-sweep 8.5s ease-in-out 1.8s infinite}
+@keyframes frame-light-sweep{0%,58%{transform:translateX(-135%);opacity:0}64%{opacity:.75}82%,100%{transform:translateX(135%);opacity:0}}
+.intro-card{background-image:radial-gradient(circle at var(--light-x,50%) var(--light-y,0%),#b5dfff22,transparent 42%),linear-gradient(145deg,#263a58f5 0%,#14233bf8 45%,#2b1d32f5 100%)}
+main{background-image:radial-gradient(circle at var(--light-x,50%) var(--light-y,0%),#d9edff0c,transparent 38%),linear-gradient(145deg,#17263ff5 0%,#101b31f7 42%,#211b30f7 100%)}
+/* 13 — refined page entry and headline ornament */
+.page.active h1{animation:heading-arrive .72s cubic-bezier(.16,.78,.22,1) both}
+@keyframes heading-arrive{from{opacity:0;transform:translateY(9px);filter:blur(2px)}to{opacity:1;transform:none;filter:drop-shadow(0 5px 12px #0009)}}
+.page.active .message{animation:copy-arrive .72s .1s both}
+@keyframes copy-arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.page.active .signature{animation:copy-arrive .8s .16s both}
+.page h1{text-wrap:balance}
+.page .message{text-wrap:pretty}
+/* 14 — tiny engraved details around the gallery */
+.photo-frame .garland-edge{z-index:3;filter:drop-shadow(0 0 5px #ffe6a5)}
+.photo-frame .garland-edge.top,.photo-frame .garland-edge.bottom{height:12px}
+.photo-frame .garland-edge.left,.photo-frame .garland-edge.right{width:12px}
+.photo-frame .garland-bulb{box-shadow:0 0 5px currentColor,0 0 12px currentColor}
+.photo-frame .garland-edge.top{top:2px}.photo-frame .garland-edge.bottom{bottom:2px}
+.photo-frame .garland-edge.left{left:2px}.photo-frame .garland-edge.right{right:2px}
+/* 15 — a little more theatre in the gift reveal */
+.present-button{transform-origin:50% 70%;will-change:transform,filter}
+.present-button.opening{animation:gift-open-impact .68s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes gift-open-impact{0%{transform:scale(1) rotate(0)}24%{transform:scale(1.09) rotate(-4deg)}48%{transform:scale(.94) rotate(3deg)}72%{transform:scale(1.04) rotate(-1deg)}100%{transform:scale(1) rotate(0)}}
+.intro-burst .spark{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 13px #f4d17e)}
+/* 16 — more coherent page rhythm and final note hierarchy */
+.page{gap:0}
+.page .kicker{margin-top:7px;margin-bottom:9px}
+.page .signature{display:block;max-width:95%;margin:13px auto 4px;line-height:1.35}
+.final-page .final-emblem{font-size:clamp(35px,7vw,58px);margin:2px auto 7px}
+.final-page .personal-wish{margin-top:18px}
+.final-page .lira-note{margin-top:13px}
+.lira-note span{line-height:1.45}
+/* 17 — focus and keyboard access for the photo gallery */
+.photo-frame[role="button"]{cursor:zoom-in}
+.photo-frame[role="button"]:focus-visible{outline:3px solid #d9f1ff;outline-offset:7px;border-radius:24px}
+.lightbox.open{overscroll-behavior:contain}
+.lightbox-inner{max-height:92svh;overflow:auto;overscroll-behavior:contain}
+.lightbox img{max-height:72svh;object-fit:contain}
+.lightbox-caption{color:#ffe8b1;text-shadow:0 1px 9px #0009}
+/* 18 — keep motion calm and preserve battery in hidden tabs */
+html.tab-hidden *,html.tab-hidden *:before,html.tab-hidden *:after{animation-play-state:paused!important}
+@media(hover:hover) and (pointer:fine){
+ .photo-frame:hover .photo{filter:saturate(1.08) contrast(1.025)}
+ .photo-frame:hover{filter:brightness(1.045)}
+ .nav button:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.08)}
+}
+@media(max-width:600px){
+ .meteor-field i{opacity:.55}
+ .photo-frame:before{inset:4px;border-radius:14px}
+ .photo-frame .garland-edge.top,.photo-frame .garland-edge.bottom{height:9px}
+ .photo-frame .garland-edge.left,.photo-frame .garland-edge.right{width:9px}
+ .lightbox-inner{max-height:94svh;padding:12px}
+ .lightbox img{max-height:68svh}
+}
+@media(prefers-reduced-motion:reduce){
+ .meteor-field{display:none!important}
+ .photo-frame:before{display:none}
+ .page.active h1,.page.active .message,.page.active .signature{animation:none!important}
+}
+</style>
+
+<script>
+(()=> {
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(!document.querySelector('.meteor-field')){
+  const field=document.createElement('div');field.className='meteor-field';field.setAttribute('aria-hidden','true');
+  for(let i=0;i<5;i++){
+   const m=document.createElement('i');
+   m.style.setProperty('--left',(8+i*19)+'%');
+   m.style.setProperty('--top',(5+(i*17)%48)+'%');
+   m.style.setProperty('--length',(55+(i%3)*24)+'px');
+   m.style.setProperty('--travel',(150+i*38)+'px');
+   m.style.setProperty('--fall',(95+i*24)+'px');
+   m.style.setProperty('--duration',(7.5+i*1.7)+'s');
+   m.style.setProperty('--delay',(-i*2.1)+'s');
+   field.appendChild(m);
+  }
+  document.body.appendChild(field);
+ }
+ const frames=[...document.querySelectorAll('.photo-frame')];
+ frames.forEach((frame,index)=>{
+  const photo=frame.querySelector('.photo');
+  frame.setAttribute('role','button');frame.setAttribute('tabindex','0');
+  frame.setAttribute('aria-label','Открыть фотографию '+(index+1)+' в полном размере');
+  frame.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();frame.click()}
+  });
+  if(photo&&!photo.alt)photo.alt='Фотография '+(index+1)+' из новогодней истории';
+ });
+ let pointerFrame=0;
+ const moveLight=event=>{
+  if(pointerFrame)return;
+  pointerFrame=requestAnimationFrame(()=>{
+   pointerFrame=0;
+   const targets=[document.querySelector('main'),document.querySelector('.intro-card')].filter(Boolean);
+   targets.forEach(target=>{
+    const rect=target.getBoundingClientRect();
+    const x=Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100));
+    const y=Math.max(0,Math.min(100,(event.clientY-rect.top)/rect.height*100));
+    target.style.setProperty('--light-x',x+'%');target.style.setProperty('--light-y',y+'%');
+   });
+  });
+ };
+ if(window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.addEventListener('pointermove',moveLight,{passive:true});
+ }
+})();
+</script>
 </body>
 </html>

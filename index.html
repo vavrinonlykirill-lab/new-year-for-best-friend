@@ -697,6 +697,43 @@ main:before,main:after{font-size:clamp(12px,2vw,20px);letter-spacing:clamp(.45em
 }
 @media(prefers-reduced-motion:reduce){.intro:before{animation:none}}
 
+
+/* FINAL MASTER FINISH: refined ornaments, layered glass and restrained winter glow */
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.22;background:linear-gradient(115deg,transparent 0 42%,#fff5d008 50%,transparent 58%),radial-gradient(ellipse at 50% 0%,#ffe4a018,transparent 48%)}
+main{border-color:#e4c477;box-shadow:0 28px 90px #000c,0 0 0 1px #fff3c522,0 0 0 7px #d6ad5b14,0 0 42px #e6bd6630,inset 0 1px #fff8d8,inset 0 -18px 38px #0003}
+main:before,main:after{content:"✦  ❄  ✧  ❄  ✦";letter-spacing:.8em;color:#f0d18a;text-shadow:0 0 8px #f4d58c99}
+.page{position:relative}
+.page:before{content:"✧";position:absolute;top:2%;left:5%;font-size:clamp(20px,4vw,34px);color:#f5d98d88;text-shadow:0 0 15px #f4d17e77;pointer-events:none}
+.page:after{content:"✦";position:absolute;right:5%;bottom:3%;font-size:clamp(17px,3vw,27px);color:#f5d98d77;text-shadow:0 0 14px #f4d17e88;pointer-events:none}
+.page h1{filter:drop-shadow(0 5px 12px #0007);letter-spacing:.015em}
+.page .kicker{color:#f1d38a;text-shadow:0 0 12px #e6bd6655}
+.photo-frame{background:linear-gradient(135deg,#fff0b9 0%,#bd8b3c 22%,#f8e3a4 48%,#946329 74%,#f9df99 100%);box-shadow:0 0 0 1px #fff8df,0 0 0 5px #d9b86622,0 0 28px #e5bc6688,0 17px 38px #0009,inset 0 1px #fff}
+.photo-frame:before,.photo-frame:after{content:"✦";position:absolute;z-index:4;color:#fff0b5;font-size:17px;text-shadow:0 0 9px #fff2bd,0 0 18px #f4c968;pointer-events:none}
+.photo-frame:before{top:3px;left:5px}.photo-frame:after{right:5px;bottom:3px}
+.photo-frame .photo{box-shadow:0 14px 34px #0008,inset 0 0 0 1px #fff; background:#172235}
+.message{text-shadow:0 2px 9px #0008}
+.personal-wish{border-color:#e0bd7277;background:linear-gradient(135deg,#1d2b43e8,#241d30e8 55%,#33251be8);box-shadow:inset 0 1px #fff2,inset 0 0 28px #e3bd6a12,0 14px 32px #0007}
+.rule{height:2px;box-shadow:0 0 12px #e4c47766}
+.nav button{border-color:#fff1c8;background:linear-gradient(135deg,#b77e2f,#f7d985 45%,#fff0bd 58%,#b77e2f);box-shadow:0 7px 20px #0009,0 0 0 3px #d7ad5b25,inset 0 1px #fff9}
+.nav button:focus-visible,.sound-toggle:focus-visible,.intro-skip:focus-visible{outline:2px solid #fff0b8;outline-offset:4px}
+.intro{background:radial-gradient(ellipse at 50% 18%,#46577c88,transparent 44%),radial-gradient(ellipse at 10% 85%,#24765a33,transparent 35%),radial-gradient(ellipse at 92% 78%,#9d3e5833,transparent 34%),linear-gradient(145deg,#050b19,#10182b 52%,#1d1428)}
+.intro:after{content:"";position:absolute;inset:12px;border:1px solid #e8ca8055;border-radius:26px;pointer-events:none;box-shadow:inset 0 0 35px #e8ca8010}
+.intro-card{position:relative;border:1px solid #f5dc9b;background:linear-gradient(145deg,#243452f7 0%,#172139f8 42%,#2d2035f7 100%);box-shadow:0 28px 110px #000e,0 0 0 5px #e6bd6619,0 0 58px #e6bd6655,inset 0 1px #fff9d8,inset 0 -25px 55px #0004}
+.intro-card:before,.intro-card:after{color:#f7d98e;text-shadow:0 0 14px #f5d78c99}
+.intro-title{filter:drop-shadow(0 5px 14px #0009);text-shadow:0 2px 0 #594022}
+.intro-copy{color:#f1e2c3;text-shadow:0 2px 8px #0008;line-height:1.65}
+.present-button{filter:drop-shadow(0 18px 22px #000b) drop-shadow(0 0 22px #f4ca7099)}
+.sound-toggle,.intro-skip{backdrop-filter:blur(12px);box-shadow:0 7px 20px #0006,inset 0 1px #fff3}
+.progress-track{background:#ffffff20;box-shadow:inset 0 1px 4px #0008}
+.progress-fill{background:linear-gradient(90deg,#a87834,#ffe9a1,#d6a64c);box-shadow:0 0 12px #f5d78c99}
+@media(max-width:600px){
+ main{box-shadow:0 15px 48px #000c,0 0 0 4px #d6ad5b18,inset 0 1px #fff4}
+ .page:before{top:1%;left:2%;font-size:17px}.page:after{right:2%;bottom:1%;font-size:15px}
+ .photo-frame:before,.photo-frame:after{font-size:13px}
+ .intro:after{inset:7px;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){body:after{display:none}}
+
 </style>
 </head>
 <body>
@@ -754,19 +791,32 @@ const intro=document.getElementById('intro'),openPresent=document.getElementById
 let soundEnabled=true,audioCtx=null;
 const soundToggle=document.getElementById('soundToggle');
 function audio(){if(!soundEnabled)return null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
-function tone(ctx,f1,f2,start,duration,type='sine',volume=.12){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f1,start);o.frequency.exponentialRampToValueAtTime(Math.max(1,f2),start+duration);g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(volume,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+duration);o.connect(g);g.connect(ctx.destination);o.start(start);o.stop(start+duration+.03)}
-function noisePop(ctx,start,duration,volume){const n=Math.floor(ctx.sampleRate*duration),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=buf;filter.type='highpass';filter.frequency.value=700;gain.gain.setValueAtTime(volume,start);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(start);src.stop(start+duration)}
+let ambienceBus=null;
+function soundBus(ctx){
+ if(ambienceBus)return ambienceBus;
+ const input=ctx.createGain(),dry=ctx.createGain(),wet=ctx.createGain(),verb=ctx.createConvolver(),filter=ctx.createBiquadFilter(),comp=ctx.createDynamicsCompressor();
+ const length=Math.floor(ctx.sampleRate*1.9),impulse=ctx.createBuffer(2,length,ctx.sampleRate);
+ for(let c=0;c<2;c++){const d=impulse.getChannelData(c);for(let i=0;i<length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/length,2.7)}
+ verb.buffer=impulse;filter.type='lowpass';filter.frequency.value=3100;filter.Q.value=.45;
+ input.gain.value=.78;dry.gain.value=.78;wet.gain.value=.22;
+ comp.threshold.value=-19;comp.knee.value=18;comp.ratio.value=3;comp.attack.value=.012;comp.release.value=.28;
+ input.connect(dry);dry.connect(filter);filter.connect(comp);comp.connect(ctx.destination);
+ input.connect(verb);verb.connect(wet);wet.connect(filter);
+ ambienceBus=input;return input;
+}
+function tone(ctx,f1,f2,start,duration,type='sine',volume=.12){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f1,start);o.frequency.exponentialRampToValueAtTime(Math.max(1,f2),start+duration);g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(volume,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+duration);o.connect(g);g.connect(soundBus(ctx));o.start(start);o.stop(start+duration+.03)}
+function noisePop(ctx,start,duration,volume){const n=Math.floor(ctx.sampleRate*duration),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=buf;filter.type='highpass';filter.frequency.value=700;gain.gain.setValueAtTime(volume,start);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);src.connect(filter);filter.connect(gain);gain.connect(soundBus(ctx));src.start(start);src.stop(start+duration)}
 function playOpeningSound(){
  const ctx=audio();if(!ctx)return;const t=ctx.currentTime;
  // Слоистый праздничный хлопок: удар, деревянный корпус коробки, шуршание ленты и лёгкий звон.
- noisePop(ctx,t,.19,.42);
- tone(ctx,118,38,t,.42,'triangle',.28);
- tone(ctx,245,72,t+.012,.24,'sawtooth',.055);
- noisePop(ctx,t+.035,.32,.16);
- [.07,.13,.205,.29,.39].forEach((d,i)=>noisePop(ctx,t+d,.075-i*.009,.13-i*.017));
- tone(ctx,920,260,t+.045,.16,'triangle',.035);
- tone(ctx,620,180,t+.11,.23,'sine',.025);
- tone(ctx,175,58,t+.24,.62,'sine',.09);
+ noisePop(ctx,t,.24,.20);
+ tone(ctx,118,38,t,.52,'triangle',.12);
+ tone(ctx,245,72,t+.025,.30,'sawtooth',.025);
+ noisePop(ctx,t+.045,.38,.075);
+ [.09,.17,.27,.38,.51].forEach((d,i)=>noisePop(ctx,t+d,.09-i*.012,.055-i*.007));
+ tone(ctx,920,260,t+.065,.20,'triangle',.018);
+ tone(ctx,620,180,t+.14,.28,'sine',.014);
+ tone(ctx,175,58,t+.30,.78,'sine',.045);
 }
 let ambienceTimer=0,ambienceStarted=false;
 function distantFirework(){
@@ -776,17 +826,17 @@ function distantFirework(){
  const n=Math.floor(ctx.sampleRate*.92),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);
  for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(.25+.18*Math.random());
  const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
- src.buffer=buf;filter.type='bandpass';filter.frequency.setValueAtTime(380,t);filter.frequency.exponentialRampToValueAtTime(1850,t+.82);filter.Q.value=.85;
- gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.026,t+.18);gain.gain.exponentialRampToValueAtTime(.0001,t+.9);
- src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(t);src.stop(t+.92);
+ src.buffer=buf;filter.type='bandpass';filter.frequency.setValueAtTime(260,t);filter.frequency.exponentialRampToValueAtTime(1150,t+.95);filter.Q.value=.55;
+ gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.010,t+.24);gain.gain.exponentialRampToValueAtTime(.0001,t+1.05);
+ src.connect(filter);filter.connect(gain);gain.connect(soundBus(ctx));src.start(t);src.stop(t+.92);
  const boom=t+.88+Math.random()*.22;
- noisePop(ctx,boom,.95,.095);tone(ctx,74,28,boom,1.15,'sine',.085);tone(ctx,142,42,boom+.035,.78,'triangle',.035);
- for(let i=0;i<15;i++){const d=boom+.1+Math.random()*.72;noisePop(ctx,d,.08+Math.random()*.17,.014+Math.random()*.025)}
+ noisePop(ctx,boom,1.25,.035);tone(ctx,74,28,boom,1.45,'sine',.035);tone(ctx,142,42,boom+.045,1.0,'triangle',.014);
+ for(let i=0;i<13;i++){const d=boom+.14+Math.random()*.95;noisePop(ctx,d,.12+Math.random()*.20,.005+Math.random()*.009)}
 }
 function scheduleAmbience(){
  clearTimeout(ambienceTimer);
  if(!soundEnabled||document.hidden||!ambienceStarted)return;
- ambienceTimer=setTimeout(()=>{distantFirework();scheduleAmbience()},5200+Math.random()*4300);
+ ambienceTimer=setTimeout(()=>{distantFirework();scheduleAmbience()},7200+Math.random()*5200);
 }
 function startAmbience(){if(!soundEnabled)return;ambienceStarted=true;audio();if(!ambienceTimer){distantFirework();scheduleAmbience()}}
 function stopAmbience(){clearTimeout(ambienceTimer);ambienceTimer=0}

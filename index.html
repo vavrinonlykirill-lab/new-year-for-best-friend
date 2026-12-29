@@ -585,6 +585,30 @@ main:before,main:after{font-size:clamp(12px,2vw,20px);letter-spacing:clamp(.45em
  .photo-frame .photo,.nav button{transition:none!important}
 }
 
+
+/* FINAL CINEMATIC CHARACTER + GIFT DETAIL PASS */
+.gnome-runner{width:116px;height:136px;filter:drop-shadow(0 10px 9px #000b) drop-shadow(0 0 7px #f4d18a33)}
+.gnome-art{filter:saturate(.9) contrast(1.08)}
+.gnome-art path,.gnome-art ellipse,.gnome-art circle,.gnome-art rect{vector-effect:non-scaling-stroke}
+.santa-flight{filter:drop-shadow(0 8px 8px #000c) drop-shadow(0 0 12px #f8d99444);width:min(510px,96vw)}
+.santa-flight svg{overflow:visible;filter:saturate(.88) contrast(1.08)}
+.santa-flight .sleigh{filter:drop-shadow(0 3px 4px #160b0a99)}
+.present-button{filter:drop-shadow(0 17px 18px #000b) drop-shadow(0 0 14px #f4ca7077)}
+.present-box{border:2px solid #f8e1a4;border-radius:7px;background:
+ linear-gradient(90deg,transparent 0 39%,#8d5a25 39.5%,#fce5a4 43%,#fff0c1 49%,#b77a2c 54%,transparent 55%),
+ linear-gradient(155deg,#ff6473 0%,#d5274b 24%,#9b1538 66%,#5d1029 100%);
+ box-shadow:inset 8px 5px 15px #ffffff38,inset -12px -10px 20px #33091f88,0 5px 12px #0008}
+.present-box:after{content:"";position:absolute;inset:5px;border:1px solid #ffb9b866;border-radius:3px;pointer-events:none}
+.present-lid{height:39px;border:2px solid #fff0c1;border-radius:6px;background:
+ linear-gradient(90deg,transparent 0 39%,#9a6529 40%,#fff0b8 47%,#c18a3d 54%,transparent 55%),
+ linear-gradient(180deg,#fff0b9 0%,#e4b85c 25%,#b77b31 72%,#7d4a21 100%);
+ box-shadow:inset 0 5px 8px #fff9,inset 0 -5px 8px #70451f88,0 5px 9px #0006}
+.present-lid:after{content:"";position:absolute;inset:4px;border:1px solid #fff4d388;border-radius:3px}
+.present-bow:before,.present-bow:after{border-color:#fff0b4;border-width:7px;box-shadow:inset 2px 2px 4px #fff9,0 2px 5px #6f431f99,0 0 9px #ffe4a077;background:linear-gradient(145deg,#fff0bd,#d7a348 65%,#8d5b27)}
+.present-bow{filter:drop-shadow(0 3px 3px #0007)}
+@media(max-width:600px){.gnome-runner{width:82px;height:96px}.santa-flight{width:min(320px,84vw)}}
+@media(prefers-reduced-motion:reduce){.gnome-art,.santa-flight .sleigh,.santa-flight .reindeer{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -612,7 +636,7 @@ main:before,main:after{font-size:clamp(12px,2vw,20px);letter-spacing:clamp(.45em
   <button class="present-button" id="openPresent" aria-label="Открыть подарок">
    <span class="present-bow"></span><span class="present-lid"></span><span class="present-box"></span>
   </button>
-  <div class="intro-hint">Нажми на подарок, чтобы открыть</div><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">Звук: включён</button><button class="sound-toggle" id="voiceToggle" type="button" aria-pressed="true">Голос: включён</button><button class="intro-skip" id="skipIntro" type="button">Сразу к открытке</button>
+  <div class="intro-hint">Нажми на подарок, чтобы открыть</div><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">Звук: включён</button><button class="intro-skip" id="skipIntro" type="button">Сразу к открытке</button>
  </div>
  <div class="intro-burst" id="introBurst"></div>
 </div>
@@ -646,29 +670,30 @@ function tone(ctx,f1,f2,start,duration,type='sine',volume=.12){const o=ctx.creat
 function noisePop(ctx,start,duration,volume){const n=Math.floor(ctx.sampleRate*duration),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=buf;filter.type='highpass';filter.frequency.value=700;gain.gain.setValueAtTime(volume,start);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(start);src.stop(start+duration)}
 function playOpeningSound(){
  const ctx=audio();if(!ctx)return;const t=ctx.currentTime;
- // Плотный хлопок: короткий воздушный удар, низкий корпус и несколько затухающих щелчков.
- noisePop(ctx,t,.24,.34);
- tone(ctx,145,42,t,.34,'triangle',.24);
- tone(ctx,760,180,t+.012,.11,'sawtooth',.045);
- [.055,.105,.17,.245].forEach((d,i)=>noisePop(ctx,t+d,.055-i*.008,.12-i*.018));
- tone(ctx,190,75,t+.22,.42,'sine',.075);
+ // Слоистый праздничный хлопок: удар, деревянный корпус коробки, шуршание ленты и лёгкий звон.
+ noisePop(ctx,t,.19,.42);
+ tone(ctx,118,38,t,.42,'triangle',.28);
+ tone(ctx,245,72,t+.012,.24,'sawtooth',.055);
+ noisePop(ctx,t+.035,.32,.16);
+ [.07,.13,.205,.29,.39].forEach((d,i)=>noisePop(ctx,t+d,.075-i*.009,.13-i*.017));
+ tone(ctx,920,260,t+.045,.16,'triangle',.035);
+ tone(ctx,620,180,t+.11,.23,'sine',.025);
+ tone(ctx,175,58,t+.24,.62,'sine',.09);
 }
 let ambienceTimer=0,ambienceStarted=false;
 function distantFirework(){
  const ctx=audio();if(!ctx||!soundEnabled||document.hidden)return;
- const t=ctx.currentTime,delay=.0;
- // Тихий свистящий подъём и далёкий раскат с мелкими искрами.
- const launch=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.72),ctx.sampleRate),ld=launch.getChannelData(0);
- for(let i=0;i<ld.length;i++)ld[i]=(Math.random()*2-1)*(.18+Math.random()*.12);
- const src=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),lg=ctx.createGain();
- src.buffer=launch;bp.type='bandpass';bp.frequency.setValueAtTime(500,t);bp.frequency.exponentialRampToValueAtTime(2100,t+.65);bp.Q.value=1.2;
- lg.gain.setValueAtTime(.0001,t);lg.gain.linearRampToValueAtTime(.018,t+.12);lg.gain.exponentialRampToValueAtTime(.0001,t+.72);
- src.connect(bp);bp.connect(lg);lg.connect(ctx.destination);src.start(t);src.stop(t+.73);
- const boom=t+.78+Math.random()*.18;
- noisePop(ctx,boom,.72,.075);
- tone(ctx,88,34,boom,.9,'sine',.065);
- tone(ctx,170,58,boom+.025,.58,'triangle',.025);
- for(let i=0;i<8;i++){const d=boom+.08+Math.random()*.5;noisePop(ctx,d,.09+Math.random()*.08,.018+Math.random()*.018)}
+ const t=ctx.currentTime;
+ // Синтезированный дальний залп: длинный свист, широкий низкий раскат и россыпь затухающих тресков.
+ const n=Math.floor(ctx.sampleRate*.92),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);
+ for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(.25+.18*Math.random());
+ const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+ src.buffer=buf;filter.type='bandpass';filter.frequency.setValueAtTime(380,t);filter.frequency.exponentialRampToValueAtTime(1850,t+.82);filter.Q.value=.85;
+ gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.026,t+.18);gain.gain.exponentialRampToValueAtTime(.0001,t+.9);
+ src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(t);src.stop(t+.92);
+ const boom=t+.88+Math.random()*.22;
+ noisePop(ctx,boom,.95,.095);tone(ctx,74,28,boom,1.15,'sine',.085);tone(ctx,142,42,boom+.035,.78,'triangle',.035);
+ for(let i=0;i<15;i++){const d=boom+.1+Math.random()*.72;noisePop(ctx,d,.08+Math.random()*.17,.014+Math.random()*.025)}
 }
 function scheduleAmbience(){
  clearTimeout(ambienceTimer);
@@ -679,7 +704,7 @@ function startAmbience(){if(!soundEnabled)return;ambienceStarted=true;audio();if
 function stopAmbience(){clearTimeout(ambienceTimer);ambienceTimer=0}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAmbience();else if(soundEnabled&&ambienceStarted)scheduleAmbience()});
 if(soundToggle){soundToggle.addEventListener('click',()=>{soundEnabled=!soundEnabled;soundToggle.textContent='Звук: '+(soundEnabled?'включён':'выключен');soundToggle.setAttribute('aria-pressed',String(soundEnabled));if(soundEnabled){audio();if(ambienceStarted)scheduleAmbience()}else stopAmbience()})}
-let voiceEnabled=true;
+let voiceEnabled=false;
 const voiceToggle=document.getElementById('voiceToggle');
 let voiceRun=0;
 function stopVoice(){voiceRun++;if('speechSynthesis'in window){window.speechSynthesis.cancel();window.speechSynthesis.resume()}}

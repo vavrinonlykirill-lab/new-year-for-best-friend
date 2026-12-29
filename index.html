@@ -188,6 +188,32 @@ main{height:calc(100svh - 20px);min-height:0;margin:10px auto;padding:clamp(18px
 @media(max-width:600px){.intro-card{padding:25px 14px 28px}.intro-copy{font-size:16px}.present-button{transform:scale(.88);margin:0 auto 5px}.ornament.o3{display:none}}
 @media(prefers-reduced-motion:reduce){.intro:before,.present-button,.intro-hint,.ornament{animation:none}}
 
+
+/* Финальная настройка: фото крупнее, декор действительно присутствует */
+.photo-frame{width:min(560px,86vw);max-width:100%;padding:14px;margin:14px auto 18px}
+.photo-frame .photo{width:100%;height:clamp(210px,34vh,330px);object-fit:contain;background:linear-gradient(145deg,#111827,#263247)}
+@media(max-width:600px){
+ .photo-frame{width:min(86vw,440px);padding:10px;margin:7px auto 9px}
+ .photo-frame .photo{width:100%;height:clamp(145px,25vh,220px);object-fit:contain}
+}
+@media(max-width:390px){
+ .photo-frame{width:84vw;padding:8px}
+ .photo-frame .photo{height:clamp(130px,23vh,185px)}
+}
+/* Подарочная коробка: объём, грани, ленты и аккуратный бант с петлями */
+.present-button{width:220px;height:198px;perspective:700px}
+.present-box{left:18px;right:18px;bottom:7px;height:120px;border:2px solid #ffdfa0;border-radius:7px;background:linear-gradient(100deg,#74132d 0%,#bd2446 22%,#e0445b 48%,#a51d3c 78%,#5d1029 100%);box-shadow:inset 12px 0 18px #ff9a9a22,inset -15px 0 22px #35081799,0 8px 14px #0007}
+.present-box:after{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(#ffb3a5aa,transparent);border-radius:6px}
+.present-box:before{left:82px;width:32px;background:linear-gradient(90deg,#9a682b,#ffe9a7 35%,#fff5ce 52%,#c18a37)}
+.present-lid{left:7px;right:7px;top:38px;height:39px;border:2px solid #fff0bc;border-radius:7px;background:linear-gradient(100deg,#a8752e,#f8d77e 28%,#d7a84c 65%,#8d5a25);box-shadow:0 6px 12px #0006,inset 0 2px 4px #fff8}
+.present-lid:before{left:84px;width:32px;background:linear-gradient(90deg,#bd8738,#fff2c4 48%,#a56b28)}
+.present-bow{left:74px;top:0;width:72px;height:52px;z-index:3}
+.present-bow:before,.present-bow:after{content:"";position:absolute;top:5px;width:36px;height:28px;border:0;border-radius:75% 18% 72% 20%;background:linear-gradient(145deg,#fff0b5 0%,#e7b94e 45%,#9d6927 100%);box-shadow:inset 2px 3px 4px #fff9,0 3px 5px #0006;transform:rotate(25deg)}
+.present-bow:before{left:0}
+.present-bow:after{left:34px;transform:scaleX(-1) rotate(25deg)}
+.present-button:after{content:"";position:absolute;z-index:4;left:101px;top:23px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff4c9,#d6a13d 58%,#87551d);box-shadow:0 2px 5px #0008}
+.present-button.opening .present-lid{transform:translate(-28px,-53px) rotate(-32deg)}
+@media(max-width:600px){.present-button{transform:scale(.88);margin:0 auto 5px}}
 </style>
 </head>
 <body>

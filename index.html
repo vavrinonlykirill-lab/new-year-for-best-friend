@@ -2131,5 +2131,153 @@ html.tab-hidden *,html.tab-hidden *:before,html.tab-hidden *:after{animation-pla
 .sound-toggle:focus-visible,.voice-toggle:focus-visible{outline:3px solid #d9f1ff;outline-offset:4px}
 @media(max-width:600px){.sound-toggle,.voice-toggle{margin-top:9px;padding:9px 13px;font-size:11px}}
 </style>
+
+
+<style id="last-stable-layout-fix">
+/* Last stable pass: remove conflicting legacy sizing and rebuild the gift as one object. */
+.photo-frame{
+  width:min(100%,560px)!important;
+  max-width:100%!important;
+  padding:clamp(9px,1.5vw,15px)!important;
+  margin:clamp(7px,1.2vh,12px) auto!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  overflow:hidden!important;
+  border-radius:20px!important;
+}
+.photo-frame .photo{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  aspect-ratio:4/3!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  margin:0 auto!important;
+  border:3px solid #fff8e8!important;
+  border-radius:12px!important;
+  background:#111827!important;
+}
+.photo-frame:before{
+  inset:5px!important;
+  border-radius:15px!important;
+  overflow:hidden!important;
+}
+.photo-frame:after{
+  inset:4px!important;
+  border-radius:15px!important;
+}
+.page.active .photo-frame .photo{animation:gallery-reveal .65s ease both!important}
+.present-button{
+  position:relative!important;
+  display:block!important;
+  width:min(260px,78vw)!important;
+  height:218px!important;
+  max-width:100%!important;
+  margin:8px auto 12px!important;
+  padding:0!important;
+  transform:none!important;
+  transform-style:flat!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+  animation:present-hover 3.2s ease-in-out infinite!important;
+  filter:drop-shadow(0 18px 20px #000b)!important;
+}
+.present-box{
+  position:absolute!important;
+  left:20px!important;
+  right:20px!important;
+  bottom:9px!important;
+  top:auto!important;
+  height:130px!important;
+  border:2px solid #f8e4ae!important;
+  border-radius:8px 8px 12px 12px!important;
+  background:linear-gradient(100deg,#5b1027 0%,#941936 18%,#d63255 48%,#a51b3d 82%,#541027 100%)!important;
+  box-shadow:inset 10px 0 17px #ffb6a522,inset -15px -8px 22px #270713aa,0 13px 22px #0009!important;
+  overflow:hidden!important;
+  transform:none!important;
+  animation:none!important;
+}
+.present-box:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:1!important;
+  top:0!important;
+  bottom:0!important;
+  left:calc(50% - 13px)!important;
+  width:26px!important;
+  background:linear-gradient(90deg,#9a682e,#fff0bd 48%,#c18a3d)!important;
+  border-left:1px solid #fff2c7!important;
+  border-right:1px solid #85551f!important;
+}
+.present-lid{
+  position:absolute!important;
+  z-index:4!important;
+  left:8px!important;
+  right:8px!important;
+  top:66px!important;
+  height:43px!important;
+  border:2px solid #fff0c1!important;
+  border-radius:8px!important;
+  background:linear-gradient(180deg,#fff1bf 0%,#e7bd65 38%,#b77b31 100%)!important;
+  box-shadow:0 5px 10px #0007,inset 0 2px 4px #fff9,inset 0 -4px 7px #70451f88!important;
+  transform:none!important;
+  transform-origin:12% 100%!important;
+  animation:none!important;
+}
+.present-lid:before{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;
+  bottom:0!important;
+  left:calc(50% - 13px)!important;
+  width:26px!important;
+  background:linear-gradient(90deg,#9a682e,#fff0bd 48%,#c18a3d)!important;
+}
+.present-bow{
+  position:absolute!important;
+  z-index:5!important;
+  left:50%!important;
+  top:35px!important;
+  width:92px!important;
+  height:54px!important;
+  transform:translateX(-50%)!important;
+  transform-origin:50% 80%!important;
+  animation:none!important;
+  filter:drop-shadow(0 4px 4px #0008)!important;
+}
+.present-button.opening .present-lid{animation:stable-lid-open .8s .12s cubic-bezier(.18,.8,.2,1) forwards!important}
+.present-button.opening .present-bow{animation:stable-bow-open .7s ease-in forwards!important}
+@keyframes stable-lid-open{
+  0%{transform:translate(0,0) rotate(0)}
+  100%{transform:translate(-28px,-66px) rotate(-34deg)}
+}
+@keyframes stable-bow-open{
+  0%{transform:translateX(-50%) rotate(0);opacity:1}
+  100%{transform:translate(-95px,-76px) rotate(-35deg);opacity:0}
+}
+@media(max-width:700px){
+  .photo-frame{width:100%!important;max-width:100%!important;padding:8px!important;margin:5px auto 7px!important}
+  .photo-frame .photo{aspect-ratio:4/3!important;height:auto!important;max-height:none!important;border-width:2px!important}
+  .present-button{width:min(230px,72vw)!important;height:190px!important;margin:4px auto 8px!important}
+  .present-box{left:18px!important;right:18px!important;bottom:8px!important;height:112px!important}
+  .present-lid{left:7px!important;right:7px!important;top:61px!important;height:38px!important}
+  .present-bow{top:31px!important;width:82px!important;height:48px!important}
+}
+@media(max-width:390px){
+  .photo-frame{padding:7px!important}
+  .photo-frame .photo{aspect-ratio:4/3!important}
+  .present-button{width:210px!important;height:178px!important}
+  .present-box{left:17px!important;right:17px!important;height:104px!important}
+  .present-lid{top:58px!important;height:35px!important}
+  .present-bow{top:28px!important;transform:translateX(-50%) scale(.88)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .present-button{animation:none!important}
+  .present-button.opening .present-lid,.present-button.opening .present-bow{animation:none!important}
+}
+</style>
+
 </body>
 </html>

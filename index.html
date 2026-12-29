@@ -1360,5 +1360,29 @@ if(progressFill)progressFill.style.width=((current+1)/pages.length*100)+'%';
 })();
 </script>
 
+<style>
+/* Финальная оптимизация: сохраняем праздничный вид, уменьшаем лишнюю нагрузку */
+@media (max-width:600px){
+ .aurora:before,.aurora:after{filter:blur(28px);animation-duration:22s}
+ .gift-decor,.decor-tree,.decor-snowman,.bauble,.sparkle{will-change:auto}
+ .photo-frame,.photo-frame .photo{box-shadow:0 8px 20px #0006}
+ .gnome-runner,.santa-flight{filter:drop-shadow(0 3px 6px #02081788)}
+}
+@media (prefers-reduced-motion:reduce){
+ .snow,.aurora:before,.aurora:after,.bulb,.glint,.gift-decor,.decor-tree,.decor-snowman,
+ .bauble,.sparkle,.gnome-runner,.gnome-art,.santa-flight,.santa-flight *{animation:none!important}
+}
+body.is-paused *,body.is-paused *:before,body.is-paused *:after{
+ animation-play-state:paused!important;
+}
+</style>
+<script>
+(()=> {
+ const sync=()=>document.body.classList.toggle('is-paused',document.hidden);
+ document.addEventListener('visibilitychange',sync,{passive:true});
+ sync();
+})();
+</script>
+
 </body>
 </html>

@@ -36,7 +36,7 @@ main:before{top:15px}main:after{bottom:13px}
 h1{font-family:'Mountains of Christmas','Great Vibes',cursive;font-size:clamp(43px,9.5vw,78px);font-weight:700;line-height:1.08;margin:6px 0 12px;color:#f3d17e;background:linear-gradient(180deg,#fff0b8 0%,#e8bd61 48%,#b98136 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 2px 0 #523b28,0 5px 12px #0008}
 .sub{color:#ead7a6;font-size:clamp(18px,3vw,22px);font-weight:500;line-height:1.55;margin:10px auto 18px;max-width:560px}
 .photo-frame{position:relative;display:block;width:max-content;max-width:100%;margin:22px auto 28px;padding:17px 18px;border-radius:27px;background:linear-gradient(145deg,#f8df9a,#bd8b3c 48%,#f6d982);box-shadow:0 0 0 2px #fff0c1,0 0 20px #e5bc66aa,0 12px 30px #0008}
-.photo-frame .photo{display:block;width:min(410px,72vw);max-width:100%;height:clamp(250px,46vh,430px);object-fit:cover;object-position:center;margin:0;border:3px solid #fffdf1;border-radius:15px;box-shadow:0 16px 42px #0005;background:#202a38;transition:transform .55s ease,box-shadow .55s ease}
+.photo-frame .photo{display:block;width:min(410px,72vw);max-width:100%;height:clamp(250px,46vh,430px);object-fit:contain;object-position:center;margin:0;border:3px solid #fffdf1;border-radius:15px;box-shadow:0 16px 42px #0005;background:#202a38;transition:transform .55s ease,box-shadow .55s ease}
 .page.active .photo{animation:photo-arrive .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes photo-arrive{from{opacity:.65;transform:scale(.965) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
 .garland-edge{position:absolute;display:flex;justify-content:space-around;align-items:center;pointer-events:none;z-index:2}

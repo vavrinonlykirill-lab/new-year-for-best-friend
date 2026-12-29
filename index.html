@@ -962,29 +962,29 @@ function audio(){if(!soundEnabled)return null;const AC=window.AudioContext||wind
 let ambienceBus=null;
 function soundBus(ctx){
  if(ambienceBus)return ambienceBus;
- const input=ctx.createGain(),dry=ctx.createGain(),wet=ctx.createGain(),verb=ctx.createConvolver(),filter=ctx.createBiquadFilter(),comp=ctx.createDynamicsCompressor();
- const length=Math.floor(ctx.sampleRate*1.9),impulse=ctx.createBuffer(2,length,ctx.sampleRate);
- for(let c=0;c<2;c++){const d=impulse.getChannelData(c);for(let i=0;i<length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/length,2.7)}
- verb.buffer=impulse;filter.type='lowpass';filter.frequency.value=3100;filter.Q.value=.45;
- input.gain.value=.78;dry.gain.value=.78;wet.gain.value=.22;
- comp.threshold.value=-19;comp.knee.value=18;comp.ratio.value=3;comp.attack.value=.012;comp.release.value=.28;
- input.connect(dry);dry.connect(filter);filter.connect(comp);comp.connect(ctx.destination);
- input.connect(verb);verb.connect(wet);wet.connect(filter);
+ const input=ctx.createGain(),dry=ctx.createGain(),wet=ctx.createGain(),verb=ctx.createConvolver(),toneFilter=ctx.createBiquadFilter(),comp=ctx.createDynamicsCompressor(),master=ctx.createGain();
+ const length=Math.floor(ctx.sampleRate*2.35),impulse=ctx.createBuffer(2,length,ctx.sampleRate);
+ for(let c=0;c<2;c++){const d=impulse.getChannelData(c);for(let i=0;i<length;i++){const fade=Math.pow(1-i/length,3.15);d[i]=(Math.random()*2-1)*fade}}
+ verb.buffer=impulse;toneFilter.type='lowpass';toneFilter.frequency.value=3900;toneFilter.Q.value=.35;
+ input.gain.value=.72;dry.gain.value=.76;wet.gain.value=.24;master.gain.value=.82;
+ comp.threshold.value=-22;comp.knee.value=20;comp.ratio.value=3.5;comp.attack.value=.018;comp.release.value=.38;
+ input.connect(dry);dry.connect(toneFilter);toneFilter.connect(comp);comp.connect(master);master.connect(ctx.destination);
+ input.connect(verb);verb.connect(wet);wet.connect(toneFilter);
  ambienceBus=input;return input;
 }
 function tone(ctx,f1,f2,start,duration,type='sine',volume=.12){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f1,start);o.frequency.exponentialRampToValueAtTime(Math.max(1,f2),start+duration);g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(volume,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+duration);o.connect(g);g.connect(soundBus(ctx));o.start(start);o.stop(start+duration+.03)}
-function noisePop(ctx,start,duration,volume){const n=Math.floor(ctx.sampleRate*duration),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=buf;filter.type='highpass';filter.frequency.value=700;gain.gain.setValueAtTime(volume,start);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);src.connect(filter);filter.connect(gain);gain.connect(soundBus(ctx));src.start(start);src.stop(start+duration)}
+function noisePop(ctx,start,duration,volume){const n=Math.max(1,Math.floor(ctx.sampleRate*duration)),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.35);const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=buf;filter.type='lowpass';filter.frequency.value=2450;filter.Q.value=.32;gain.gain.setValueAtTime(.0001,start);gain.gain.linearRampToValueAtTime(volume,start+.018);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);src.connect(filter);filter.connect(gain);gain.connect(soundBus(ctx));src.start(start);src.stop(start+duration)}
 function playOpeningSound(){
  const ctx=audio();if(!ctx)return;const t=ctx.currentTime;
  // Слоистый праздничный хлопок: удар, деревянный корпус коробки, шуршание ленты и лёгкий звон.
- noisePop(ctx,t,.24,.20);
- tone(ctx,118,38,t,.52,'triangle',.12);
- tone(ctx,245,72,t+.025,.30,'sawtooth',.025);
- noisePop(ctx,t+.045,.38,.075);
+ noisePop(ctx,t,.30,.15);
+ tone(ctx,104,34,t,.66,'triangle',.095);
+ tone(ctx,205,64,t+.035,.38,'triangle',.018);
+ noisePop(ctx,t+.055,.42,.055);
  [.09,.17,.27,.38,.51].forEach((d,i)=>noisePop(ctx,t+d,.09-i*.012,.055-i*.007));
- tone(ctx,920,260,t+.065,.20,'triangle',.018);
- tone(ctx,620,180,t+.14,.28,'sine',.014);
- tone(ctx,175,58,t+.30,.78,'sine',.045);
+ tone(ctx,760,220,t+.075,.24,'sine',.014);
+ tone(ctx,540,160,t+.16,.32,'sine',.012);
+ tone(ctx,155,48,t+.32,.92,'sine',.035);
 }
 let ambienceTimer=0,ambienceStarted=false;
 function distantFirework(){
@@ -994,17 +994,17 @@ function distantFirework(){
  const n=Math.floor(ctx.sampleRate*.92),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);
  for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(.25+.18*Math.random());
  const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
- src.buffer=buf;filter.type='bandpass';filter.frequency.setValueAtTime(260,t);filter.frequency.exponentialRampToValueAtTime(1150,t+.95);filter.Q.value=.55;
- gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.010,t+.24);gain.gain.exponentialRampToValueAtTime(.0001,t+1.05);
+ src.buffer=buf;filter.type='bandpass';filter.frequency.setValueAtTime(210,t);filter.frequency.exponentialRampToValueAtTime(820,t+.95);filter.Q.value=.42;
+ gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.008,t+.28);gain.gain.exponentialRampToValueAtTime(.0001,t+1.05);
  src.connect(filter);filter.connect(gain);gain.connect(soundBus(ctx));src.start(t);src.stop(t+.92);
  const boom=t+.88+Math.random()*.22;
- noisePop(ctx,boom,1.25,.035);tone(ctx,74,28,boom,1.45,'sine',.035);tone(ctx,142,42,boom+.045,1.0,'triangle',.014);
- for(let i=0;i<13;i++){const d=boom+.14+Math.random()*.95;noisePop(ctx,d,.12+Math.random()*.20,.005+Math.random()*.009)}
+ noisePop(ctx,boom,1.45,.026);tone(ctx,66,25,boom,1.65,'sine',.029);tone(ctx,126,36,boom+.055,1.15,'triangle',.011);
+ for(let i=0;i<10;i++){const d=boom+.18+Math.random()*1.05;noisePop(ctx,d,.14+Math.random()*.22,.004+Math.random()*.007)}
 }
 function scheduleAmbience(){
  clearTimeout(ambienceTimer);
  if(!soundEnabled||document.hidden||!ambienceStarted)return;
- ambienceTimer=setTimeout(()=>{distantFirework();scheduleAmbience()},7200+Math.random()*5200);
+ ambienceTimer=setTimeout(()=>{distantFirework();scheduleAmbience()},8500+Math.random()*6500);
 }
 function startAmbience(){if(!soundEnabled)return;ambienceStarted=true;audio();if(!ambienceTimer){distantFirework();scheduleAmbience()}}
 function stopAmbience(){clearTimeout(ambienceTimer);ambienceTimer=0}
@@ -1048,10 +1048,10 @@ swipeArea.addEventListener('touchend',e=>{if(lightbox.classList.contains('open')
 if(progressFill)progressFill.style.width=((current+1)/pages.length*100)+'%';
 (()=>{
  const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;let w=0,h=0,dpr=1,particles=[],frame=0,timer=0,running=false;const colors=['#ffd166','#ff4d6d','#7bdc9a','#fff2c2'];
- function resize(){dpr=Math.min(window.devicePixelRatio||1,1.25);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
- function burst(){if(document.hidden)return;const x=w*(.16+Math.random()*.68),y=h*(.12+Math.random()*.38),color=colors[Math.floor(Math.random()*colors.length)],amount=Math.min(42,Math.max(26,Math.round(w/18)));for(let i=0;i<amount;i++){const a=Math.PI*2*i/amount,s=1.1+Math.random()*2.1;particles.push({x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:42+Math.random()*16,max:58,color})}if(!running){running=true;frame=requestAnimationFrame(tick)}}
+ function resize(){dpr=Math.min(window.devicePixelRatio||1,1.15);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+ function burst(){if(document.hidden)return;const x=w*(.16+Math.random()*.68),y=h*(.12+Math.random()*.38),color=colors[Math.floor(Math.random()*colors.length)],amount=Math.min(34,Math.max(20,Math.round(w/23)));for(let i=0;i<amount;i++){const a=Math.PI*2*i/amount,s=1.1+Math.random()*2.1;particles.push({x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:34+Math.random()*14,max:48,color})}if(!running){running=true;frame=requestAnimationFrame(tick)}}
  function tick(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.991;p.vy*=.991;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.strokeStyle=p.color;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke()}ctx.globalAlpha=1;if(particles.length)frame=requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,w,h)}}
- function schedule(){clearTimeout(timer);if(!document.hidden)timer=setTimeout(()=>{burst();schedule()},3900)}
+ function schedule(){clearTimeout(timer);if(!document.hidden)timer=setTimeout(()=>{burst();schedule()},4700)}
  document.addEventListener('visibilitychange',()=>{clearTimeout(timer);if(document.hidden){cancelAnimationFrame(frame);running=false;particles=[];ctx.clearRect(0,0,w,h)}else{burst();schedule()}});window.addEventListener('resize',resize,{passive:true});resize();burst();schedule();
 })();
 </script>

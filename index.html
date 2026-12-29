@@ -734,6 +734,174 @@ main:before,main:after{content:"✦  ❄  ✧  ❄  ✦";letter-spacing:.8em;col
 }
 @media(prefers-reduced-motion:reduce){body:after{display:none}}
 
+
+/* PREMIUM INTRO + GIFT REDESIGN: replace the dated flat-card look */
+.intro{
+ background:
+  radial-gradient(ellipse at 50% 48%,#d8a84a20 0%,transparent 29%),
+  radial-gradient(ellipse at 18% 22%,#5a83b044 0%,transparent 34%),
+  radial-gradient(ellipse at 82% 78%,#9a3e5940 0%,transparent 36%),
+  linear-gradient(145deg,#030711 0%,#0b1428 48%,#171326 100%);
+}
+.intro:before{
+ opacity:.85;
+ background:
+  radial-gradient(1.5px 1.5px at 12% 24%,#fff 98%,transparent),
+  radial-gradient(2px 2px at 78% 18%,#ffe8ae 98%,transparent),
+  radial-gradient(1px 1px at 62% 72%,#d8eaff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 28% 82%,#fff 98%,transparent);
+ background-size:170px 180px,230px 210px,190px 220px,260px 240px;
+}
+.intro-card{
+ width:min(570px,94vw);
+ padding:clamp(28px,5vh,48px) clamp(20px,5vw,42px) clamp(26px,4vh,40px);
+ border:1px solid #f1d99c;
+ border-radius:30px;
+ background:
+  radial-gradient(ellipse at 50% 0%,#fff0c51b,transparent 48%),
+  linear-gradient(145deg,#1d2b45f7 0%,#101a30f8 48%,#211a2cf8 100%);
+ box-shadow:0 35px 110px #000e,0 0 0 1px #fff3d01c,0 0 0 7px #d6ad5c13,0 0 70px #e6bd6633,inset 0 1px #fff9e2,inset 0 -28px 55px #0005;
+ backdrop-filter:blur(22px);
+}
+.intro-card:before{
+ content:"✦";position:absolute;top:17px;left:20px;color:#ffe8b1;font-size:19px;
+ text-shadow:0 0 14px #ffe5a0;opacity:.8;
+}
+.intro-card:after{
+ content:"✧";position:absolute;right:21px;bottom:15px;color:#ffe8b1;font-size:23px;
+ text-shadow:0 0 16px #ffe5a0;opacity:.8;
+}
+.intro-kicker{
+ display:inline-block;padding:8px 14px;border:1px solid #e8c87955;border-radius:30px;
+ background:#fff1d00b;color:#f4d99b;letter-spacing:.24em;font-size:9px;
+ box-shadow:inset 0 1px #fff2,0 5px 18px #0003;
+}
+.intro-title{
+ font:700 clamp(42px,8.5vw,66px)/.98 'Mountains of Christmas',Georgia,serif;
+ margin:22px 0 12px;
+ background:linear-gradient(180deg,#fff5d5 0%,#f3d48b 42%,#c18a3d 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 6px 15px #0009);
+ letter-spacing:.01em;
+}
+.intro-copy{
+ max-width:430px;margin:0 auto 15px;color:#e8dfcc;
+ font:500 clamp(17px,2.4vw,20px)/1.55 'Cormorant Garamond',Georgia,serif;
+ text-shadow:0 2px 12px #0008;
+}
+.intro-copy strong{color:#ffe2a0;font-weight:700}
+.present-button{
+ width:260px;height:222px;margin:7px auto 13px;
+ filter:drop-shadow(0 23px 20px #000b) drop-shadow(0 0 25px #e9bd6544);
+ transform-style:preserve-3d;
+ animation:present-hover 3.2s ease-in-out infinite;
+}
+@keyframes present-hover{
+ 0%,100%{transform:translateY(1px) rotate(-.6deg)}
+ 50%{transform:translateY(-8px) rotate(.6deg)}
+}
+.present-button:focus-visible{outline:2px solid #fff0b8;outline-offset:8px;border-radius:20px}
+.present-box{
+ left:20px;right:20px;bottom:10px;height:130px;
+ border:1px solid #ffedc2;border-radius:9px;
+ background:
+  linear-gradient(90deg,transparent 0 38%,#7d4d22 38.5%,#f8df9b 40%,#fff1c8 48%,#b77c31 52%,transparent 53%),
+  linear-gradient(105deg,#65152b 0%,#9f1e3d 17%,#d63855 39%,#bd2448 58%,#76152f 100%);
+ box-shadow:
+  inset 10px 0 17px #ffb6a51c,inset -16px -8px 22px #27071399,
+  inset 0 1px 0 #fff8,0 15px 23px #0008;
+ transform:translateZ(4px);
+}
+.present-box:before{
+ left:calc(50% - 17px);width:34px;
+ background:linear-gradient(90deg,#956021 0%,#e6bb62 17%,#fff1bf 48%,#d4a34e 75%,#86551e 100%);
+ box-shadow:0 0 9px #f4d48a33;
+}
+.present-box:after{
+ content:"";position:absolute;inset:7px;border:1px solid #f8d7a455;border-radius:4px;
+ background:linear-gradient(115deg,#ffffff10,transparent 30% 70%,#00000012);
+ pointer-events:none;
+}
+.present-lid{
+ left:8px;right:8px;top:39px;height:43px;
+ border:1px solid #fff0c7;border-radius:8px;
+ background:
+  linear-gradient(90deg,transparent 0 39%,#9b6829 39.5%,#fff0bf 47%,#c28b39 54%,transparent 55%),
+  linear-gradient(105deg,#9a682e 0%,#f8df9b 23%,#d7aa55 52%,#fff0bd 74%,#986328 100%);
+ box-shadow:0 9px 16px #0008,inset 0 2px 5px #fff9,inset 0 -4px 8px #6d461f55;
+ transform-origin:10% 100%;
+}
+.present-lid:before{
+ left:calc(50% - 17px);width:34px;
+ background:linear-gradient(90deg,#a36c2b,#fff1c4 48%,#bd8738);
+}
+.present-bow{
+ left:50%;top:-1px;width:92px;height:62px;z-index:5;
+ transform:translateX(-50%);
+ filter:drop-shadow(0 5px 4px #0007);
+}
+.present-bow:before,.present-bow:after{
+ top:8px;width:43px;height:35px;border:1px solid #fff0bb;
+ border-radius:85% 18% 78% 22%;
+ background:
+  radial-gradient(ellipse at 32% 25%,#fff8d8 0%,transparent 35%),
+  linear-gradient(145deg,#fff0b6 0%,#e5b64f 38%,#b77a2e 72%,#75471e 100%);
+ box-shadow:inset 2px 3px 5px #fff9,inset -4px -4px 7px #70431f66,0 3px 6px #0005;
+}
+.present-bow:before{left:2px;transform:rotate(28deg)}
+.present-bow:after{left:46px;transform:scaleX(-1) rotate(28deg)}
+.present-button:after{
+ left:calc(50% - 10px);top:29px;width:20px;height:20px;
+ border:1px solid #fff0c1;
+ background:radial-gradient(circle at 30% 25%,#fff9dc 0%,#e7bf69 38%,#986323 78%,#593719 100%);
+ box-shadow:0 3px 7px #0008,0 0 12px #ffe7a055;
+}
+.present-button.opening .present-lid{transform:translate(-34px,-62px) rotate(-31deg)}
+.present-button.opening .present-box{animation:box-pop .58s .32s ease-out}
+.intro-hint{
+ margin-top:5px;color:#f5dda1;font-size:10px;letter-spacing:.2em;
+ text-shadow:0 0 15px #e6bd6655;
+}
+.intro-hint span{
+ display:inline-block;margin-top:8px;color:#d9d9dc;font:500 13px 'Montserrat',Arial,sans-serif;
+ letter-spacing:.025em;text-transform:none;
+}
+.sound-toggle{
+ margin-top:20px;border:1px solid #e8c87988!important;border-radius:30px!important;
+ padding:9px 16px!important;background:linear-gradient(135deg,#24344fdd,#30253add)!important;
+ color:#f8e6bf!important;font:600 10px Montserrat,Arial,sans-serif!important;
+ box-shadow:0 7px 20px #0006,inset 0 1px #fff3!important;
+}
+.intro-skip{
+ margin-top:9px;padding:8px 14px;border-color:#e8c87955;
+ color:#cfc7b6;background:#ffffff06;
+}
+.intro-skip:hover,.sound-toggle:hover{transform:translateY(-1px);background:#fff0c522}
+@media(max-width:600px){
+ .intro{padding:12px}
+ .intro-card{width:min(500px,96vw);padding:28px 16px 27px;border-radius:25px}
+ .intro-title{font-size:clamp(39px,10vw,53px);margin:18px 0 9px}
+ .intro-copy{font-size:16px;line-height:1.42;margin-bottom:8px}
+ .present-button{width:232px;height:194px;transform:scale(.92);margin:1px auto 5px}
+ .present-box{height:115px}
+ .present-lid{top:36px;height:39px}
+ .present-bow{transform:translateX(-50%) scale(.9);transform-origin:top center}
+ .intro-hint{font-size:9px;letter-spacing:.15em}
+ .intro-hint span{font-size:11px}
+ .sound-toggle{margin-top:14px}
+}
+@media(max-height:700px){
+ .intro-card{padding-top:20px;padding-bottom:20px}
+ .intro-title{margin:12px 0 6px;font-size:clamp(35px,7vh,52px)}
+ .intro-copy{font-size:15px;margin-bottom:4px}
+ .present-button{height:170px;width:220px;margin:0 auto 3px;transform:scale(.84)}
+ .present-box{height:108px}
+ .present-lid{top:34px}
+ .intro-hint span{margin-top:4px}
+ .sound-toggle{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){.present-button{animation:none!important}}
+
 </style>
 </head>
 <body>

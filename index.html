@@ -214,6 +214,33 @@ main{height:calc(100svh - 20px);min-height:0;margin:10px auto;padding:clamp(18px
 .present-button:after{content:"";position:absolute;z-index:4;left:101px;top:23px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff4c9,#d6a13d 58%,#87551d);box-shadow:0 2px 5px #0008}
 .present-button.opening .present-lid{transform:translate(-28px,-53px) rotate(-32deg)}
 @media(max-width:600px){.present-button{transform:scale(.88);margin:0 auto 5px}}
+
+/* Новая навигация и полноэкранный просмотр снимков */
+.progress-track{width:min(310px,72%);height:3px;margin:12px auto 0;border-radius:9px;background:#ffffff20;overflow:hidden}
+.progress-fill{height:100%;width:14.285%;border-radius:9px;background:linear-gradient(90deg,#bd8738,#fff0b8,#e8bd61);box-shadow:0 0 12px #f3cf78;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.photo-frame{cursor:zoom-in}
+.photo-frame .photo{transition:transform .45s ease,filter .45s ease}
+.photo-frame:active .photo{transform:scale(.985);filter:brightness(1.08)}
+.lightbox{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:22px;background:#020611ed;backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox-inner{position:relative;width:min(100%,1000px);height:min(88svh,850px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.lightbox img{display:block;max-width:100%;max-height:calc(100% - 65px);width:auto;height:auto;object-fit:contain;border:2px solid #e8c879;border-radius:14px;box-shadow:0 18px 70px #000b,0 0 28px #e8c87944;background:#101729}
+.lightbox-caption{font:500 17px 'Cormorant Garamond',Georgia,serif;color:#f5dfa9;text-align:center}
+.lightbox-close{position:absolute;top:-8px;right:0;width:42px;height:42px;border:1px solid #f3d17e88;border-radius:50%;background:#17223a;color:#ffe5a0;font-size:25px;cursor:pointer;z-index:2}
+.lightbox-nav{display:flex;gap:12px}
+.lightbox-nav button{border:1px solid #e8c879;background:#17223a;color:#f5d98d;padding:8px 17px;border-radius:22px;font:600 11px Montserrat,Arial,sans-serif}
+.nav button:focus-visible,.lightbox button:focus-visible,.present-button:focus-visible{outline:2px solid #fff0b8;outline-offset:4px}
+@media(max-width:600px){
+ .progress-track{margin-top:8px;height:3px}
+ .lightbox{padding:12px}
+ .lightbox-inner{height:88svh;gap:10px}
+ .lightbox img{max-height:calc(100% - 76px);border-radius:10px}
+ .lightbox-caption{font-size:15px}
+ .lightbox-close{top:0;right:2px;width:38px;height:38px}
+ .lightbox-nav button{padding:8px 13px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.progress-fill,.lightbox,.lightbox img{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -251,8 +278,16 @@ main{height:calc(100svh - 20px);min-height:0;margin:10px auto;padding:clamp(18px
 <section class="page"><h1>Побольше<br>светлых дней</h1><img class="photo" src="/new-year-for-best-friend/photo-5.webp?v=3" alt="Фотография для поздравления"><p class="message">Пусть здоровье не подводит, дома всегда ждут тепло и уют, а рядом будут те, кто ценит тебя по-настоящему. Желаю спокойствия там, где раньше были переживания, ясности там, где были сомнения, и побольше приятных неожиданностей. Пусть хорошее становится привычным.</p></section>
 <section class="page"><h1>Не теряй<br>себя</h1><img class="photo" src="/new-year-for-best-friend/photo-6.webp?v=3" alt="Фотография для поздравления"><p class="message">Никогда не забывай, какая ты сильная, интересная и особенная. Не соглашайся на меньшее, чем уважение, искренность и доброе отношение. Пусть в новом году будет больше поводов гордиться собой, меньше причин переживать из-за пустяков и побольше веры в то, что всё лучшее ещё впереди.</p><div class="rule"></div><div class="signature">Пусть этот год будет счастливым именно для тебя ❤️</div></section>
 <section class="page"><h1>Наши легендарные<br>приключения</h1><img class="photo" src="/new-year-for-best-friend/photo-7.webp?v=3" alt="Наша фотография"><p class="message">И отдельно хочу, чтобы ты никогда не забывала, как мы отрывались, качались и творили такую дичь, что нашим воспоминаниям давно нужен отдельный архив. Пусть в 2027-м будет ещё больше поводов смеяться до слёз, внезапных приключений, безумных идей и историй, которые потом будем вспоминать со словами: «Ну мы, конечно, дали жару». <strong>Твой Кирилл, еблан 2027.</strong></p><div class="rule"></div><div class="signature">За новые безумства и воспоминания! ❤️</div></section>
-<div class="nav"><button id="prev" disabled>← Назад</button><button id="next">Дальше →</button></div><div class="count" id="count">01 / 07</div>
+<div class="nav"><button id="prev" disabled>← Назад</button><button id="next">Дальше →</button></div><div class="count" id="count">01 / 07</div><div class="progress-track" aria-label="Прогресс просмотра"><div class="progress-fill" id="progressFill"></div></div>
 </main>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+ <div class="lightbox-inner">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
+  <img id="lightboxImage" alt="Фотография в полном размере">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+  <div class="lightbox-nav"><button id="lightboxPrev">← Предыдущее</button><button id="lightboxNext">Следующее →</button></div>
+ </div>
+</div>
 <script>
 
 const intro=document.getElementById('intro'),openPresent=document.getElementById('openPresent'),introBurst=document.getElementById('introBurst');
@@ -267,7 +302,20 @@ document.querySelectorAll('.page').forEach(page=>{
  const message=page.querySelector('.message');
  if(message){const garland=document.createElement('div');garland.className='text-garland';garland.setAttribute('aria-hidden','true');for(let i=0;i<11;i++){const bulb=document.createElement('i');bulb.className='garland-bulb';bulb.style.setProperty('--delay',(-i*.19)+'s');garland.appendChild(bulb)}message.insertAdjacentElement('afterend',garland)}
 });
-const pages=[...document.querySelectorAll('.page')];let current=0;const count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next');function show(n){pages[current].classList.remove('active');current=Math.max(0,Math.min(pages.length-1,n));pages[current].classList.add('active');count.textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');prev.disabled=current===0;next.textContent=current===pages.length-1?'Сначала ↻':'Дальше →'}prev.onclick=()=>show(current-1);next.onclick=()=>show(current===pages.length-1?0:current+1);
+const pages=[...document.querySelectorAll('.page')];let current=0;const count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next'),progressFill=document.getElementById('progressFill');function show(n){pages[current].classList.remove('active');current=Math.max(0,Math.min(pages.length-1,n));pages[current].classList.add('active');count.textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');if(progressFill)progressFill.style.width=((current+1)/pages.length*100)+'%';prev.disabled=current===0;next.textContent=current===pages.length-1?'Сначала ↻':'Дальше →'}prev.onclick=()=>show(current-1);next.onclick=()=>show(current===pages.length-1?0:current+1);
+const lightbox=document.getElementById('lightbox'),lightboxImage=document.getElementById('lightboxImage'),lightboxCaption=document.getElementById('lightboxCaption');
+function openPhoto(){const page=pages[current],photo=page.querySelector('.photo'),heading=page.querySelector('h1');if(!photo)return;lightboxImage.src=photo.currentSrc||photo.src;lightboxImage.alt=photo.alt||'Фотография';lightboxCaption.textContent=heading?heading.innerText.replace(/\\n/g,' '):'';lightbox.classList.add('open');document.body.style.overflow='hidden'}
+function closePhoto(){lightbox.classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('.photo-frame').forEach(frame=>frame.addEventListener('click',openPhoto));
+document.getElementById('lightboxClose').onclick=closePhoto;
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closePhoto()});
+document.getElementById('lightboxPrev').onclick=()=>{show((current-1+pages.length)%pages.length);openPhoto()};
+document.getElementById('lightboxNext').onclick=()=>{show((current+1)%pages.length);openPhoto()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto();if(lightbox.classList.contains('open')){if(e.key==='ArrowRight')document.getElementById('lightboxNext').click();if(e.key==='ArrowLeft')document.getElementById('lightboxPrev').click()}});
+let touchStartX=0,touchStartY=0;const swipeArea=document.querySelector('main');
+swipeArea.addEventListener('touchstart',e=>{if(!lightbox.classList.contains('open')&&e.touches.length===1){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY}},{passive:true});
+swipeArea.addEventListener('touchend',e=>{if(lightbox.classList.contains('open')||!touchStartX)return;const dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25){if(dx<0)show(current===pages.length-1?0:current+1);else show(Math.max(0,current-1))}touchStartX=0;touchStartY=0},{passive:true});
+if(progressFill)progressFill.style.width=((current+1)/pages.length*100)+'%';
 (()=>{
  const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;let w=0,h=0,dpr=1,particles=[],frame=0,timer=0,running=false;const colors=['#ffd166','#ff4d6d','#7bdc9a','#fff2c2'];
  function resize(){dpr=Math.min(window.devicePixelRatio||1,1.25);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}

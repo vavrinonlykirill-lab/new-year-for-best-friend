@@ -400,6 +400,30 @@ main{width:min(820px,92vw)!important;height:auto!important;min-height:calc(100sv
  .tree-scene .tree-star,.hanging-toy{animation:none!important}
 }
 
+
+/* Подарок: объёмная коробка, фактура бумаги и свет изнутри */
+.present-button{filter:drop-shadow(0 18px 22px #000b);transform-style:preserve-3d}
+.present-box{overflow:hidden;background:linear-gradient(105deg,#5b1027 0%,#8d1735 13%,#d52e50 34%,#f05268 49%,#b51e40 72%,#621027 100%)!important;box-shadow:inset 9px 0 16px #ffb0a522,inset -16px 0 22px #28071499,0 13px 20px #0008!important}
+.present-box:after{height:100%!important;top:0!important;background:repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 5px),linear-gradient(180deg,#ffffff22,transparent 24%,#27071733 100%)!important}
+.present-box:before{z-index:2;box-shadow:0 0 9px #fff2}
+.present-lid{z-index:4;transform-style:preserve-3d;box-shadow:0 9px 15px #0008,inset 0 2px 5px #fff9,inset 0 -5px 8px #75451c88!important}
+.present-lid:after{content:"";position:absolute;inset:4px;border:1px solid #fff4d866;border-radius:4px;box-shadow:inset 0 0 10px #fff3}
+.present-bow{filter:drop-shadow(0 4px 3px #4b260e99)}
+.present-bow:before,.present-bow:after{background:linear-gradient(145deg,#fff8cf 0%,#f3d16f 28%,#bd8730 68%,#70451d 100%)!important}
+.present-button:before{content:"";position:absolute;z-index:1;left:34px;right:34px;bottom:15px;height:95px;border-radius:50%;background:#ffcf5c;filter:blur(24px);opacity:0;transition:opacity .35s}
+.present-button.opening:before{opacity:.9;animation:gift-light .8s ease-out}
+.present-button.opening .present-lid{transform:translate(-28px,-66px) rotate(-34deg)!important}
+.present-button.opening .present-bow{animation:bow-launch .8s cubic-bezier(.15,.8,.2,1) forwards}
+@keyframes bow-launch{to{transform:translate(-55px,-95px) rotate(-42deg) scale(.8);opacity:0}}
+@keyframes gift-light{0%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.35)}100%{opacity:0;transform:scale(1.8)}}
+.intro-burst{z-index:5}
+.intro-burst i.spark{position:absolute;left:50%;top:54%;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,#fff 0 15%,#ffe8a0 35%,#ffae32 65%,transparent 75%);box-shadow:0 0 7px 2px #ffd36a,0 0 18px #ff9f31;animation:spark-fly var(--dur,1.3s) cubic-bezier(.12,.7,.25,1) forwards}
+@keyframes spark-fly{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}12%{opacity:1}100%{transform:translate(var(--sx),var(--sy)) scale(.05);opacity:0}}
+.sound-toggle{position:relative;z-index:6;margin:12px auto 0;padding:8px 13px;border:1px solid #d6b66e88;border-radius:999px;background:#111a2bcc;color:#f5d98d;font:600 11px Montserrat,Arial,sans-serif;letter-spacing:.04em}
+.sound-toggle:active{transform:scale(.97)}
+@media(max-width:600px){.present-button{transform:scale(.92)!important}.present-button.opening .present-lid{transform:translate(-24px,-57px) rotate(-34deg)!important}}
+@media(prefers-reduced-motion:reduce){.present-button:before,.present-bow,.intro-burst i.spark{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -427,7 +451,7 @@ main{width:min(820px,92vw)!important;height:auto!important;min-height:calc(100sv
   <button class="present-button" id="openPresent" aria-label="Открыть подарок">
    <span class="present-bow"></span><span class="present-lid"></span><span class="present-box"></span>
   </button>
-  <div class="intro-hint">Нажми на подарок, чтобы открыть</div><button class="intro-skip" id="skipIntro" type="button">Сразу к открытке</button>
+  <div class="intro-hint">Нажми на подарок, чтобы открыть</div><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">Звук: включён</button><button class="intro-skip" id="skipIntro" type="button">Сразу к открытке</button>
  </div>
  <div class="intro-burst" id="introBurst"></div>
 </div>
@@ -454,8 +478,15 @@ main{width:min(820px,92vw)!important;height:auto!important;min-height:calc(100sv
 <script>
 
 const intro=document.getElementById('intro'),openPresent=document.getElementById('openPresent'),introBurst=document.getElementById('introBurst');
+let soundEnabled=true,audioCtx=null;
+const soundToggle=document.getElementById('soundToggle');
+function audio(){if(!soundEnabled)return null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+function tone(ctx,f1,f2,start,duration,type='sine',volume=.12){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f1,start);o.frequency.exponentialRampToValueAtTime(Math.max(1,f2),start+duration);g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(volume,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+duration);o.connect(g);g.connect(ctx.destination);o.start(start);o.stop(start+duration+.03)}
+function noisePop(ctx,start,duration,volume){const n=Math.floor(ctx.sampleRate*duration),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=buf;filter.type='highpass';filter.frequency.value=700;gain.gain.setValueAtTime(volume,start);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(start);src.stop(start+duration)}
+function playOpeningSound(){const ctx=audio();if(!ctx)return;const t=ctx.currentTime;tone(ctx,520,1150,t,.48,'sine',.055);tone(ctx,100,55,t+.48,.24,'triangle',.2);noisePop(ctx,t+.49,.28,.42);[.9,1.28,1.68].forEach((delay,i)=>{tone(ctx,420+i*85,1350+i*120,t+delay,.42,'sine',.035);noisePop(ctx,t+delay+.39,.34,.18)})}
+if(soundToggle){soundToggle.addEventListener('click',()=>{soundEnabled=!soundEnabled;soundToggle.textContent='Звук: '+(soundEnabled?'включён':'выключен');soundToggle.setAttribute('aria-pressed',String(soundEnabled));if(soundEnabled)audio()})}
 function dismissIntro(){if(!intro)return;intro.classList.add('hide')}
-if(intro&&openPresent){openPresent.addEventListener('click',()=>{if(openPresent.classList.contains('opening'))return;openPresent.classList.add('opening');const marks=['✦','✨','❄','★','✧','🎉','💛','❄'];for(let i=0;i<30;i++){const bit=document.createElement('i');bit.textContent=marks[i%marks.length];bit.style.setProperty('--x',(Math.cos(i*2.4)*(90+Math.random()*180))+'px');bit.style.setProperty('--y',(Math.sin(i*2.4)*(90+Math.random()*190))+'px');introBurst.appendChild(bit)}setTimeout(()=>{intro.querySelector('.intro-title').textContent='С Новым годом! ❤️';intro.querySelector('.intro-copy').innerHTML='Пусть впереди будет много счастливых моментов.<br>А теперь смотри, что я для тебя приготовил…';},450);setTimeout(dismissIntro,1750);});}
+if(intro&&openPresent){openPresent.addEventListener('click',()=>{if(openPresent.classList.contains('opening'))return;playOpeningSound();openPresent.classList.add('opening');for(let i=0;i<90;i++){const bit=document.createElement('i');bit.className='spark';const angle=Math.random()*Math.PI*2,dist=100+Math.random()*Math.max(innerWidth,innerHeight)*.52;bit.style.setProperty('--sx',(Math.cos(angle)*dist)+'px');bit.style.setProperty('--sy',(Math.sin(angle)*dist)+'px');bit.style.setProperty('--dur',(0.75+Math.random()*.95)+'s');bit.style.left=(35+Math.random()*30)+'%';bit.style.top=(42+Math.random()*20)+'%';introBurst.appendChild(bit)}setTimeout(()=>{intro.querySelector('.intro-title').textContent='С Новым годом! ❤️';intro.querySelector('.intro-copy').innerHTML='Пусть впереди будет много счастливых моментов.<br>А теперь смотри, что я для тебя приготовил…';},450);setTimeout(dismissIntro,2050);});}
 const skipIntro=document.getElementById('skipIntro');if(skipIntro)skipIntro.addEventListener('click',dismissIntro);
 
 document.querySelectorAll('.page').forEach(page=>{
